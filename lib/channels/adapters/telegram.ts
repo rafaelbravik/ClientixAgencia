@@ -27,7 +27,13 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 import { telegramCredsForBotId, telegramRequest } from "../bot/credentials";
 import { telegramExternalId } from "../bot/webhook";
-import type { ChannelAdapter, ChannelHealth, ChannelTenantScope, OutboundEnvelope, RecipientInput } from "../types";
+import type {
+  ChannelAdapter,
+  ChannelHealth,
+  ChannelTenantScope,
+  OutboundEnvelope,
+  RecipientInput,
+} from "../types";
 
 /**
  * O marcador de destinatário deste canal.
@@ -68,6 +74,7 @@ export const telegramAdapter: ChannelAdapter = {
     // Grupo está fora da v1 (`groups: "none"`): devolver endereço aqui mandaria
     // a resposta para uma conversa que o produto não atende.
     if (input.isGroup) return null;
+    if (input.providerConversationId?.startsWith("tgu:")) return input.providerConversationId;
     return DESTINO_PELA_THREAD;
   },
 
@@ -85,6 +92,10 @@ export const telegramAdapter: ChannelAdapter = {
   },
 
   async send(envelope: OutboundEnvelope): Promise<{ externalId: string | null }> {
+    if (envelope.sessionRef.startsWith("user:"))
+      return (await import("./telegram-user")).telegramUserAdapter.send(envelope);
+    if (envelope.providerConversationId?.startsWith("tgu:"))
+      throw new Error("telegram_wrong_session");
     if (envelope.kind !== "text") {
       // A T2 da issue (#3440) cobre mídia. Recusar nomeando o motivo é melhor
       // que mandar o texto de uma legenda e perder o anexo em silêncio.
@@ -122,16 +133,24 @@ export const telegramAdapter: ChannelAdapter = {
       // Sem prévia de link o texto de um atendimento não vira cartão de site.
       disable_web_page_preview: true,
     };
-    const citado = envelope.replyToExternalId ? telegramMessageId(envelope.replyToExternalId) : null;
+    const citado = envelope.replyToExternalId
+      ? telegramMessageId(envelope.replyToExternalId)
+      : null;
     if (citado) body.reply_to_message_id = Number(citado);
 
     await envelope.beforeSend?.();
 
-    const enviada = await telegramRequest<{ message_id?: number }>(creds.token, "sendMessage", body);
+    const enviada = await telegramRequest<{ message_id?: number }>(
+      creds.token,
+      "sendMessage",
+      body,
+    );
     if (typeof enviada?.message_id !== "number") {
       // Envio aceito sem id: o chamador precisa saber que NÃO sabe o id, em vez
       // de gravar `null` como se fosse sucesso (`isConfigured` acima).
-      throw new Error("telegram_send_without_id: a plataforma aceitou o envio sem devolver message_id.");
+      throw new Error(
+        "telegram_send_without_id: a plataforma aceitou o envio sem devolver message_id.",
+      );
     }
 
     return { externalId: telegramExternalId(creds.botId, chatId, enviada.message_id) };
@@ -145,8 +164,14 @@ export const telegramAdapter: ChannelAdapter = {
    *   rede/timeout → `reachable: false`, sem status: não deu para perguntar,
    *                  e "caiu" seria informação falsa.
    */
+  async fetchInboundMedia(input) {
+    if (!input.sessionRef.startsWith("user:")) throw new Error("telegram_media_reference_invalid");
+    return (await import("./telegram-user")).telegramUserAdapter.fetchInboundMedia!(input);
+  },
   async checkHealth(input: ChannelTenantScope & { sessionRef: string }): Promise<ChannelHealth> {
     const admin = createAdminClient();
+    if (input.sessionRef.startsWith("user:"))
+      return (await import("./telegram-user")).telegramUserAdapter.checkHealth!(input);
     let creds: Awaited<ReturnType<typeof telegramCredsForBotId>>;
     try {
       creds = await telegramCredsForBotId(admin, {

@@ -101,3 +101,17 @@ describe("POST /api/v1/conversations/[id]/media — nome do anexo (#4457)", () =
     expect(storagePathEnviado).not.toContain("Voucher");
   });
 });
+
+it.each(["%PDF-1.7", "texto"])("valida PDF com tipo genérico pelo cabeçalho %s", async (bytes) => {
+  const { POST } = await import("./route");
+  const form = new FormData();
+  form.set("file", new File([bytes], "teste.PDF", { type: "application/octet-stream" }));
+  const res = await POST(await pedidoComTamanho(CAMINHO, { method: "POST", body: form }), ctx);
+  if (bytes === "texto") {
+    expect(res.ok).toBe(false);
+    expect(storagePathEnviado).toBeNull();
+  } else {
+    expect(res.status).toBe(200);
+    expect((await res.json()).data.media_mime).toBe("application/pdf");
+  }
+});

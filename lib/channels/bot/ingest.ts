@@ -69,14 +69,29 @@ export async function ingestTelegramInbound(
   if (error) throw new Error("telegram_session_lookup_failed");
   const row = sessao as { telegram_bot_id?: string | null; provider?: string | null } | null;
   const botId = row?.telegram_bot_id ?? null;
-  if (!row || row.provider !== "telegram" || !botId) {
+  if (!row || row.provider !== "telegram" || !botId || botId.startsWith("user:")) {
     return { status: "ignored", reason: "canal_desconhecido" };
   }
 
   const leitura = readTelegramUpdate(input.payload, botId);
   if (!leitura.ok) return { status: "ignored", reason: leitura.detalhe };
-  const msg = leitura.update;
-
+  return ingestPrivateMessage(admin, input, botId, leitura.update);
+}
+type PrivateMessage = TelegramInbound & {
+  media?: {
+    type: string;
+    url: string;
+    mime: string | null;
+    filename?: string | null;
+    size?: number;
+  };
+};
+export async function ingestPrivateMessage(
+  admin: SupabaseClient,
+  input: { organizationId: string; channelSessionId: string },
+  botId: string,
+  msg: PrivateMessage,
+): Promise<TelegramIngestResult> {
   // A coluna tem CHECK. Num clone cujo banco ainda não conhece este canal, o
   // UPDATE volta 23514 — e o Telegram REENTREGA o webhook, transformando isso
   // num 500 eterno com a tela mostrando a conexão ligada. Recusar aqui troca o
@@ -127,7 +142,7 @@ export async function ingestTelegramInbound(
     channelSessionId: input.channelSessionId,
     texto: msg.text,
     nomeDoContato: msg.displayName,
-    origem: "telegram_webhook",
+    origem: botId.startsWith("user:") ? "telegram_user_mtproto" : "telegram_webhook",
     // Sem isto o negócio que nasce desta conversa entra como `whatsapp` e todo
     // relatório por canal o conta no lugar errado.
     canal: CANAL_TELEGRAM,
@@ -206,11 +221,14 @@ async function upsertConversation(
     chatId: string;
   },
 ): Promise<string> {
-  const { data, error } = await admin.rpc("fn_upsert_wa_conversation" as never, {
-    p_org: input.organizationId,
-    p_contact: input.contactId,
-    p_session: input.channelSessionId,
-  } as never);
+  const { data, error } = await admin.rpc(
+    "fn_upsert_wa_conversation" as never,
+    {
+      p_org: input.organizationId,
+      p_contact: input.contactId,
+      p_session: input.channelSessionId,
+    } as never,
+  );
   if (error || !data) throw new Error("telegram_conversation_upsert_failed");
   const conversationId = data as string;
 
@@ -235,7 +253,7 @@ async function insertMessage(
     conversationId: string;
     contactId: string;
     channelSessionId: string;
-    msg: TelegramInbound;
+    msg: PrivateMessage;
   },
 ): Promise<string | "duplicate"> {
   const { error, data } = await admin
@@ -251,15 +269,27 @@ async function insertMessage(
       // o default da coluna é `'crm'` e mentiria aqui.
       sent_via: "external_device",
       status: "delivered",
-      type: "text",
+      type: input.msg.media?.type ?? "text",
+      ...(input.msg.media
+        ? {
+            media_url: input.msg.media.url,
+            media_mime: input.msg.media.mime,
+            media_size_bytes: input.msg.media.size,
+          }
+        : {}),
       body: input.msg.text,
-      metadata: { telegram_chat_id: input.msg.chatId, telegram_user_id: input.msg.userId },
+      metadata: {
+        ...(input.msg.media?.filename ? { media_filename: input.msg.media.filename } : {}),
+        telegram_chat_id: input.msg.chatId,
+        telegram_user_id: input.msg.userId,
+      },
       sent_at: input.msg.sentAt,
     })
     .select("id")
     .maybeSingle();
 
   if (error?.code === "23505") return "duplicate";
-  if (error || !data) throw new Error(`telegram_ingest_insert_failed: ${error?.message ?? "sem id"}`);
+  if (error || !data)
+    throw new Error(`telegram_ingest_insert_failed: ${error?.message ?? "sem id"}`);
   return (data as { id: string }).id;
 }

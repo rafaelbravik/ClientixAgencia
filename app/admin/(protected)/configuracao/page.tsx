@@ -44,6 +44,9 @@ const ORDEM: readonly {
     resumo: "Contatos obrigatórios e as chaves que protegem o que está guardado.",
   },
   {
+    grupo: "integracao", titulo: "Telegram por telefone", resumo: "Cadastre o aplicativo de my.telegram.org/apps uma vez para todas as empresas. Cada conta exige confirmação pelo titular.",
+  },
+  {
     grupo: "whatsapp",
     titulo: "WhatsApp",
     resumo: "As senhas que ligam o sistema ao programa que conecta o WhatsApp.",

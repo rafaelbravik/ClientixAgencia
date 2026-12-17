@@ -16,6 +16,7 @@
 
 export interface ChaveDeCanal {
   readonly chave: string;
+  readonly integracao?: boolean;
   readonly rotulo: string;
   readonly explicacao: string;
   /** Presente = só se troca no arquivo de instalação (`diagnostico`). Ausente = a tela edita. */
@@ -31,10 +32,22 @@ export interface ChaveDeCanal {
  */
 export const CHAVES_DE_CANAL_DA_INSTALACAO: readonly ChaveDeCanal[] = [
   {
+    chave: "TELEGRAM_API_ID",
+    integracao: true,
+    rotulo: "Telegram · API ID",
+    explicacao:
+      "ID numérico do aplicativo em my.telegram.org/apps. Usado para conectar por telefone.",
+  },
+  {
+    chave: "TELEGRAM_API_HASH",
+    integracao: true,
+    rotulo: "Telegram · API Hash",
+    explicacao: "Hash de 32 caracteres do mesmo aplicativo. Não use o token do BotFather.",
+  },
+  {
     chave: "WAHA_API_KEY",
     rotulo: "Senha de acesso ao WhatsApp",
-    explicacao:
-      "A senha que o sistema usa para falar com o programa que conecta o WhatsApp.",
+    explicacao: "A senha que o sistema usa para falar com o programa que conecta o WhatsApp.",
     comoTrocar:
       "Esta senha tem um par do outro lado: o programa do WhatsApp guarda a versão embaralhada dela. Trocar só aqui deixaria os dois falando senhas diferentes e o WhatsApp cairia. A troca é no arquivo de instalação, seguida de reinício dos dois programas.",
   },
@@ -56,3 +69,14 @@ export const CHAVES_DE_CANAL_DA_INSTALACAO: readonly ChaveDeCanal[] = [
       "Com ela, cada empresa conecta o número oficial do WhatsApp com um clique, sem ter conta no provedor. Os números ficam na conta da instalação e entram na fatura dela.",
   },
 ] as const;
+
+export function erroDeCredencialDoCanal(chave: string, valor: string): string | null {
+  if (
+    chave === "TELEGRAM_API_ID" &&
+    (!/^\d+$/.test(valor) || Number(valor) < 1 || Number(valor) > 2147483647)
+  )
+    return "Informe o API ID numérico do aplicativo.";
+  if (chave === "TELEGRAM_API_HASH" && !/^[a-f0-9]{32}$/i.test(valor))
+    return "O API Hash precisa ter 32 caracteres hexadecimais.";
+  return null;
+}

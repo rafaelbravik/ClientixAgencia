@@ -114,6 +114,8 @@ import { runHealthLoop } from "@/lib/agent-engine/health/circuit";
 import { runFlywheelLoop } from "@/lib/agent-engine/flywheel/live";
 import { llmEdgeConfigFromEnv } from "@/lib/agent-engine/edge/llm/run-model-call";
 import { loadEnv, type Env } from "@/lib/agent-engine/env";
+import {runMessaging} from "@/lib/channels/telegram-user/background";
+import {createAdminClient} from "@/lib/supabase/admin";
 import { urlDoSupabaseNoServidor } from "@/lib/supabase/url-do-servidor";
 import { createLogger, type Logger } from "@/lib/agent-engine/obs/logger";
 import {
@@ -305,6 +307,7 @@ export async function startWorker(
   }, env.QUEUE_REAPER_INTERVAL_MS);
 
   const loopsAbort = new AbortController();
+  const messagingLoop=runMessaging(createAdminClient(),log,loopsAbort.signal);
 
   // A soneca do laço da fila (#3688). Nasce aqui porque DOIS laços a usam: o da
   // fila dorme nela, e o drain a acorda ao enfileirar um turno — mesmo worker,
@@ -633,6 +636,7 @@ export async function startWorker(
       // larga lease no meio). Tudo isto é o que o prazo tem de cobrir.
       encerrar: async () => {
         await Promise.all([
+          messagingLoop,
           drainLoop,
           eventLogLoop,
           healthLoop,

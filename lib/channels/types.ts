@@ -227,6 +227,7 @@ export type OutboundKind = SendMessageInput["type"];
 
 /** O que o CRM sabe sobre o destinatário. Quem traduz para o endereço do canal é o adapter. */
 export interface RecipientInput {
+  providerConversationId?: string | null;
   isGroup: boolean;
   groupChatId: string | null;
   phoneNumber: string | null | undefined;

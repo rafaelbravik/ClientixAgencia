@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { RedesSociaisClient } from "./RedesSociaisClient";
 import { CanalBotClient } from "./CanalBotClient";
+import { ContaPessoal } from "./ContaPessoal";
 import { CanalChatClient } from "./CanalChatClient";
 import { CanalGraphParceiroClient } from "./CanalGraphParceiroClient";
 import { CanalSmsClient } from "./CanalSmsClient";
@@ -72,7 +73,7 @@ export function ConexoesShell({
    * O robô de mensagens (#3486) é MÓDULO OPCIONAL da instalação (`canal_bot`,
    * doc 216): desligado = `null`, e a aba nem é montada, nem por `?aba=`.
    */
-  bot?: { label: string } | null;
+  bot?: { label: string; admin?: boolean } | null;
   /**
    * O canal de SMS (#4415) é MÓDULO OPCIONAL da instalação (`canal_sms`, no
    * molde do `canal_bot`): desligado = `false`, e a aba nem é montada, nem por
@@ -152,7 +153,7 @@ export function ConexoesShell({
 
       {bot && (
         <TabsContent value="bot" className="mt-0">
-          <CanalBotClient />
+          <div className="space-y-4"><CanalBotClient /><ContaPessoal admin={!!bot.admin} /></div>
         </TabsContent>
       )}
 

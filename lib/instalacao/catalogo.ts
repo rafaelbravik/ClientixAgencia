@@ -123,7 +123,7 @@ const DE_CANAL: readonly ChaveDaInstalacao[] = CHAVES_DE_CANAL_DA_INSTALACAO.map
         chave: c.chave,
         rotulo: c.rotulo,
         explicacao: c.explicacao,
-        grupo: "whatsapp" as const,
+        grupo: c.integracao ? "integracao" as const : "whatsapp" as const,
         natureza: "segredo" as const,
         controle: "edita" as const,
       },

@@ -166,3 +166,26 @@ describe("a régua pura do envio (#3151)", () => {
     expect(indiceDaLegenda([])).toBe(-1);
   });
 });
+
+it("mostra o envio e mantém a falha visível na prévia do PDF", () => {
+  const props = { files: [DOCUMENTO], onSend: vi.fn(), onCancel: vi.fn() };
+  const { rerender } = render(<AttachmentPreviewDialog {...props} sending />);
+  fireEvent.click(screen.getByRole("button", { name: "Enviando…" }));
+  expect(props.onSend).not.toHaveBeenCalled();
+  rerender(<AttachmentPreviewDialog {...props} sending={false} failed />);
+  expect(screen.getByRole("alert").textContent).toContain("confirmar o envio");
+  fireEvent.click(screen.getByRole("button", { name: "Enviar" }));
+  expect(props.onSend).toHaveBeenCalledOnce();
+});
+
+it("distingue a transferência do PDF, o armazenamento e a confirmação pelo canal", () => {
+  const props = { files: [DOCUMENTO], onSend: vi.fn(), onCancel: vi.fn(), sending: true };
+  const { rerender } = render(<AttachmentPreviewDialog {...props} progress={45} />);
+  expect(screen.getByRole("progressbar").getAttribute("value")).toBe("45");
+  expect(screen.getByRole("status").textContent).toContain("45%");
+  rerender(<AttachmentPreviewDialog {...props} progress={100} />);
+  expect(screen.getByRole("status").textContent).toContain("Salvando arquivo");
+  rerender(<AttachmentPreviewDialog {...props} progress="canal" />);
+  expect(screen.queryByRole("progressbar")).toBeNull();
+  expect(screen.getByRole("status").textContent).toContain("Aguardando confirmação");
+});
