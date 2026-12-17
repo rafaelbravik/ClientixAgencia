@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 
+import { erroDeCredencialDoCanal } from "@/lib/channels/chaves-da-instalacao";
 import { audit } from "@/lib/audit";
 import { escritaDeAdminOuRecusa } from "@/lib/auth/escritaDeAdminOuRecusa";
 import { MENSAGEM_DA_RECUSA_DE_ESCRITA } from "@/lib/auth/recusa-de-escrita-de-admin";
@@ -77,6 +78,8 @@ export async function salvarConfiguracaoDaInstalacao(
     return { ok: false, erro: "Escreva um valor, ou use “Voltar ao padrão” para limpar." };
   }
 
+  const erro = erroDeCredencialDoCanal(chave, limpo);
+  if (erro) return { ok: false, erro };
   const r = await gravarPelaTela(chave, limpo, {
     ehSegredo: doCatalogo.natureza === "segredo",
     ator: user.id,

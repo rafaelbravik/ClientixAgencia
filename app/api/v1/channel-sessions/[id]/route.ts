@@ -556,6 +556,7 @@ export async function DELETE(
     }
     patch.webhook_path_token = randomUUID().replace(/-/g, "");
   } else if (session.provider === BOT_CHANNEL_PROVIDER) {
+    patch.telegram_token_encrypted = null;
     // O robô de mensagens (#3486): o webhook dele aponta para esta instalação.
     // Apaga lá ANTES do patch, que gira o token do caminho; best-effort como o
     // ramo social, porque o robô é da conta da empresa.
@@ -699,6 +700,7 @@ export async function DELETE(
   const escritor =
     session.zernio_credencial_da_instalacao === true ||
     "meta_token_encrypted" in patch ||
+    "telegram_token_encrypted" in patch ||
     // A chave do SMS trocada por segredo aleatório (#4415): coluna de segredo,
     // gravada pelo service role como a credencial do canal oficial.
     "webhook_secret_encrypted" in patch

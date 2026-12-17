@@ -45,6 +45,8 @@ interface Props {
    */
   notaInterna?: boolean;
   sending: boolean;
+  failed?: boolean;
+  progress?: number | "canal" | null;
   onCancel: () => void;
   onSend: (caption: string) => void;
   /**
@@ -63,6 +65,8 @@ export function AttachmentPreviewDialog({
   legendaInicial = null,
   notaInterna = false,
   sending,
+  failed = false,
+  progress = null,
   onCancel,
   onSend,
   onRemove,
@@ -188,6 +192,7 @@ export function AttachmentPreviewDialog({
         */}
         {levaLegenda && (
           <Input
+            disabled={sending}
             value={caption}
             onChange={(e) => setCaption(e.target.value)}
             placeholder={t("Legenda (opcional)")}
@@ -195,12 +200,42 @@ export function AttachmentPreviewDialog({
             onKeyDown={(e) => e.key === "Enter" && !sending && enviar()}
           />
         )}
+        {sending && progress !== null && (
+          <div className="space-y-2 rounded-md bg-muted p-3 text-sm" role="status">
+            {typeof progress === "number" && progress < 100 ? (
+              <>
+                <div className="flex justify-between gap-2">
+                  <span>{t("Transferindo para o CRM…")}</span>
+                  <span className="tabular-nums">{progress}%</span>
+                </div>
+                <progress
+                  className="block h-2 w-full accent-primary"
+                  aria-label={t("Transferindo para o CRM…")}
+                  max={100}
+                  value={progress}
+                />
+              </>
+            ) : (
+              <div className="flex items-center gap-2">
+                <span aria-hidden className="size-4 rounded-full border-2 border-current border-r-transparent motion-safe:animate-spin" />
+                {progress === 100
+                  ? t("Salvando arquivo no CRM…")
+                  : notaInterna ? t("Salvando nota…") : t("Aguardando confirmação do canal…")}
+              </div>
+            )}
+          </div>
+        )}
+        {failed && !sending && (
+          <p role="alert" className="text-sm text-destructive">
+            {t("Não foi possível confirmar o envio. Confira a conversa antes de tentar novamente.")}
+          </p>
+        )}
         <DialogFooter>
           <Button variant="ghost" onClick={onCancel} disabled={sending}>
             {t("Cancelar")}
           </Button>
           <Button onClick={enviar} disabled={sending}>
-            {t("Enviar")}
+            {sending ? t("Enviando…") : t("Enviar")}
           </Button>
         </DialogFooter>
       </DialogContent>

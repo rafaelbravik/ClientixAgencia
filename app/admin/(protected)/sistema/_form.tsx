@@ -394,9 +394,9 @@ export const MODULOS_NA_TELA: ReadonlyArray<{
   {
     modulo: "canal_bot",
     id: "modulo-canal-bot",
-    rotulo: "Robô de mensagens (@BotFather)",
+    rotulo: "Telegram · bot e conta por telefone",
     descricao:
-      "Ligado, cada empresa ganha em Conexões uma aba para conectar um robô criado no @BotFather, colando o token dele. As conversas privadas com o robô chegam ao Inbox e a resposta sai pelo mesmo robô; grupos e campanhas não passam por ele. Desligado, a aba some e ninguém conecta um robô novo; um robô já conectado segue atendendo, e para desconectá-lo basta ligar o módulo de novo.",
+      "Ligado, cada empresa ganha em Conexões uma aba para conectar um robô pelo token do @BotFather ou uma conta pessoal por telefone. Configure o API ID e o API Hash em Configuração da instalação para habilitar o telefone. As conversas privadas com o robô chegam ao Inbox e a resposta sai pelo mesmo robô; grupos e campanhas não passam por ele. Desligado, a aba some e ninguém conecta um robô novo; um robô já conectado segue atendendo, e para desconectá-lo basta ligar o módulo de novo.",
     foraDoMenu: "Não cria porta no menu do CRM: ele libera uma aba em",
     painelEm: "/app/connections",
   },

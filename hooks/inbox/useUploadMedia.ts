@@ -29,6 +29,21 @@ export interface UploadedMedia {
  */
 export type DestinoDoUpload = "mensagem" | "nota";
 
+// O progresso mede apenas a transferência do navegador ao CRM.
+export function uploadComProgresso(url: string, form: FormData, report: (percent: number) => void) {
+  return new Promise<Response>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", url);
+    xhr.upload.onprogress = ({ lengthComputable, loaded, total }) => {
+      if (lengthComputable && total > 0) report(Math.min(100, Math.floor(100 * loaded / total)));
+    };
+    xhr.upload.onload = () => report(100);
+    xhr.onerror = xhr.onabort = xhr.ontimeout = () => reject(new TypeError("Failed to fetch"));
+    xhr.onload = () => resolve(new Response(xhr.responseText || null, { status: xhr.status }));
+    xhr.send(form);
+  });
+}
+
 export function useUploadMedia() {
   return useMutation({
     mutationFn: async (args: {
@@ -36,6 +51,7 @@ export function useUploadMedia() {
       file: File | Blob;
       filename?: string;
       destino?: DestinoDoUpload;
+      onProgress?: (percent: number) => void;
       /** Gravação do composer: o servidor converte para opus (F2, o AAC do iPhone). */
       notaDeVoz?: boolean;
     }) => {
@@ -43,10 +59,10 @@ export function useUploadMedia() {
       form.append("file", args.file, args.filename ?? (args.file instanceof File ? args.file.name : "audio"));
       if (args.notaDeVoz) form.append("nota_de_voz", "1");
       const rota = args.destino === "nota" ? "notes/media" : "media";
-      const res = await fetch(`/api/v1/conversations/${args.conversationId}/${rota}`, {
-        method: "POST",
-        body: form,
-      });
+      const url = `/api/v1/conversations/${args.conversationId}/${rota}`;
+      const res = args.onProgress
+        ? await uploadComProgresso(url, form, args.onProgress)
+        : await fetch(url, { method: "POST", body: form });
       const json = (await res.json()) as Partial<ApiErrorBody> & { data?: UploadedMedia };
       if (!res.ok || !json.data) {
         const e = json.error;

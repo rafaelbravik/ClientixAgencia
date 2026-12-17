@@ -385,3 +385,19 @@ describe("acharSessaoDoRobo", () => {
     expect(filtros).toContainEqual(["provider", "telegram"]);
   });
 });
+
+describe("recebimento do bot em localhost",()=>{
+ const local={organizationId:"org-1",token:"777:teste",existente:null,webhookUrlBase:"http://127.0.0.1:3001",userId:"u",requestId:"r"};
+ it("usa polling apenas quando não existe webhook",async()=>{
+ respostaSetWebhook={ok:true,status:200,corpo:{ok:true,result:{url:""}}};
+ expect((await conectarRobo(adminFake,local)).ok).toBe(true);
+ expect(chamadas.map(c=>c.metodo)).toEqual(["getMe","getWebhookInfo"]);
+ expect(inseridos[0]).toMatchObject({webhook_path_token:expect.stringMatching(/^poll_/)});
+ });
+ it("preserva um webhook já configurado em outra instalação",async()=>{
+ respostaSetWebhook={ok:true,status:200,corpo:{ok:true,result:{url:"https://outro.example/webhook"}}};
+ expect(await conectarRobo(adminFake,local)).toMatchObject({ok:false,status:409});
+ expect(inseridos).toHaveLength(0);
+ expect(chamadas.map(c=>c.metodo)).toEqual(["getMe","getWebhookInfo"]);
+ });
+});

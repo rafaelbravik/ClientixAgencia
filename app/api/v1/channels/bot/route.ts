@@ -62,7 +62,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       display_name: ativa?.displayName ?? null,
       status: ativa?.status ?? null,
       has_token: Boolean(ativa?.hasToken),
-      webhook_url: ativa?.webhookPathToken
+      webhook_url: ativa?.webhookPathToken && !ativa.webhookPathToken.startsWith("poll_")
         ? `${basePublicaDaInstalacao(req)}/api/v1/webhooks/channel/${ativa.webhookPathToken}`
         : null,
     },

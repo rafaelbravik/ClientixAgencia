@@ -91,7 +91,7 @@ export function PainelDeConfiguracao({ grupos, idioma }: { grupos: Grupo[]; idio
   return (
     <div className="space-y-6">
       {grupos.map((g) => (
-        <Card key={g.grupo} className="p-5">
+        <Card id={g.grupo} key={g.grupo} className="p-5">
           <div className="mb-1">
             <h2 className="text-base font-semibold">{t(g.titulo)}</h2>
             <p className="text-sm text-text-muted">{t(g.resumo)}</p>

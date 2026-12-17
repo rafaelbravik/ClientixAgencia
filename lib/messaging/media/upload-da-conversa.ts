@@ -141,7 +141,13 @@ export async function gravarMidiaDaConversa(
   pedido: PedidoDeMidiaDaConversa,
 ): Promise<ResultadoDeMidiaDaConversa> {
   const t = pedido.traduzir ?? ((texto: string) => texto);
-  const mime = mimeParaUpload(pedido.mime, pedido.filename ?? "");
+  const declarado = mimeParaUpload(pedido.mime, pedido.filename ?? "");
+  const mime =
+    declarado === "application/octet-stream" &&
+    /\.pdf$/i.test(pedido.filename?.trim() ?? "") &&
+    pedido.bytes.subarray(0, 5).equals(Buffer.from("%PDF-"))
+      ? "application/pdf"
+      : declarado;
 
   const verdict = validateOutboundMedia(mime, pedido.bytes.length);
   if (!verdict.ok) {

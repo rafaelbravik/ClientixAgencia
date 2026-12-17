@@ -61,7 +61,7 @@ export default async function ConnectionsPage() {
           ROLE_RANK[activeOrg.role] >= ROLE_RANK.admin && !supportWriteError(user.support, activeOrg.orgId)
         }
         graphParceiro={canalGraphParceiroLigado() ? { label: GRAPH_PARTNER_LABEL } : null}
-        bot={roboLigado ? { label: ROTULO_DO_ROBO } : null}
+        bot={roboLigado ? { label: ROTULO_DO_ROBO, admin: user.is_platform_admin && !user.support } : null}
         sms={smsLigado}
         chat={chatLigado ? { label: traduzir("Chat no site", idioma) } : null}
         aceiteDoRiscoNoQr={aceiteDoRiscoNoQr}

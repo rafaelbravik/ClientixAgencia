@@ -99,7 +99,7 @@ export async function telegramCredsForBotId(
   lookup: TelegramCredsLookup,
 ): Promise<TelegramCredentials | null> {
   const { organizationId, botId } = lookup;
-  if (!organizationId || !botId) return null;
+  if (!organizationId || !botId || botId.startsWith("user:")) return null;
 
   const base = () =>
     admin
@@ -122,7 +122,7 @@ export async function telegramCredsForBotId(
   if (!data || !cifrado) return null;
 
   const token = await decryptWebhookSecret(admin, cifrado as string);
-  if (!token) return null;
+  if (!token || token.startsWith("mtproto:")) return null;
 
   return { botId: (data as { telegram_bot_id: string }).telegram_bot_id, token };
 }

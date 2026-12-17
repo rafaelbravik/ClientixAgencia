@@ -279,6 +279,8 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
    * do recurso passa pelo `applyTemplate`, e imagem e áudio entram aqui — com
    * prévia e retry — em vez de um caminho próprio que perdia a imagem.
    */
+  const [progressoAnexo, setProgressoAnexo] = useState<number | "canal" | null>(null);
+  const [anexoComFalha, setAnexoComFalha] = useState<File | null>(null);
   const [pendingFiles, setPendingFiles] = useState<File[]>(rascunhoGuardado?.arquivos ?? []);
   /**
    * O ARRASTE DE ARQUIVO POR CIMA DO COMPOSITOR (#3708) — o realce, e o
@@ -987,12 +989,19 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
   async function enviarAnexos(caption: string): Promise<void> {
     if (suspenso || enviandoAnexos.current) return;
     enviandoAnexos.current = true;
+    setAnexoComFalha(null);
+    let atual: File | null = null;
     const destino: DestinoDoUpload = pendingEm === "note" ? "nota" : "mensagem";
     // Só o primeiro anexo que aceita legenda leva o texto da mensagem (#3151).
     const indiceLegenda = indiceDaLegenda(pendingFiles);
     try {
       for (const [indice, arquivo] of pendingFiles.entries()) {
-        const uploaded = await upload.mutateAsync({ conversationId, file: arquivo, destino });
+        atual = arquivo;
+        setProgressoAnexo(0);
+        const uploaded = await upload.mutateAsync({
+          conversationId, file: arquivo, destino, onProgress: setProgressoAnexo,
+        });
+        setProgressoAnexo("canal");
         if (destino === "nota") {
           await createNote.mutateAsync({
             conversation_id: conversationId,
@@ -1018,8 +1027,9 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
         setLegendaInicial(destino === "mensagem" && indice < indiceLegenda ? caption : null);
       }
     } catch {
-      // A mutação que falhou mostra o erro e a prévia conserva o que faltou.
+      setAnexoComFalha(atual);
     } finally {
+      setProgressoAnexo(null);
       enviandoAnexos.current = false;
     }
   }
@@ -1607,10 +1617,13 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
         ref={previewRef}
         suspenso={suspenso}
         files={pendingFiles}
+        failed={anexoComFalha !== null && anexoComFalha === pendingFiles[0]}
         legendaInicial={legendaInicial}
         notaInterna={pendingEm === "note"}
-        sending={upload.isPending || send.isPending || createNote.isPending}
+        progress={progressoAnexo}
+        sending={progressoAnexo !== null || upload.isPending || send.isPending || createNote.isPending}
         onCancel={() => {
+          setAnexoComFalha(null);
           const devolver = legendaInicial;
           setPendingFiles([]);
           setLegendaInicial(null);
@@ -1621,6 +1634,7 @@ export const Composer = forwardRef<ComposerHandle, Props>(function Composer(
           if (devolver) escreverNoCampo(devolver);
         }}
         onRemove={(indice, caption) => {
+          if (pendingFiles[indice] === anexoComFalha) setAnexoComFalha(null);
           const resto = pendingFiles.filter((_, i) => i !== indice);
           // Sobra SEM anexo que leve legenda — fila vazia ou só de áudio — é
           // nada a legendar: o texto volta para o campo, como no cancelar, para
