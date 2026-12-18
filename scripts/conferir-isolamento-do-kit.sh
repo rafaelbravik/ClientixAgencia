@@ -57,10 +57,9 @@
 # Sem resposta, REPROVA — gate que pula em silêncio não é gate.
 #
 # Num FORK sem release própria, o `gh release view` pergunta ao fork e volta
-# vazio, e as tags novas também não estão nele — o CI de todo fork reprovava
-# aqui com o baseline verde. Então, sem release no próprio repositório, a
-# pergunta vai ao repositório PAI (`gh repo view`), e a tag é buscada lá. Fork
-# com release própria continua respondendo pela sua.
+# vazio, e a release mais recente é buscada no repositório PAI. Um fork que já
+# publicou releases usa a própria tag de release, mas ainda pode não ter tags
+# históricas do projeto base; cada tag faltante tenta o pai antes de reprovar.
 set -euo pipefail
 
 if [ "${1:-}" != --prepare-releases ]; then
@@ -72,13 +71,17 @@ KIT="$ROOT/hostgator-setup-kit"
 
 release="${CONFERENCIA_KIT_RELEASE:-}"
 origem_das_tags="origin"
-if [ -z "$release" ] && [ -n "${GH_TOKEN:-}" ] && command -v gh >/dev/null 2>&1; then
-  release="$(cd "$ROOT" && gh release view --json tagName -q .tagName 2>/dev/null || true)"
+origem_das_tags_pai=""
+if [ -n "${GH_TOKEN:-}" ] && command -v gh >/dev/null 2>&1; then
+  pai="$(cd "$ROOT" && gh repo view --json parent -q '.parent | select(. != null) | .owner.login + "/" + .name' 2>/dev/null || true)"
+  if [ -n "$pai" ]; then
+    origem_das_tags_pai="https://github.com/$pai.git"
+  fi
   if [ -z "$release" ]; then
-    pai="$(cd "$ROOT" && gh repo view --json parent -q '.parent | select(. != null) | .owner.login + "/" + .name' 2>/dev/null || true)"
-    if [ -n "$pai" ]; then
+    release="$(cd "$ROOT" && gh release view --json tagName -q .tagName 2>/dev/null || true)"
+    if [ -z "$release" ] && [ -n "$pai" ]; then
       release="$(gh release view -R "$pai" --json tagName -q .tagName 2>/dev/null || true)"
-      [ -n "$release" ] && origem_das_tags="https://github.com/$pai.git"
+      [ -n "$release" ] && origem_das_tags="$origem_das_tags_pai"
     fi
   fi
 fi
@@ -101,8 +104,14 @@ trap 'rm -rf "$TMP"' EXIT
 update_sh_da() {  # update_sh_da <tag> — caminho de uma cópia do update.sh da tag
   if ! git -C "$ROOT" rev-parse -q --verify "refs/tags/$1^{commit}" >/dev/null; then
     local profundidade=""
+    local refspec="+refs/tags/$1:refs/tags/$1"
     [ "$(git -C "$ROOT" rev-parse --is-shallow-repository)" = true ] && profundidade="--depth=1"
-    git -C "$ROOT" fetch -q --no-tags $profundidade "$origem_das_tags" "+refs/tags/$1:refs/tags/$1"
+    if ! git -C "$ROOT" fetch -q --no-tags $profundidade "$origem_das_tags" "$refspec"; then
+      if [ -z "$origem_das_tags_pai" ] || [ "$origem_das_tags_pai" = "$origem_das_tags" ]; then
+        return 1
+      fi
+      git -C "$ROOT" fetch -q --no-tags $profundidade "$origem_das_tags_pai" "$refspec"
+    fi
   fi
   git -C "$ROOT" show "$1:hostgator-setup-kit/update.sh" > "$TMP/$1"
   printf '%s' "$TMP/$1"
