@@ -140,7 +140,7 @@ trava() {  # trava <conteúdo do .env | __sem_env__> [args...] ; imprime TRAVOU|
   printf '%s' "$saida" | grep -q 'daemon Docker' && printf '+docker'
   [ -e "$raiz/.runtime" ] && printf '+runtime'
   if [ -f "$raiz/.env.antes" ] && ! cmp -s "$raiz/.env" "$raiz/.env.antes"; then printf '+env-mudou'; fi
-  printf '%s' "$saida" | grep -q 'issues/5433' && printf '+runbook'
+  printf '%s' "$saida" | grep -q 'docs/runbooks/migrar-para-supabase-local.md' && printf '+runbook'
   return 0
 }
 INST=(bash hostgator-setup-kit/install-single-server.sh --domain crm.exemplo.com.br)

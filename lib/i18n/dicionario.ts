@@ -26014,6 +26014,44 @@ export const DICIONARIO: Traducoes = {
   "O agente só responde dentro da janela de resposta do número. Ela herda a janela de disparo (7h às 22h); para atender à noite ou no fim de semana, ajuste Conexões → Janela de resposta (horário local) para 0 e 24.": {
     es: "El agente solo responde dentro de la ventana de respuesta del número. Esta hereda la ventana de envío (7h a 22h); para atender de noche o el fin de semana, ajusta Conexiones → Ventana de respuesta (horario local) a 0 y 24.",
   },
+
+  // Conexão de conta pessoal do Telegram e envio de anexos no Inbox.
+  "Conta vinculada. Aguardando conexão.": {
+    es: "Cuenta vinculada. Esperando conexión.",
+    en: "Account linked. Waiting for connection.",
+  },
+  "Desconectar esta conta do Inbox? Para revogar a sessão também no aplicativo, acesse Configurações → Dispositivos.": {
+    es: "¿Desconectar esta cuenta del Inbox? Para revocar también la sesión en la aplicación, ve a Configuración → Dispositivos.",
+    en: "Disconnect this account from the Inbox? To revoke the session in the app too, go to Settings → Devices.",
+  },
+  "Falha ao desconectar.": { es: "No se pudo desconectar.", en: "Failed to disconnect." },
+  "Conectar uma conta por telefone": {
+    es: "Conectar una cuenta por teléfono",
+    en: "Connect an account by phone",
+  },
+  "Use uma conta de atendimento. As novas mensagens privadas ficarão disponíveis para a equipe no Inbox. Grupos e histórico anterior não são importados.": {
+    es: "Usa una cuenta de atención. Los nuevos mensajes privados estarán disponibles para el equipo en el Inbox. No se importan los grupos ni el historial anterior.",
+    en: "Use a support account. New private messages will be available to the team in the Inbox. Groups and prior history are not imported.",
+  },
+  "Tentar carregar novamente": { es: "Intentar cargar de nuevo", en: "Try loading again" },
+  "Para liberar o login por telefone, o administrador da plataforma precisa cadastrar um API ID e um API Hash válidos.": {
+    es: "Para habilitar el inicio de sesión por teléfono, el administrador de la plataforma debe registrar un API ID y un API Hash válidos.",
+    en: "To enable phone sign-in, the platform administrator must register a valid API ID and API Hash.",
+  },
+  "Configurar credenciais da instalação": {
+    es: "Configurar las credenciales de la instalación",
+    en: "Configure installation credentials",
+  },
+  "Telefone com código do país": { es: "Teléfono con código de país", en: "Phone with country code" },
+  "Recomeçar": { es: "Reiniciar", en: "Start over" },
+  "Transferindo para o CRM…": { es: "Transfiriendo al CRM…", en: "Transferring to CRM…" },
+  "Salvando arquivo no CRM…": { es: "Guardando el archivo en el CRM…", en: "Saving file to CRM…" },
+  "Salvando nota…": { es: "Guardando nota…", en: "Saving note…" },
+  "Aguardando confirmação do canal…": { es: "Esperando la confirmación del canal…", en: "Waiting for channel confirmation…" },
+  "Não foi possível confirmar o envio. Confira a conversa antes de tentar novamente.": {
+    es: "No se pudo confirmar el envío. Revisa la conversación antes de intentarlo de nuevo.",
+    en: "Could not confirm the send. Check the conversation before trying again.",
+  },
 };
 
 /**
