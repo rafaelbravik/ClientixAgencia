@@ -1438,6 +1438,18 @@ export const DICIONARIO: Traducoes = {
     {
       es: "Activado, el valor de este campo puede llegar al asistente de IA: en el seguimiento escrito por IA y en la lectura que el agente hace del negocio. Desactivado, el valor queda solo en la tarjeta. Desactivado por defecto.",
     },
+  // ─── CAMPO DO CARD QUE A IA PREENCHE (issue #5317) ───
+  "A IA preenche este campo": { es: "La IA rellena este campo" },
+  "Quando e como preencher": { es: "Cuándo y cómo rellenar" },
+  "Ex.: quando o cliente disser o bairro da obra": { es: "Ej.: cuando el cliente diga el barrio de la obra" },
+  "Ligado, o assistente recebe a instrução de gravar neste campo o que o cliente contar na conversa. Ele vê a chave, o tipo, as opções e o valor atual — inclusive quando o campo está vazio — e é orientado a não sobrescrever o que uma pessoa da equipe escreveu; essa regra é instrução ao modelo, não uma trava no banco. Desligado por padrão.":
+    {
+      es: "Activado, el asistente recibe la instrucción de guardar en este campo lo que el cliente cuente en la conversación. Ve la clave, el tipo, las opciones y el valor actual —incluso cuando el campo está vacío— y recibe la orientación de no sobrescribir lo que haya escrito una persona del equipo; esa regla es una instrucción al modelo, no una traba en la base. Desactivado por defecto.",
+    },
+  "Só tem efeito quando a versão publicada do agente já traz a ferramenta crm_update_lead; esta opção não acrescenta ferramenta ao agente.":
+    {
+      es: "Solo tiene efecto cuando la versión publicada del agente ya incluye la herramienta crm_update_lead; esta opción no agrega herramientas al agente.",
+    },
   "Este funil exige alguns dados antes de mover o negócio. Preencha o que falta para continuar.": {
     es: "Este embudo exige algunos datos antes de mover el negocio. Completa lo que falta para continuar.",
   },
@@ -6590,8 +6602,41 @@ export const DICIONARIO: Traducoes = {
   "Transforma o áudio que o cliente mandou em texto que o agente lê.": {
     es: "Transforma el audio que envió el cliente en texto que el agente lee.",
   },
-  "Este ponto não tem modelo escolhido no painel: quem ouve o áudio é a escada de transcrição, e ela decide a cada nota de voz. Primeiro o serviço desta instalação (TRANSCRIPTION_API_KEY); na falta dele, a chave OpenAI com o modelo de transcrição de sempre (whisper-1, ou o que TRANSCRIPTION_MODEL trouxer); se a conversa da organização for OpenRouter, a própria OpenRouter transcreve com a mesma chave; e quando não há chave OpenAI nenhuma, o modelo de conversa da organização — desde que ele declare a capacidade de áudio, que é como uma organização só com Gemini transcreve. Sem nenhum dos quatro, o áudio não vira texto, e o motivo aparece aqui. Por isso fixar um provedor aqui apagaria os degraus seguintes. A única escolha é usar o ElevenLabs (Scribe) antes de todos eles, com a chave do ElevenLabs da organização; sem essa chave, vale a ordem acima.": {
-    es: "Este punto no tiene un modelo elegido en el panel: quien escucha el audio es la escalera de transcripción, y decide en cada nota de voz. Primero el servicio de esta instalación (TRANSCRIPTION_API_KEY); si no, la clave de OpenAI con el modelo de transcripción de siempre (whisper-1, o lo que traiga TRANSCRIPTION_MODEL); si la conversación de la organización es OpenRouter, la propia OpenRouter transcribe con la misma clave; y cuando no hay ninguna clave de OpenAI, el modelo de conversación de la organización — siempre que declare la capacidad de audio, que es como una organización solo con Gemini transcribe. Sin ninguno de los cuatro, el audio no se convierte en texto, y el motivo aparece aquí. Por eso fijar un proveedor aquí borraría los escalones siguientes. La única elección es usar ElevenLabs (Scribe) antes que todos ellos, con la clave de ElevenLabs de la organización; sin esa clave, vale el orden anterior.",
+    "Quem ouve o áudio é a escada de transcrição, e ela decide a cada nota de voz — não há um modelo único a fixar aqui. Primeiro o serviço desta instalação (TRANSCRIPTION_API_KEY); na falta dele, a chave OpenAI com o modelo de transcrição de sempre (whisper-1, ou o que TRANSCRIPTION_MODEL trouxer); se a conversa da organização for OpenRouter, a própria OpenRouter transcreve com a mesma chave; e quando não há chave OpenAI nenhuma, o modelo de conversa da organização — desde que ele declare a capacidade de áudio, que é como uma organização só com Gemini transcreve. Sem nenhum dos quatro, o áudio não vira texto, e o motivo aparece aqui. Por isso fixar um provedor aqui apagaria os degraus seguintes. O painel deixa escolher dois serviços antes de todos eles: o ElevenLabs (Scribe), com a chave do ElevenLabs da organização, e um serviço compatível com OpenAI com endereço, modelo, chave e idioma da própria organização, que passa a vencer o serviço desta instalação. Sem essas chaves, vale a ordem acima.": {
+    es: "Quien escucha el audio es la escalera de transcripción, y decide en cada nota de voz — no hay un modelo único que fijar aquí. Primero el servicio de esta instalación (TRANSCRIPTION_API_KEY); si no, la clave de OpenAI con el modelo de transcripción de siempre (whisper-1, o lo que traiga TRANSCRIPTION_MODEL); si la conversación de la organización es OpenRouter, la propia OpenRouter transcribe con la misma clave; y cuando no hay ninguna clave de OpenAI, el modelo de conversación de la organización — siempre que declare la capacidad de audio, que es como una organización solo con Gemini transcribe. Sin ninguno de los cuatro, el audio no se convierte en texto, y el motivo aparece aquí. Por eso fijar un proveedor aquí borraría los escalones siguientes. El panel deja elegir dos servicios antes que todos ellos: ElevenLabs (Scribe), con la clave de ElevenLabs de la organización, y un servicio compatible con OpenAI con dirección, modelo, clave e idioma de la propia organización, que pasa a vencer el servicio de esta instalación. Sin esas claves, vale el orden anterior.",
+  },
+  "a organização escolheu o serviço compatível com OpenAI deste ponto, e ele ouve os áudios com o endereço, o modelo e a chave dela": {
+    es: "la organización eligió el servicio compatible con OpenAI de este punto, y él escucha los audios con la dirección, el modelo y la clave de ella",
+  },
+  "a organização escolheu um serviço compatível com OpenAI para ouvir os áudios, mas o endereço (base URL) do serviço não está preenchido — a escolha não foi usada e a escada seguiu": {
+    es: "la organización eligió un servicio compatible con OpenAI para escuchar los audios, pero la dirección (base URL) del servicio no está rellenada — la elección no se usó y la escalera siguió",
+  },
+  "a organização escolheu um serviço compatível com OpenAI para ouvir os áudios, mas o modelo do serviço não está preenchido — a escolha não foi usada e a escada seguiu": {
+    es: "la organización eligió un servicio compatible con OpenAI para escuchar los audios, pero el modelo del servicio no está rellenado — la elección no se usó y la escalera siguió",
+  },
+  "Serviço compatível com OpenAI": {
+    es: "Servicio compatible con OpenAI",
+  },
+  "Endereço do serviço (base URL)": {
+    es: "Dirección del servicio (base URL)",
+  },
+  "O endereço que fala a API de transcrição da OpenAI — o gateway da sua empresa, um LiteLLM, um Whisper próprio. A chave sai da credencial escolhida acima.": {
+    es: "La dirección que habla la API de transcripción de OpenAI — la puerta de enlace de tu empresa, un LiteLLM, un Whisper propio. La clave sale de la credencial elegida arriba.",
+  },
+  "Modelo do serviço": {
+    es: "Modelo del servicio",
+  },
+  "Idioma do áudio (opcional)": {
+    es: "Idioma del audio (opcional)",
+  },
+  "Os idiomas que chegam nos áudios desta organização, como pt ou es, pt. Em branco, o serviço detecta sozinho — o idioma desta instalação não vale para cá.": {
+    es: "Los idiomas que llegan en los audios de esta organización, como pt o es, pt. En blanco, el servicio detecta solo — el idioma de esta instalación no vale aquí.",
+  },
+  "Informe o endereço do serviço para salvar esta escolha.": {
+    es: "Informa la dirección del servicio para guardar esta elección.",
+  },
+  "o serviço compatível com OpenAI precisa do endereço (base URL) para onde o áudio vai — sem ele a escolha não pode ser cumprida e o áudio continua no serviço desta instalação": {
+    es: "el servicio compatible con OpenAI necesita la dirección (base URL) a la que va el audio — sin ella la elección no se puede cumplir y el audio sigue en el servicio de esta instalación",
   },
   "o serviço de transcrição configurado nesta instalação (TRANSCRIPTION_API_KEY) é o que ouve os áudios": {
     es: "el servicio de transcripción configurado en esta instalación (TRANSCRIPTION_API_KEY) es el que escucha los audios",
@@ -8190,6 +8235,7 @@ export const DICIONARIO: Traducoes = {
   "Quando um horário for remarcado": { es: "Cuando se reagende una cita" },
   "Quando um horário for cancelado": { es: "Cuando se cancele una cita" },
   "No aniversário de um contato": { es: "En el cumpleaños de un contacto" },
+  "Quando a faixa da nota de compra mudar": { es: "Cuando cambie el rango de la nota de compra" },
   "Quando faltarem N dias para uma data do funil": { es: "Cuando falten N días para una fecha del embudo" },
   "Iniciar fluxo de mensagem": { es: "Iniciar flujo de mensaje" },
   Sucesso: { es: "Éxito" },
@@ -11704,6 +11750,15 @@ export const DICIONARIO: Traducoes = {
   "Esta empresa já tem respostas rápidas compartilhadas. A configuração pronta só é aplicada quando não há nenhuma, para não substituir o que já existe.": {
     es: "Esta empresa ya tiene respuestas rápidas compartidas. La configuración lista solo se aplica cuando no hay ninguna, para no reemplazar lo que ya existe.",
   },
+  "Não consegui ler a configuração. Recarregue a página e tente de novo.": {
+    es: "No pude leer la configuración. Recarga la página e inténtalo de nuevo.",
+  },
+  "Nada foi aplicado — confira se as respostas têm texto e tente de novo.": {
+    es: "No se aplicó nada: revisa que las respuestas tengan texto e inténtalo de nuevo.",
+  },
+  "Apliquei a configuração, mas não consegui registrar o passo. Tente continuar de novo.": {
+    es: "Apliqué la configuración, pero no pude registrar el paso. Intenta continuar de nuevo.",
+  },
 
   // ─── Onboarding: "O que mais tem aqui" (lib/onboarding/o-que-mais-existe.ts) ───
   "As conversas": { es: "Las conversaciones" },
@@ -13884,6 +13939,7 @@ export const DICIONARIO: Traducoes = {
   "O lembrete não pode sair mais de 7 dias (10080 minutos) antes.": { es: "El recordatorio no puede salir con más de 7 días (10080 minutos) de anticipación." },
   "Ação contém": { es: "La acción contiene" },
   "Ator": { es: "Actor" },
+  "Ator (ID do usuário)": { es: "Actor (ID de usuario)" },
   "Metadados": { es: "Metadatos" },
   "ID da requisição": { es: "ID de la solicitud" },
   "Nenhum log no período.": { es: "Ningún registro en el período." },
@@ -14971,6 +15027,8 @@ export const DICIONARIO: Traducoes = {
   },
   "O rascunho foi salvo; o nome do agente não mudou.": { es: "El borrador se guardó; el nombre del agente no cambió." },
   "Já existe um contato com este CPF.": { es: "Ya existe un contacto con este CPF." },
+  "Já existe um contato com este NIF.": { es: "Ya existe un contacto con este NIF." },
+  "Já existe um contato com este documento.": { es: "Ya existe un contacto con este documento." },
   "Já existe um contato com este e-mail.": { es: "Ya existe un contacto con este correo electrónico." },
   "Já existe um contato com este telefone.": { es: "Ya existe un contacto con este teléfono." },
   "Janela inválida.": { es: "Ventana inválida." },
@@ -15476,11 +15534,12 @@ export const DICIONARIO: Traducoes = {
   // passariam no CI e cairiam no português na tela em espanhol.
   "Moeda": { es: "Moneda" },
   "País": { es: "País" },
+  "Outro país": { es: "Otro país" },
   "De onde saem o documento do contato, a lei citada no documento de acesso e o prazo em dias úteis. Cada país da lista tem a lei revisada, menos “Outro país”, que não cita lei nenhuma.": {
-    es: "De aquí salen el documento del contacto, la ley citada en el documento de acceso y el plazo en días hábiles. Cada país de la lista tiene la ley revisada, menos «Outro país», que no cita ninguna ley.",
+    es: "De aquí salen el documento del contacto, la ley citada en el documento de acceso y el plazo en días hábiles. Cada país de la lista tiene la ley revisada, menos «Otro país», que no cita ninguna ley.",
   },
   "“Outro país” não cita lei nenhuma: os documentos enviados ao titular dos dados saem sem citação de lei. Cumprir a lei de proteção de dados do país onde a empresa atende é responsabilidade de quem opera o sistema.": {
-    es: "«Outro país» no cita ninguna ley: los documentos enviados al titular de los datos salen sin cita de ley. Cumplir la ley de protección de datos del país donde atiende la empresa es responsabilidad de quien opera el sistema.",
+    es: "«Otro país» no cita ninguna ley: los documentos enviados al titular de los datos salen sin cita de ley. Cumplir la ley de protección de datos del país donde atiende la empresa es responsabilidad de quien opera el sistema.",
   },
   "A citação do RGPD (artigo 15.º do Regulamento (UE) 2016/679) foi conferida contra o texto oficial numa revisão feita por IA, sem advogado em Portugal. Os prazos do sistema (7 e 15 dias úteis) são mais curtos que o prazo legal de um mês, e o relatório de acesso ainda não traz todas as informações do art. 15.º. Trocar o país muda a regra do documento do contato: a partir daí, CPF enviado por API, importação ou integração é recusado como NIF inválido. O sistema não substitui o seu encarregado da proteção de dados: confirme com ele os textos enviados aos titulares, sobretudo nas campanhas de marketing, que em Portugal, em regra, exigem consentimento prévio (Lei 41/2004, art. 13.º-A).": {
     es: "La cita del RGPD (artículo 15 del Reglamento (UE) 2016/679) se comprobó contra el texto oficial en una revisión hecha por IA, sin abogado en Portugal. Los plazos del sistema (7 y 15 días hábiles) son más cortos que el plazo legal de un mes, y el informe de acceso todavía no incluye toda la información del art. 15. Cambiar el país cambia la regla del documento del contacto: a partir de ahí, un CPF enviado por API, importación o integración se rechaza como NIF no válido. El sistema no sustituye a su delegado de protección de datos: confirme con él los textos que se envían a los titulares, sobre todo en las campañas de marketing, que en Portugal, por regla general, exigen consentimiento previo (Ley 41/2004, art. 13.º-A).",
