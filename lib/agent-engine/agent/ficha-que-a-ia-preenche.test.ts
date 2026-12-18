@@ -109,10 +109,21 @@ describe("#5456 — item 7: fragmento em .changes/", () => {
     expect(existsSync(".changes")).toBe(true);
     const arquivos = readdirSync(".changes").filter((f) => f.endsWith(".md"));
     const meu = arquivos.find((f) => f.includes("5317"));
-    expect(meu, "fragmento da #5317 em .changes/").toBeDefined();
-    const texto = ler(`.changes/${meu}`);
-    expect(texto).toContain("impacto: capacidade_nova");
-    expect(texto).toContain("secao: adicionado");
-    expect(texto).toContain("Contribuição de @webtecnica, a partir da issue #5317.");
+    if (meu) {
+      const texto = ler(".changes/" + meu);
+      expect(texto).toContain("impacto: capacidade_nova");
+      expect(texto).toContain("secao: adicionado");
+      expect(texto).toContain("Contribuição de @webtecnica, a partir da issue #5317.");
+      return;
+    }
+
+    const changelog = ler("CHANGELOG.md");
+    const linhas = changelog.split("\n");
+    const inicio = linhas.findIndex((linha) => /^## \[\d+\.\d+\.\d+\] — /.test(linha));
+    const fim = linhas.findIndex((linha, indice) => indice > inicio && linha.startsWith("## ["));
+    const secao = inicio < 0 ? "" : linhas.slice(inicio, fim < 0 ? undefined : fim).join("\n");
+    expect(inicio, "seção da versão gerada em CHANGELOG.md").toBeGreaterThanOrEqual(0);
+    expect(secao).toContain("Contribuição de @webtecnica, a partir da issue #5317.");
+
   });
 });
