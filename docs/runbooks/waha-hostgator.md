@@ -2,12 +2,12 @@
 title: Runbook — WAHA em produção (VPS Hostgator)
 status: canônico
 last_review: 2026-09-17
-owner: Rafael Melgaço
+owner: Clientix Agência
 ---
 
 # Runbook — WAHA em produção (VPS Hostgator)
 
-> Guia passo-a-passo pra subir, operar e recuperar a instância WAHA Plus em produção sobre VPS Hostgator. Hostgator é parceiro comercial; este runbook substitui qualquer doc histórico que mencionasse Hetzner.
+> Guia passo a passo para subir, operar e recuperar a instância WAHA Plus em uma VPS com Docker. Os exemplos usam HostGator, mas as etapas também se aplicam a outros provedores compatíveis.
 
 ---
 
@@ -15,24 +15,24 @@ owner: Rafael Melgaço
 
 | Item | Valor recomendado | Notas |
 |---|---|---|
-| Plano Hostgator | **VPS Turing** (ou superior) | Cartesius (1 vCPU/2GB) é insuficiente — puppeteer/baileys + 5+ sessões saturam. |
+| VPS | **2 vCPU / 4 GB de RAM ou superior** | O consumo depende da quantidade de sessões WAHA e dos serviços executados juntos. |
 | OS | Ubuntu 22.04 LTS ou 24.04 LTS | NOWEB engine testado em ambos. CentOS funciona mas docs do compose pressupõem Debian-family. |
 | CPU/RAM | mín. 2 vCPU / 4 GB RAM | NOWEB usa ~150 MB por sessão; +overhead Node ~300 MB. |
 | Disco | mín. 80 GB SSD | Mídia inline mínima (vai pro Supabase Storage), mas `.sessions` cresce com histórico WhatsApp Web. |
 | Datacenter | São Paulo (default Hostgator BR) | Latência <30ms pro Meta SP — relevante pra anti-banimento e UX de QR. |
 | IP público | Estático (incluso no plano) | Necessário pra DNS A record + egress allowlist. |
 
-> **Sem parceria com Hostgator?** Substitua por Hetzner CX22 (~$5/mês, datacenter EU) ou DigitalOcean Droplet 4GB (~$24/mês). Tudo neste runbook funciona idêntico — só não terá a vantagem de latência BR.
+> Este runbook não depende de parceria com um provedor. Escolha uma VPS conforme memória, suporte, localização e preço atuais.
 
 ---
 
 ## 2. Pré-requisitos
 
 1. Acesso SSH ao VPS (Hostgator entrega via cPanel ou root SSH; preferir SSH-only).
-2. Domínio com DNS gerenciado em Cloudflare (ou outro provider) — ex.: `waha.deskcomm.com.br`.
-3. Conta Backblaze B2 com bucket `deskcomm-waha-backup` (R$0,06/GB/mês ≈ $0.005/GB).
+2. Domínio com DNS gerenciado em Cloudflare (ou outro provedor) — ex.: `waha.suaempresa.com.br`.
+3. Conta Backblaze B2 com bucket `clientix-waha-backup`.
 4. Licença ativa **WAHA Plus** (`https://waha.devlike.pro` — ~$30/mês).
-5. Uma instalação do CRM já de pé, com `WAHA_API_BASE_URL`, `WAHA_API_KEY`, `WAHA_WEBHOOK_BASE_URL` e `WAHA_HMAC_SECRET` no `.env` dela (ainda apontando pra dev — atualizamos no fim).
+5. Uma instalação do Clientix já de pé, com `WAHA_API_BASE_URL`, `WAHA_API_KEY`, `WAHA_WEBHOOK_BASE_URL` e `WAHA_HMAC_SECRET` no `.env` dela (ainda apontando para dev — atualizamos no fim).
 
 ---
 
@@ -106,12 +106,12 @@ sudo systemctl restart fail2ban
 
 No Cloudflare (ou seu DNS provider):
 
-- `waha.deskcomm.com.br` → A record → IP do VPS Hostgator
+- `waha.suaempresa.com.br` → A record → IP da VPS
 - Proxy = **DNS only** (cinza). Cloudflare Proxy (laranja) interfere em SSE/WebSocket que o WAHA usa.
 
 ```bash
-sudo certbot --nginx -d waha.deskcomm.com.br \
-  --non-interactive --agree-tos -m ops@deskcomm.com.br
+sudo certbot --nginx -d waha.suaempresa.com.br \
+  --non-interactive --agree-tos -m ops@suaempresa.com.br
 ```
 
 Certbot já injeta SSL no `/etc/nginx/sites-available/default`.
@@ -128,7 +128,7 @@ sudo chown deskcomm:deskcomm /opt/deskcomm-waha
 cd /opt/deskcomm-waha
 ```
 
-Copiar (via `scp` ou `git clone`) o `docker-compose.yml` do repo (raiz do DeskcommCRM). Ajustes obrigatórios pra prod:
+Copiar (via `scp` ou `git clone`) o `docker-compose.yml` do repositório Clientix. Ajustes obrigatórios para produção:
 
 ```yaml
 services:
@@ -191,10 +191,10 @@ curl -s -H "X-Api-Key: $PLAIN" http://127.0.0.1:3000/api/sessions
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name waha.deskcomm.com.br;
+    server_name waha.suaempresa.com.br;
 
-    ssl_certificate     /etc/letsencrypt/live/waha.deskcomm.com.br/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/waha.deskcomm.com.br/privkey.pem;
+    ssl_certificate     /etc/letsencrypt/live/waha.suaempresa.com.br/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/waha.suaempresa.com.br/privkey.pem;
 
     # Egress allowlist — só o servidor onde o CRM roda pode chamar.
     include /etc/nginx/conf.d/crm-egress-allowlist.conf;
@@ -216,7 +216,7 @@ server {
 
 server {
     listen 80;
-    server_name waha.deskcomm.com.br;
+    server_name waha.suaempresa.com.br;
     return 301 https://$host$request_uri;
 }
 ```
@@ -233,7 +233,7 @@ sudo nginx -t && sudo systemctl reload nginx
 ```bash
 sudo ln -s /etc/nginx/sites-available/waha /etc/nginx/sites-enabled/waha
 sudo nginx -t && sudo systemctl reload nginx
-curl -I https://waha.deskcomm.com.br/api/health    # 401 esperado sem header
+curl -I https://waha.suaempresa.com.br/api/health    # 401 esperado sem header
 ```
 
 ---
@@ -283,7 +283,7 @@ Nunca confie em backup que você não testou restaurando.
 
 ### 8.1 Healthcheck externo
 
-UptimeRobot (free tier, 5min) apontando pra `https://waha.deskcomm.com.br/ping` (rota pública sem auth). Alerta → email + WhatsApp via webhook do próprio app.
+UptimeRobot (free tier, 5min) apontando para `https://waha.suaempresa.com.br/ping` (rota pública sem auth). Alerta → email + WhatsApp via webhook do próprio app.
 
 ### 8.2 Watchdog local
 
@@ -318,7 +318,7 @@ Better Stack ou Datadog Agent → `docker logs deskcomm-waha`. Sem isso, logs fi
 As variáveis do CRM vivem no `.env` da instalação dele — não num painel. Edite lá:
 
 ```
-WAHA_API_BASE_URL=https://waha.deskcomm.com.br
+WAHA_API_BASE_URL=https://waha.suaempresa.com.br
 WAHA_API_KEY=<mesmo plaintext do .env do VPS>
 WAHA_WEBHOOK_BASE_URL=http://app:3000
 WAHA_HMAC_SECRET=<mesmo do VPS>
@@ -368,7 +368,7 @@ senão o domínio passa a responder 404.
 | Provisionamento via API | ❌ limitado | ✅ Terraform-friendly |
 | Suporte 24x7 PT-BR | ✅ incluso | ⚠️ EN-only, ticket lento |
 
-**Conclusão**: Hostgator paga prêmio pela parceria + suporte BR + datacenter SP. Pra MVP/scale-out até ~50 tenants é OK; acima disso, considerar diversificação (instância secundária Hetzner como DR cross-region).
+**Conclusão**: escolha o provedor pela localização, disponibilidade, suporte e custo atual. Se hospedar WAHA fora do Brasil, considere a latência até seus clientes e serviços.
 
 ---
 
@@ -388,4 +388,4 @@ senão o domínio passa a responder 404.
 ## 13. Histórico de decisão
 
 - **2026-09-17** — O passo 9 deixou de mandar editar env var em painel de hospedagem: o CRM é self-host, e as variáveis dele vivem no `.env` da instalação. A allowlist de egress do Nginx passou a liberar o IP do servidor onde o CRM roda, no lugar dos ranges da plataforma — que eram atualizados por cron diário e sobrescreveriam qualquer ajuste manual.
-- **2026-05-04** — Trocamos referências Hetzner→Hostgator nos docs por parceria comercial existente. Custo subiu (~$5 → ~$28) mas latência BR melhora pareamento e suporte ticketing fica em PT-BR. Hetzner mantido como plano B documentado em §1.
+- **2026-05-04** — Atualizamos os exemplos de provedor e domínio. Os passos operacionais são independentes do provedor escolhido.

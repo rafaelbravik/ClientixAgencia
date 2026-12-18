@@ -1,6 +1,6 @@
 # Runbook — migrar do Supabase da nuvem para o Supabase na mesma VPS
 
-Para quem já tem o DeskcommCRM **em produção com o Supabase da nuvem** (com usuários, leads,
+Para quem já tem o Clientix Agência **em produção com o Supabase da nuvem** (com usuários, leads,
 conversas, agentes, fluxos e anexos) e quer passar para o Supabase **na mesma VPS** (o modo
 single-server) **sem perder os dados**. A razão mais comum é a cota do plano grátis
 ([`custo-e-cota-do-supabase.md`](custo-e-cota-do-supabase.md), §0.4, saída 3).
@@ -30,8 +30,8 @@ kit já tem. Cada passo diz o que conferir antes de seguir.
 >
 > Por isso, **não apague o projeto da nuvem** até o passo 7 conferir tudo e a equipe trabalhar uns
 > dias no Supabase local: enquanto ele existir, o passo 8 volta sem perder nada. Se você rodou este
-> roteiro, conte na issue [#5433](https://github.com/melgarafael/DeskcommCRM/issues/5433) o que
-> funcionou e o que não.
+> roteiro, registre quais etapas precisaram de ajuste. Remova e-mails, tokens e dados de clientes
+> antes de compartilhar qualquer saída de diagnóstico.
 
 **Neste runbook:** [0. Antes de começar](#0-antes-de-começar) ·
 [1. Backup e cópia dos anexos da nuvem](#1-backup-e-cópia-dos-anexos-da-nuvem) ·
@@ -329,8 +329,8 @@ o `restore.sh` não roda de novo por cima. Siga a mensagem que ele imprimir e
 `column ... does not exist` numa tabela de `auth`, recomeçar **não** conserta: o mesmo dump falha
 do mesmo jeito. A causa provável — **hipótese, não medida** — é o login (o schema `auth`) do projeto
 da nuvem estar numa versão mais nova que a do Supabase local que o kit fixa. Nesse caso, pare aqui e
-[volte à nuvem pelo passo 8](#8-voltar-atrás): a nuvem não foi tocada e não perde nada. Conte o erro
-na issue [#5433](https://github.com/melgarafael/DeskcommCRM/issues/5433).
+[volte à nuvem pelo passo 8](#8-voltar-atrás): a nuvem não foi tocada e não perde nada. Guarde a
+saída sanitizada para revisar antes de tentar a migração novamente.
 
 ## 5. Religar o CRM com o overlay
 
@@ -391,8 +391,8 @@ curl -s "https://${DOMAIN}/auth/v1/settings" -H "apikey: ${NEXT_PUBLIC_SUPABASE_
 - A contagem por bucket tem de bater com a do passo 1.5. Se ela fica **abaixo** e o passo 6
   repete `FALHOU:` para os mesmos arquivos, a causa provável — **hipótese, não medida**, como a do
   `auth.users` no passo 4 — é o Storage da nuvem estar numa versão mais nova que a do Supabase
-  local. Não reabra para a equipe: [volte à nuvem pelo passo 8](#8-voltar-atrás) e conte na issue
-  [#5433](https://github.com/melgarafael/DeskcommCRM/issues/5433).
+  local. Não reabra para a equipe: [volte à nuvem pelo passo 8](#8-voltar-atrás) e guarde a saída
+  sanitizada para revisar antes de tentar a migração novamente.
 - Entre no CRM com o **seu e-mail e a sua senha de sempre**; abra uma conversa com foto e um lead
   com anexo; confira que o WhatsApp está conectado e que uma mensagem nova chega.
 - Mais SQL de conferência, se precisar: [`rodar-sql-na-vps.md`](rodar-sql-na-vps.md).

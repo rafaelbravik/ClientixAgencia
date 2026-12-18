@@ -1,4 +1,4 @@
-# Como subir o seu DeskcommCRM na HostGator (passo a passo, sem enrolação)
+# Como subir o Clientix Agência em uma VPS (passo a passo)
 
 Este guia leva você do zero — sem servidor, sem nada — até o seu CRM no ar, com
 WhatsApp conectado e IA respondendo. **Não precisa saber programar.** Se travar em
@@ -12,7 +12,7 @@ algum passo, o assistente do Claude Code faz por você (veja o [Caminho fácil](
 ## Visão geral (o que vamos montar)
 
 ```
-Seu domínio  →  Servidor VPS (HostGator)  →  DeskcommCRM rodando
+Seu domínio  →  Servidor VPS  →  Clientix Agência rodando
                         │
                         ├─ o CRM (site + painel)
                         ├─ o WhatsApp (conectado por QR)
@@ -26,7 +26,7 @@ Banco de dados: Supabase (grátis)   ·   IA: Anthropic (paga por uso)
 
 | O quê | Onde | Custo |
 |---|---|---|
-| **Servidor VPS** | HostGator (links abaixo) | pago (mensal) |
+| **Servidor VPS** | Qualquer provedor com Docker (HostGator é uma opção) | pago (mensal) |
 | **Banco de dados** | [supabase.com](https://supabase.com) | grátis |
 | **IA** | [console.anthropic.com](https://console.anthropic.com) | pago por uso |
 
@@ -35,16 +35,13 @@ contrata no passo 1.
 
 ---
 
-## Passo 1 — Contrate o servidor (VPS) na HostGator
+## Passo 1 — Contrate o servidor (VPS)
 
-O DeskcommCRM roda num **VPS com Docker**. A opção mais fácil é um VPS que **já vem
+O Clientix roda num **VPS com Docker**. A opção mais simples é um VPS que **já vem
 com Docker instalado**:
 
-- 👉 **[VPS com GatorClaw](https://www.hostgator.com.br/52708-142-3-53.html)** — recomendado, Docker pronto
-- 👉 **[VPS com OpenClaw](https://www.hostgator.com.br/52708-141-3-52.html)** — Docker pronto
-- 👉 **[VPS com n8n](https://www.hostgator.com.br/52708-137-3-46.html)** — Docker pronto
-- 👉 **[VPS padrão](https://www.hostgator.com.br/52708-13-3-12.html)** — funciona também (a gente instala o Docker)
-- 👉 **[Servidor Dedicado](https://www.hostgator.com.br/52708-2-3-11.html)** — só se você atende MUITO volume
+Escolha um plano com Docker e pelo menos 4 GB de RAM. A HostGator é uma opção;
+compare os planos e preços diretamente no site do provedor escolhido.
 
 **Plano recomendado: VPS NVMe 4** (2 vCPU / 4 GB / 100 GB NVMe) — é exatamente o mínimo
 que o runbook de produção declara. A stack sobe num NVMe 2, mas opera no limite.
@@ -145,7 +142,7 @@ Agora escolha um dos dois caminhos:
 1. Conecte no servidor por SSH e **abra o Claude Code lá dentro** (na VPS, não no seu PC).
 2. Escreva pra ele exatamente isto:
 
-   > *"Clone https://github.com/melgarafael/DeskcommCRM e me instale o DeskcommCRM
+   > *"Clone https://github.com/rafaelbravik/ClientixAgencia e instale o Clientix Agência
    > seguindo o `hostgator-setup-kit/install.sh`. Me pergunte as chaves uma por uma e
    > resolva os erros você mesmo."*
 
@@ -161,8 +158,8 @@ Agora escolha um dos dois caminhos:
 No servidor, baixe o projeto e rode o instalador:
 
 ```bash
-git clone https://github.com/melgarafael/DeskcommCRM.git
-cd DeskcommCRM
+git clone https://github.com/rafaelbravik/ClientixAgencia.git
+cd ClientixAgencia
 bash hostgator-setup-kit/install.sh
 ```
 
@@ -241,12 +238,8 @@ erros do servidor e resolve.
 
 ---
 
-## Por que HostGator?
+## Escolha do provedor
 
-O DeskcommCRM foi desenhado pra rodar redondo na infraestrutura da HostGator. Além do
-VPS, você pode centralizar aí:
-
-- **[Registro de domínio](https://www.hostgator.com.br/52708-77-3-32.html)** para o seu CRM;
-- **[Servidor Dedicado](https://www.hostgator.com.br/52708-2-3-11.html)** quando o volume crescer.
-
-Todos os links deste guia são oficiais da HostGator.
+O Clientix pode rodar em qualquer VPS compatível com Docker. Considere memória,
+armazenamento, localização do datacenter e suporte do provedor. HostGator é apenas
+um exemplo e não há parceria comercial declarada por este fork.

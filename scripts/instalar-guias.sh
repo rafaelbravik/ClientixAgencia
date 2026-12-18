@@ -6,7 +6,7 @@ ajuda() {
   cat <<'AJUDA'
 instalar-guias.sh — deixa os guias do assistente (deskcomm-instalar, deskcomm-cliente-novo,
 deskcomm-metricas, deskcomm-prompt, deskcomm-contribuir, deskcomm-doutrina e deskcomm-curso) disponíveis
-em QUALQUER pasta, não só dentro de um clone do DeskcommCRM.
+em QUALQUER pasta, não só dentro de um clone do Clientix.
 
 ── Por que existe ────────────────────────────────────────────────────────────
 
@@ -39,8 +39,8 @@ toca no link que você mesmo fez para o `deskcomm-*` de outro clone.
 
 ── Uso ───────────────────────────────────────────────────────────────────────
 
-  curl -fsSL https://raw.githubusercontent.com/melgarafael/DeskcommCRM/main/scripts/instalar-guias.sh | bash
-  curl -fsSL https://raw.githubusercontent.com/melgarafael/DeskcommCRM/main/scripts/instalar-guias.sh | bash -s -- --remover
+  curl -fsSL https://raw.githubusercontent.com/rafaelbravik/ClientixAgencia/main/scripts/instalar-guias.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/rafaelbravik/ClientixAgencia/main/scripts/instalar-guias.sh | bash -s -- --remover
   bash scripts/instalar-guias.sh                 # instala ou atualiza (cópia da main)
   bash scripts/instalar-guias.sh --fonte .       # aponta para ESTE clone (quem edita os guias)
   bash scripts/instalar-guias.sh --remover       # desfaz
@@ -54,7 +54,7 @@ AJUDA
 
 set -euo pipefail
 
-REPO_URL="${DESKCOMM_REPO_URL:-https://github.com/melgarafael/DeskcommCRM.git}"
+REPO_URL="${CLIENTIX_REPO_URL:-${DESKCOMM_REPO_URL:-https://github.com/rafaelbravik/ClientixAgencia.git}}"
 CACHE_PADRAO="$HOME/.deskcomm/guias"
 CACHE="${DESKCOMM_GUIAS_HOME:-$CACHE_PADRAO}"
 # Absoluto, como o --fonte: o link guarda o caminho LITERAL, e um relativo
@@ -171,7 +171,7 @@ fi
 # ── A fonte dos guias ────────────────────────────────────────────────────────
 if [ -n "$fonte" ]; then
   origem="$(cd "$fonte" && pwd)/.agents/skills"
-  [ -d "$origem" ] || { echo "não achei $origem — --fonte deve ser a raiz de um clone do DeskcommCRM" >&2; exit 1; }
+  [ -d "$origem" ] || { echo "não achei $origem — --fonte deve ser a raiz de um clone do Clientix" >&2; exit 1; }
   echo "fonte: $origem (seu clone)"
 else
   command -v git >/dev/null 2>&1 || { echo "precisa do git instalado" >&2; exit 1; }

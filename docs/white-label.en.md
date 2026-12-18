@@ -1,10 +1,10 @@
-<!-- traduzido-de: docs/white-label.md@bd1a0ad881fd -->
+<!-- traduzido-de: docs/white-label.md@b67f51d535a1 -->
 
 [🇧🇷 Português](white-label.md) · 🇺🇸 English · [🇪🇸 Español](white-label.es.md)
 
 # Installing for clients (agencies and resellers)
 
-A guide for whoever installs DeskcommCRM **for other companies** — agency, consultancy, reseller — and charges for it.
+A guide for whoever installs Clientix Agência **for other companies** — agency, consultancy, reseller — and charges for it.
 
 The license is MIT: you may modify it, host it for third parties, resell it and charge whatever you want. There is no royalty, no clause forbidding commercial hosting, and there is no paid edition that locks features away from your client.
 

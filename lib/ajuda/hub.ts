@@ -15,11 +15,8 @@
  * para a tela onde a dúvida acontece. O texto longo — com capturas, passo a
  * passo e versão — é a fatia F3, e vai morar em markdown versionado.
  *
- * Link para os guias públicos ficou de fora de propósito, por duas razões
- * medidas: `deskcomm.com.br/en/guias` responde 404 hoje (o guia em inglês não
- * existe), e a varredura de marca de `tests/unit/branding.test.ts` cobre
- * `lib/`, então escrever o domínio aqui criaria uma dívida de whitelabel para
- * resolver um link que a F3 vai substituir por conteúdo local.
+ * Link para guias públicos ficou de fora de propósito: cada instalação deve
+ * usar sua própria documentação, sem um domínio externo fixo neste índice.
  *
  * ─── A audiência do instalador é o platform admin ──────────────────────────
  *

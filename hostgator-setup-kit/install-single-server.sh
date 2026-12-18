@@ -147,7 +147,7 @@ done
 if [[ "$substituir_nuvem" != "1" ]] && supabase_da_nuvem_no_env "$ROOT_DIR/.env"; then
   die "Esta instalação usa o Supabase da nuvem ($(ler_env "$ROOT_DIR/.env" NEXT_PUBLIC_SUPABASE_URL)): os seus dados estão lá.
 Seguir com o instalador single-server ligaria o CRM a um banco NOVO e VAZIO nesta VPS.
-Para trazer os dados para esta VPS, siga a migração: https://github.com/melgarafael/DeskcommCRM/issues/5433
+Para trazer os dados para esta VPS, siga o roteiro: https://github.com/rafaelbravik/ClientixAgencia/blob/main/docs/runbooks/migrar-para-supabase-local.md
 Para descartar o Supabase da nuvem e começar do zero, rode de novo com --substituir-supabase-da-nuvem (ou SUBSTITUIR_SUPABASE_NUVEM=1).
 Nada foi alterado."
 fi
@@ -395,7 +395,7 @@ set_env_var "$app_env" SUPABASE_DB_URL "postgresql://postgres:${postgres_passwor
 # publicada das TRES imagens e grava numero de versao (nunca tag movel).
 set_env_var "$app_env" OWNER_EMAIL "$owner_email"
 set_env_var "$app_env" OWNER_PASSWORD "$owner_password"
-set_env_var "$app_env" APP_NAME DeskcommCRM
+set_env_var "$app_env" APP_NAME "Clientix Agência"
 set_env_var "$app_env" APP_LOCALE "$APP_LOCALE"
 # IA: nenhuma chave e gravada, entao ela nasce sem credencial (desligada) e o
 # fim do install.sh aponta o caminho em IA > Credenciais. Chaves NAO sao

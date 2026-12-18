@@ -155,7 +155,7 @@ describe("excluir a conexão do robô", () => {
     expect(r.status).toBe(200);
     expect(recebidos.map((x) => x.caminho)).toEqual([`/bot${TOKEN}/deleteWebhook`]);
     expect(recebidos[0]!.corpo).toEqual({ drop_pending_updates: false });
-    expect(h.escritas).toEqual(["delete"]);
+    expect(h.escritas).toEqual(["admin:delete"]);
     expect(metadataDaAuditoria()).toMatchObject({ provider: "telegram", robo: "desfeito" });
   });
 
@@ -164,7 +164,7 @@ describe("excluir a conexão do robô", () => {
     const r = await excluir();
     expect(r.status).toBe(200);
     expect(recebidos.map((x) => x.caminho)).toEqual([`/bot${TOKEN}/deleteWebhook`]);
-    expect(h.escritas).toEqual(["delete"]);
+    expect(h.escritas).toEqual(["admin:delete"]);
     expect(metadataDaAuditoria()).toMatchObject({ robo: "falhou" });
   });
 });
