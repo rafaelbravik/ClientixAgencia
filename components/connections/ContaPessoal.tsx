@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import { useTelefoneExemplo } from "@/hooks/contacts/useTelefoneExemplo";
 import { useT } from "@/hooks/i18n/useT";
 import { apiClient } from "@/lib/api/client";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ type State = { configured: boolean; sessions: { id: string; name: string; status
 type Step = { step: "sign_in" | "check_password"; challenge: string };
 export function ContaPessoal({ admin }: { admin: boolean }) {
   const t = useT();
+  const telefoneExemplo = useTelefoneExemplo();
   const { data, isError, refetch } = useQuery({
     queryKey: ["conta-pessoal"],
     queryFn: async () => (await apiClient.get<{ data: State }>(path)).data,
@@ -152,7 +154,7 @@ export function ContaPessoal({ admin }: { admin: boolean }) {
               id="account-phone"
               type="tel"
               autoComplete="tel"
-              placeholder="+55 11 99999-9999"
+              placeholder={telefoneExemplo}
               disabled={busy || !!step || !data.configured}
               maxLength={24}
               value={phone}

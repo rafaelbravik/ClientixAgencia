@@ -43,5 +43,20 @@ ser atualizada depois que o novo arquivo for gerado.
 
 ## Evidências herdadas
 
-As imagens em `evidence/marca/` registram testes da marca original do upstream.
-Elas são arquivo histórico e não representam a aparência atual do Clientix.
+As capturas abaixo são registros históricos dos testes da marca original do
+upstream. Elas documentam os cenários existentes, não a aparência atual do
+Clientix.
+
+| Arquivo | Registro |
+|---|---|
+| `evidence/marca/crm-login-claro.png` | Login no tema claro |
+| `evidence/marca/crm-login-escuro.png` | Login no tema escuro |
+| `evidence/marca/crm-login-revendedor.png` | Marca configurada para revendedor |
+| `evidence/marca/crm-sidebar-aberta.png` | Barra lateral aberta |
+| `evidence/marca/crm-sidebar-aberta-escura.png` | Barra lateral aberta no tema escuro |
+| `evidence/marca/crm-sidebar-recolhida.png` | Barra lateral recolhida |
+| `evidence/marca/crm-sidebar-recolhida-escura.png` | Barra lateral recolhida no tema escuro |
+| `evidence/marca/favicon-produto.png` | Favicon padrão do produto |
+| `evidence/marca/favicon-revendedor.png` | Favicon com marca de revendedor |
+| `evidence/marca/lp-cabecalho.png` | Cabeçalho da página de apresentação |
+| `evidence/marca/lp-rodape.png` | Rodapé da página de apresentação |

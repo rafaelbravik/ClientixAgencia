@@ -28,7 +28,6 @@ type Props = {
 
 const SIMBOLO_CLARO_ESCURO = "fill-[#506d48] dark:fill-[#82a077]";
 const NOME_CLARO_ESCURO = "fill-[#1c1a16] dark:fill-[#f5f4ef]";
-const SUFIXO_CLARO_ESCURO = "fill-[#5d594f] dark:fill-[#8e8b7f]";
 
 // As classes acima repetem os hexes de `CORES_DA_MARCA` porque o Tailwind só
 // gera utilitário para valor LITERAL no fonte. Quem impede os dois de divergirem
@@ -37,7 +36,6 @@ const SUFIXO_CLARO_ESCURO = "fill-[#5d594f] dark:fill-[#8e8b7f]";
 export const CLASSES_DE_COR = {
   simbolo: SIMBOLO_CLARO_ESCURO,
   nome: NOME_CLARO_ESCURO,
-  sufixo: SUFIXO_CLARO_ESCURO,
 } as const;
 
 function acessibilidade(nome: string, decorativo: boolean) {
@@ -77,11 +75,6 @@ export function LogotipoDoProduto({ nome, className, decorativo = false }: Props
       <g data-marca-parte="nome" className={NOME_CLARO_ESCURO}>
         <text x="190" y="94" fontSize="68" fontWeight="700" fontFamily="inherit">
           Clientix
-        </text>
-      </g>
-      <g data-marca-parte="sufixo" className={SUFIXO_CLARO_ESCURO}>
-        <text x="194" y="137" fontSize="28" fontWeight="500" letterSpacing="5" fontFamily="inherit">
-          AGÊNCIA
         </text>
       </g>
     </svg>
