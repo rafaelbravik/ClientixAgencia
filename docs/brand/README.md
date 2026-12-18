@@ -43,5 +43,17 @@ ser atualizada depois que o novo arquivo for gerado.
 
 ## Evidências herdadas
 
-As imagens em `evidence/marca/` registram testes da marca original do upstream.
-Elas são arquivo histórico e não representam a aparência atual do Clientix.
+As imagens abaixo registram testes da marca original do upstream. São arquivo
+histórico e não representam a aparência atual do Clientix:
+
+- `evidence/marca/crm-login-claro.png`
+- `evidence/marca/crm-login-escuro.png`
+- `evidence/marca/crm-login-revendedor.png`
+- `evidence/marca/crm-sidebar-aberta.png`
+- `evidence/marca/crm-sidebar-aberta-escura.png`
+- `evidence/marca/crm-sidebar-recolhida.png`
+- `evidence/marca/crm-sidebar-recolhida-escura.png`
+- `evidence/marca/favicon-produto.png`
+- `evidence/marca/favicon-revendedor.png`
+- `evidence/marca/lp-cabecalho.png`
+- `evidence/marca/lp-rodape.png`
