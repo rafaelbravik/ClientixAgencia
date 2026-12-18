@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# DeskcommCRM — a porta de entrada.
+# Clientix Agência — a porta de entrada.
 #
 # Diferente do install.sh, este script roda no SEU computador (macOS, Linux ou
 # WSL), antes de existir servidor. Ele responde a única pergunta que trava quem
@@ -9,15 +9,15 @@
 #
 # Uso:
 #   bash comecar.sh
-#   curl -fsSL https://raw.githubusercontent.com/melgarafael/DeskcommCRM/main/hostgator-setup-kit/comecar.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/rafaelbravik/ClientixAgencia/main/hostgator-setup-kit/comecar.sh | bash
 #
 set -euo pipefail
 
-REPO_URL="${REPO_URL:-https://github.com/melgarafael/DeskcommCRM.git}"
+REPO_URL="${REPO_URL:-https://github.com/rafaelbravik/ClientixAgencia.git}"
 # Link de parceria com a HostGator. Mesma URL e mesmo rótulo do README: uma
 # promessa só, num lugar só — duas redações da mesma oferta viram duas ofertas.
-VPS_URL="https://www.hostgator.com.br/52708-141-3-52.html"
-COMUNIDADE_URL="https://lp-comunidade.automatiklabs.com.br"
+VPS_URL="https://www.hostgator.com.br/"
+COMUNIDADE_URL="https://github.com/rafaelbravik/ClientixAgencia"
 
 # ── Aparência ───────────────────────────────────────────────────────────────
 # Gêmeas das do install.sh (que por sua vez é standalone porque roda antes do
@@ -34,34 +34,13 @@ c_ylw() { paint 33 "$*"; }
 c_dim() { paint 2  "$*"; }
 die()   { paint 31 "✖ $*"; exit 1; }
 
-LOGO_COLS=71
 banner() {
-  local cols linha ch
-  cols="$(tput cols 2>/dev/null || echo 80)"
-  case "$cols" in ''|*[!0-9]*) cols=80;; esac
   printf '\n'
-  if [ "$COLOR" != 1 ] || [ "$cols" -lt $((LOGO_COLS + 2)) ]; then
-    paint 1 "  DESKCOMM"
-  else
-    [ -t 1 ] && printf '\033[2J\033[H'
-    while IFS= read -r linha; do
-      linha="${linha//█/$'\033[32m'█$'\033[0m'}"
-      for ch in ═ ╗ ║ ╝ ╚ ╔; do linha="${linha//$ch/$'\033[2m'$ch$'\033[0m'}"; done
-      printf '  %s\n' "$linha"
-    done <<'LOGO'
-██████╗ ███████╗███████╗██╗  ██╗ ██████╗ ██████╗ ███╗   ███╗███╗   ███╗
-██╔══██╗██╔════╝██╔════╝██║ ██╔╝██╔════╝██╔═══██╗████╗ ████║████╗ ████║
-██║  ██║█████╗  ███████╗█████╔╝ ██║     ██║   ██║██╔████╔██║██╔████╔██║
-██║  ██║██╔══╝  ╚════██║██╔═██╗ ██║     ██║   ██║██║╚██╔╝██║██║╚██╔╝██║
-██████╔╝███████╗███████║██║  ██╗╚██████╗╚██████╔╝██║ ╚═╝ ██║██║ ╚═╝ ██║
-╚═════╝ ╚══════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝     ╚═╝
-LOGO
-  fi
+  paint 1 "  CLIENTIX AGÊNCIA"
   printf '\n'
   c_dim "  Agentes de IA que atendem no WhatsApp, dentro do seu CRM."
   c_dim "  Open-source · roda no seu servidor · os dados são seus."
 }
-
 # ── Entrada do teclado ──────────────────────────────────────────────────────
 # Este script existe para ser chamado por `curl -fsSL … | bash`, e nesse modo o
 # stdin do processo É O PIPE (o texto do próprio script), não o teclado: um

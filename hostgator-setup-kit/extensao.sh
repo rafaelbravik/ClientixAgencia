@@ -23,15 +23,14 @@
 # arquivo certo e conferir que ele não mudou no caminho.
 #
 # Uso:
-#   ./extensao.sh listar                    # o que existe no catálogo oficial
+#   ./extensao.sh listar                    # o que existe no catálogo configurado
 #   ./extensao.sh baixar [destino]          # baixa e confere; imprime o caminho
 #   ./extensao.sh --ajuda
 
 source "$(dirname "$0")/_common.sh"
 
-ORIGEM_PADRAO="https://extensoes.deskcomm.com.br"
-ORIGEM="${EXTENSOES_ORIGEM:-$ORIGEM_PADRAO}"
-CATALOGO_URL="${ORIGEM}/catalogo.json"
+ORIGEM="${EXTENSOES_ORIGEM:-}"
+CATALOGO_URL="${ORIGEM:+${ORIGEM%/}/catalogo.json}"
 
 ajuda() {
   sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'
@@ -47,6 +46,11 @@ exigir_jq() {
 
 baixar_para() {
   local destino="$1"
+  if [[ -z "$ORIGEM" ]]; then
+    echo "Catálogo de extensões não configurado para esta instalação."
+    echo "Defina EXTENSOES_ORIGEM com o endereço HTTPS do seu catálogo."
+    return 1
+  fi
   # `--fail` para que 404 não vire arquivo com corpo de erro dentro; `--max-time`
   # para não pendurar o terminal de quem está numa rede ruim.
   curl -fsS --max-time 20 --proto '=https' --tlsv1.2 -o "$destino" "$CATALOGO_URL" || {

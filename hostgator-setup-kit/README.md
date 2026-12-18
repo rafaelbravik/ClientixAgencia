@@ -1,6 +1,6 @@
-# DeskcommCRM — Kit de Instalação (HostGator)
+# Clientix Agência — Kit de Instalação em VPS
 
-Este kit sobe o **DeskcommCRM** no seu servidor VPS da HostGator. Você tem dois caminhos:
+Este kit sobe o **Clientix Agência** em uma VPS com Docker. HostGator é um dos provedores compatíveis. Você tem dois caminhos:
 
 > **Ainda nem tem servidor?** Comece por `comecar.sh` — ele roda **no seu computador**, antes
 > de existir VPS, e responde a pergunta que trava todo mundo no início: *o que eu preciso
@@ -12,8 +12,7 @@ Este kit sobe o **DeskcommCRM** no seu servidor VPS da HostGator. Você tem dois
 > bash comecar.sh
 > ```
 
-> **Outra hospedagem?** O kit é feito para a HostGator (é a parceria do projeto e o caminho
-> testado de ponta a ponta), mas roda em qualquer VPS **x86_64/amd64 ou ARM64/aarch64** com Docker. Se a sua já vem com um
+> O kit roda em VPS **x86_64/amd64 ou ARM64/aarch64** com Docker. Se a sua já vem com um
 > **proxy reverso próprio** ocupando as portas 80/443 — caso de Hostinger, Coolify, Dokploy
 > e CapRover —, o instalador **detecta isso sozinho** e publica o CRM através dele, em vez
 > de tentar subir um Caddy que não caberia. Ver
@@ -21,11 +20,11 @@ Este kit sobe o **DeskcommCRM** no seu servidor VPS da HostGator. Você tem dois
 
 ## 🤖 Caminho fácil: deixe o assistente de código fazer
 
-1. Contrate um **VPS na HostGator** e acesse-o por SSH.
-2. Clone o repositório (`git clone --depth 1 https://github.com/melgarafael/DeskcommCRM.git deskcommcrm`)
+1. Contrate uma VPS com Docker e acesse-a por SSH.
+2. Clone o repositório (`git clone --depth 1 https://github.com/rafaelbravik/ClientixAgencia.git ClientixAgencia`)
    e abra a pasta no **Claude Code, Codex, Cursor, OpenCode ou Antigravity** dentro do VPS —
    ou jogue só esta pasta no chat: o `CLAUDE.md` daqui manda clonar e abre o guia.
-3. Diga: *"instala o DeskcommCRM pra mim"*. O guia `deskcomm-instalar` conduz tudo —
+3. Diga: *"instala o Clientix Agência pra mim"*. O guia de instalação conduz tudo —
    cria o banco, gera as senhas, sobe o CRM e te ajuda a conectar o WhatsApp.
 
 ## ⚙️ Caminho manual: um comando
@@ -108,7 +107,7 @@ Owner/Admin. Não dá para hospedar vários clientes numa conta só.
 
 ## Requisitos do VPS
 
-- **Arquitetura x86_64/amd64 ou ARM64/aarch64.** As imagens DeskcommCRM são publicadas para
+- **Arquitetura x86_64/amd64 ou ARM64/aarch64.** As imagens Clientix Agência são publicadas para
   `linux/amd64` e `linux/arm64`; o instalador seleciona a variante oficial ARM64 NOWEB do WAHA.
   O modo com Supabase self-hosted na mesma VPS também funciona em ARM64: a versão upstream
   fixada pelo kit (`self-hosted/v0.8.1`) e as imagens dos seus 11 serviços têm manifestos

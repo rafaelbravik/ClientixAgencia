@@ -2,7 +2,7 @@ import { LOGOTIPO, SIMBOLO } from "@/lib/branding/desenho";
 import { cn } from "@/lib/utils";
 
 /**
- * A marca do PRODUTO desenhada em SVG inline — o que a tela mostra quando
+ * A marca do Clientix desenhada em SVG inline — o que a tela mostra quando
  * ninguém configurou marca própria (`marcaEhADoProduto`, em `lib/branding.ts`).
  *
  * Inline, e não `<img src="/algo.svg">`, por três motivos:
@@ -75,14 +75,14 @@ export function LogotipoDoProduto({ nome, className, decorativo = false }: Props
         <rect {...LOGOTIPO.simbolo.modulo} />
       </g>
       <g data-marca-parte="nome" className={NOME_CLARO_ESCURO}>
-        {LOGOTIPO.nome.map((g) => (
-          <path key={g.transform} transform={g.transform} d={g.d} />
-        ))}
+        <text x="190" y="94" fontSize="68" fontWeight="700" fontFamily="inherit">
+          Clientix
+        </text>
       </g>
       <g data-marca-parte="sufixo" className={SUFIXO_CLARO_ESCURO}>
-        {LOGOTIPO.sufixo.map((g) => (
-          <path key={g.transform} transform={g.transform} d={g.d} />
-        ))}
+        <text x="194" y="137" fontSize="28" fontWeight="500" letterSpacing="5" fontFamily="inherit">
+          AGÊNCIA
+        </text>
       </g>
     </svg>
   );
