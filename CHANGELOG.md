@@ -2,9 +2,12 @@
 
 Todas as mudanças relevantes deste projeto são documentadas aqui.
 
+> As entradas históricas abaixo vieram do projeto upstream e descrevem as versões dele. As
+> releases e alterações próprias do Clientix Agência serão publicadas no repositório Clientix.
+
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o versionamento segue [SemVer](https://semver.org/lang/pt-BR/).
 
-Se você roda o DeskcommCRM numa VPS, **leia a seção da versão para a qual está atualizando antes de rodar `bash update.sh`**. Mudanças que exigem ação manual aparecem sob **⚠️ Requer atenção**.
+Se você roda o Clientix numa VPS, **leia a seção da versão para a qual está atualizando antes de rodar `bash update.sh`**. Mudanças que exigem ação manual aparecem sob **⚠️ Requer atenção**.
 
 ## [Não lançado]
 

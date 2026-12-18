@@ -95,7 +95,7 @@ bloqueia **todos** eles até que cada um faça rebase. Depois do merge, `imagens
 `main` e todo PR novo já nasce com ele.
 
 ```bash
-gh api -X PATCH repos/melgarafael/DeskcommCRM/branches/main/protection/required_status_checks \
+gh api -X PATCH repos/rafaelbravik/ClientixAgencia/branches/main/protection/required_status_checks \
   -f 'checks[][context]=verify' \
   -f 'checks[][context]=build-and-size' \
   -f 'checks[][context]=invariants' \
@@ -111,7 +111,7 @@ gh api -X PATCH repos/melgarafael/DeskcommCRM/branches/main/protection/required_
 **Verificação:**
 
 ```bash
-gh api repos/melgarafael/DeskcommCRM/branches/main/protection \
+gh api repos/rafaelbravik/ClientixAgencia/branches/main/protection \
   --jq '.required_status_checks.contexts|join(", ")'
 # esperado: verify, build-and-size, invariants, e2e, imagens-ok
 ```

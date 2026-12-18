@@ -194,16 +194,16 @@ jobs:
         include:
           - name: deskcommcrm
             dockerfile: Dockerfile
-            title: DeskcommCRM
+            title: Clientix Agência
           - name: deskcomm-worker
             dockerfile: Dockerfile.worker
-            title: DeskcommCRM worker
+            title: Clientix Agência worker
           - name: deskcomm-scheduler
             dockerfile: Dockerfile.scheduler
-            title: DeskcommCRM scheduler
+            title: Clientix Agência scheduler
           - name: deskcomm-voice-agent
             dockerfile: Dockerfile.voice-agent
-            title: DeskcommCRM voice agent
+            title: Clientix Agência voice agent
         name: [deskcommcrm, deskcomm-worker, deskcomm-scheduler, deskcomm-voice-agent]
         arch: [amd64, arm64]
 

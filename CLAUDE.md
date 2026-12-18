@@ -1,4 +1,4 @@
-# CLAUDE.md — DeskcommCRM
+# CLAUDE.md — Clientix Agência
 
 > Instruções pra futuras sessões Claude trabalhando neste repo. Leitura obrigatória antes de qualquer task de código.
 
@@ -14,7 +14,7 @@
 
 ## Visão (1 parágrafo)
 
-DeskcommCRM é um sistema operacional de vendas open source com agentes de IA nativos — multi-nicho (e-commerce, clínicas, imobiliárias, infoprodutos, serviços), com WhatsApp como canal primário (via WAHA). Agentes com RAG por tenant atendem, qualificam e movem o funil junto com humanos; CRM inteiro exposto via MCP. Monetização = self-host em VPS (parceria HostGator), não assinatura. Arquitetura multi-tenant com RLS desde o dia 1; LGPD nativa. Posicionamento completo: `VISION.md`.
+Clientix Agência é um fork open source de [melgarafael/DeskcommCRM](https://github.com/melgarafael/DeskcommCRM), mantido sob a marca Clientix. É um sistema de vendas com agentes de IA nativos — multi-nicho (e-commerce, clínicas, imobiliárias, infoprodutos, serviços), com WhatsApp como canal primário (via WAHA). Agentes com RAG por tenant atendem, qualificam e movem o funil junto com humanos; o CRM é exposto via MCP. A instalação é self-hosted em VPS, sem custo de licença. O vínculo com o projeto de origem é preservado para receber atualizações e manter a atribuição MIT. Posicionamento completo: `VISION.md`.
 
 ---
 
@@ -394,11 +394,9 @@ naquele clone — no Claude Code a skill GLOBAL vence a do projeto com o mesmo n
 - `deskcomm-doutrina` — as três regras que mais custam, antes de escrever código
 - `sistema-vivo` — o gate de arquitetura de toda peça que atende pessoas (item 13 do Definition of Done)
 
-Os guias têm página pública em [deskcomm.com.br/guias](https://www.deskcomm.com.br/guias), escrita
-à mão em `deskcomm-site/conteudo/guias.ts`: guia criado, renomeado ou com comando novo pede a mesma
-mudança lá — senão a página ensina um guia que não existe. Ela e a de changelog saem do mesmo PR do
-`deskcomm-site`; enquanto as duas não responderem 200, vale o `curl` que abre a seção "A vitrine" de
-[`docs/doctrine/versionamento.md`](docs/doctrine/versionamento.md), não a frase acima.
+As vitrines de guias e changelog em `deskcomm.com.br` pertencem ao projeto upstream. Não publique
+material da Clientix nelas. Até haver uma vitrine própria, mantenha a documentação neste repositório
+e publique as versões nas [releases da ClientixAgencia](https://github.com/rafaelbravik/ClientixAgencia/releases).
 
 - `superpowers:brainstorming` — antes de implementar feature não-trivial
 - `superpowers:writing-plans` — pra task com mais de 1 etapa de DB/API
@@ -459,12 +457,9 @@ Antes de declarar uma task pronta:
     presença num check obrigatório reprovaria PR de Dependabot, PR de fork, e o próprio PR
     de release, que consome os fragmentos e deixa o diretório vazio. A presença é cobrada
     aqui, e por quem revisa.
-    **Toda versão publicada aparece na página de changelog da LP** (deskcomm.com.br/changelog,
-    pt-BR/en/es). Ninguém escreve no site: a LP lê o `CHANGELOG.md` da `main`, e o último passo
-    do corte (`release.yml`, job `cortar-tag`) reprova quando a versão não chegou. O texto do
-    fragmento é, portanto, nota pública. Enquanto as três páginas não responderem 200 esse passo
-    reprova TODO corte — a vitrine vem de um PR do `deskcomm-site`, e o `curl` que diz em que
-    estado ela está abre a seção. Lei: seção "A vitrine" de `versionamento.md`.
+    **Toda versão publicada aparece nas releases da ClientixAgencia** no GitHub. O site e o changelog
+    do projeto upstream continuam sob responsabilidade do upstream; não altere nem publique conteúdo
+    neles a partir deste fork.
 
 18. **Se o PR muda comportamento, ele declara o destino: núcleo, extensão, ambos ou
     infraestrutura** (lei em [`docs/doctrine/extensoes.md`](docs/doctrine/extensoes.md)), com a razão

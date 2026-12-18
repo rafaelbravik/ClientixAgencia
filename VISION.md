@@ -1,79 +1,70 @@
-# 🧭 Visão — DeskcommCRM
+# 🧭 Visão — Clientix Agência
 
-> **O sistema operacional de vendas com agentes de IA, open source, nativo no WhatsApp.**
-> Este documento é a fonte da verdade do posicionamento do projeto. Tudo que for público (README, site, docs, descrições) deriva daqui.
+> **O sistema operacional de vendas com agentes de IA, open source e integrado ao WhatsApp.**
+> Este documento define o posicionamento da ClientixAgencia. O código é um fork do projeto upstream [melgarafael/DeskcommCRM](https://github.com/melgarafael/DeskcommCRM); mantemos essa origem explícita para preservar atribuição e acompanhar atualizações.
 
----
+## A marca
 
-## O nome
+**Clientix Agência** é a marca deste projeto. Ela organiza atendimento, qualificação, funil e pós-venda em uma operação única, com pessoas e agentes de IA trabalhando juntos.
 
-**Deskcomm** vem de **Desk** (mesa) + **comm** (comércio): **o comercial de mesa**.
-A ideia que o nome carrega: toda a operação comercial de um negócio — atendimento, qualificação, funil, pós-venda — operada a partir de uma única mesa, por pessoas e por agentes de IA trabalhando juntos.
+## De onde viemos, para onde vamos
 
-O "CRM" no nome é a categoria de entrada, não o teto. O DeskcommCRM é **mais que um CRM**: é o sistema onde a venda acontece.
+Esta base começou como um CRM operacional para **e-commerce brasileiro** — WhatsApp via WAHA, integração Nuvemshop e LGPD nativa. A comunidade do projeto de origem expandiu seu uso para **clínicas, infoprodutos, imobiliárias, agências e prestadores de serviço** — qualquer negócio que vende conversando.
 
-## De onde viemos, pra onde vamos
+Os pedidos dessa comunidade levaram o produto à identidade que a Clientix mantém: **agentes de IA cada vez mais capazes, integrados ao sistema via MCP e operando o CRM de verdade**. E-commerce continua sendo um caso de uso de primeira classe — mas é um vertical, não o limite do produto.
 
-O projeto nasceu em 2026 como um CRM operacional para **e-commerce brasileiro** — WhatsApp via WAHA, integração Nuvemshop, LGPD nativa. Quando abrimos o código, a comunidade decidiu outra coisa: a maioria dos adopters passou a rodar o Deskcomm em **clínicas, infoprodutos, imobiliárias, agências e prestadores de serviço** — qualquer negócio que vende conversando.
-
-Os pedidos de feature dessa comunidade empurraram o produto na direção que hoje é a nossa identidade: **agentes de IA cada vez mais capazes, integrados ao sistema via MCP, operando o CRM de verdade**. O e-commerce continua sendo um caso de uso de primeira classe (foi nosso berço e a integração Nuvemshop prova isso) — mas ele é **um** vertical, não **o** produto.
-
-**A transição, em uma frase:** de "CRM de e-commerce com IA" para **"sistema operacional de vendas com agentes de IA, para qualquer negócio que vende pelo WhatsApp"**.
+**A transição, em uma frase:** de CRM de e-commerce com IA para **sistema operacional de vendas com agentes de IA, para negócios que vendem pelo WhatsApp**.
 
 ## O que acreditamos sobre agentes de IA
 
 1. **Agente que opera, não chatbot que enfeita.** Nosso agente lê contexto real (histórico, perfil, pedido), consulta a base de conhecimento do tenant (RAG por organização), responde, qualifica, move o lead no funil — e é **assignee de primeira classe** no sistema, com as mesmas regras de governança de um atendente humano.
 
-2. **Agentes que se auto-aprimoram.** O sistema é desenhado como um flywheel: conversas resolvidas viram conhecimento novo na base RAG; handoffs pro humano marcam onde o agente ainda não alcança; métricas e budget por tenant fecham o loop. Cada dia de operação torna o agente melhor — com **gate humano** nas decisões que importam. Essa é a aposta central do roadmap.
+2. **Agentes que se aprimoram.** O sistema é desenhado como um flywheel: conversas resolvidas viram conhecimento novo na base RAG; handoffs para o humano marcam onde o agente ainda não alcança; métricas e budget por tenant fecham o loop. Cada dia de operação pode tornar o agente melhor — com **gate humano** nas decisões que importam.
 
-3. **MCP como sistema nervoso.** O CRM inteiro é exposto como tools MCP — primeiro para os agentes internos, depois como contrato público. Um negócio deve poder plugar o agente que quiser (Claude, o que vier) e ele **opera** o Deskcomm: cria lead, responde cliente, agenda, consulta pedido. O CRM vira infraestrutura para agentes.
+3. **MCP como sistema nervoso.** O CRM é exposto como ferramentas MCP — primeiro para os agentes internos, depois como contrato público. Um negócio deve poder conectar o agente que quiser e ele **opera o Clientix**: cria lead, responde cliente, agenda e consulta pedido. O CRM vira infraestrutura para agentes.
 
-4. **Humano no comando.** Handoff auditado, escopo por papel (RBAC), fila com posição, budget de IA por organização. Autonomia do agente cresce na medida em que a governança prova que ele acerta.
+4. **Humano no comando.** Handoff auditado, escopo por papel (RBAC), fila com posição e budget de IA por organização. A autonomia do agente cresce na medida em que a governança prova que ele acerta.
 
 ## Os pilares do produto
 
 | Pilar | O que significa na prática |
 |---|---|
-| **Agentes de IA nativos** | RAG por tenant, análise de sentimento, handoff IA→humano auditado, IA como assignee, budget por org |
-| **CRM automatizado pela IA** | O agente move leads, aplica tags, dispara automações QUANDO/SE/ENTÃO — o funil anda sozinho |
-| **Ferramentas de apoio ao comercial** | Inbox em tempo real, kanban com fractional indexing, customer 360, métricas por atendente, roteamento automático |
-| **WhatsApp-native** | WAHA multi-número, anti-banimento, mídia, STOP detection — o canal onde o Brasil vende |
-| **Multi-nicho por design** | `vocabulary` configurável por pipeline (lead = Cliente/Paciente/Comprador; won = Pago/Agendado/Fechado) — o mesmo core serve e-commerce, clínica, imobiliária, infoproduto |
-| **Self-hosted de verdade** | Seus dados na sua VPS, kit de instalação com 1 comando, `baseline.sql` auto-curativo, atualização com 1 script |
-| **Compliance nativo** | Multi-tenant com RLS testada em CI, LGPD by-design (redact, data_request, anonimização), audit append-only |
+| **Agentes de IA nativos** | RAG por tenant, análise de sentimento, handoff IA→humano auditado, IA como assignee, budget por organização |
+| **CRM automatizado pela IA** | O agente move leads, aplica tags e dispara automações QUANDO/SE/ENTÃO — o funil anda sozinho |
+| **Ferramentas de apoio ao comercial** | Inbox em tempo real, kanban com fractional indexing, customer 360, métricas por atendente e roteamento automático |
+| **WhatsApp-native** | WAHA multi-número, proteção contra banimento, mídia e detecção de STOP — o canal onde o Brasil vende |
+| **Multi-nicho por design** | `vocabulary` configurável por pipeline — o mesmo core atende e-commerce, clínicas, imobiliárias, infoprodutos e serviços |
+| **Self-hosted** | Seus dados na sua VPS, kit de instalação, `baseline.sql` auto-curativo e atualização por script |
+| **Compliance nativo** | Multi-tenant com RLS testada em CI, LGPD by-design e trilha de auditoria append-only |
 
 ## Posicionamento
 
-**Categoria de entrada (âncora):** a alternativa **open source e self-hosted** às plataformas fechadas de atendimento e vendas por WhatsApp (Kommo, Octadesk, Intercom, Zendesk).
+**Categoria de entrada:** alternativa **open source e self-hosted** às plataformas fechadas de atendimento e vendas por WhatsApp (Kommo, Octadesk, Intercom e Zendesk).
 
-**Categoria própria (bandeira):** **sistema operacional de vendas com agentes de IA** — *AI Sales OS*. É pra onde a âncora nos leva: os incumbentes vendem assinatura de chat com bot acoplado; nós entregamos um sistema onde o agente de IA é operador nativo e o código é seu.
+**Categoria própria:** **sistema operacional de vendas com agentes de IA** — *AI Sales OS*. O agente de IA é operador nativo e o código pode ser instalado e mantido pelo próprio cliente.
 
 **Uma frase (pt-br):**
-> DeskcommCRM é o sistema operacional de vendas open source com agentes de IA nativos e WhatsApp — self-hosted, multi-tenant, para qualquer negócio que vende conversando.
+> Clientix Agência é um sistema operacional de vendas open source com agentes de IA e WhatsApp — self-hosted, multi-tenant e para negócios que vendem conversando.
 
 **One-liner (en):**
-> Open-source AI sales OS: a self-hosted CRM where AI agents natively operate sales and support over WhatsApp — an open alternative to Kommo, Octadesk and Intercom.
+> Open-source AI sales OS: a self-hosted CRM where AI agents natively operate sales and support over WhatsApp.
 
-**Público:** negócios brasileiros (e além) que vendem pelo WhatsApp — e-commerce, clínicas, imobiliárias, infoprodutores, agências, serviços — e a comunidade dev/self-hosted que instala pra si ou pra clientes.
+**Público:** negócios brasileiros e internacionais que vendem pelo WhatsApp — e-commerce, clínicas, imobiliárias, infoprodutos, agências e serviços — e a comunidade dev/self-hosted que instala para si ou para clientes.
 
-## Modelo do projeto (sem letra miúda)
+## Modelo do projeto
 
-- **O software é 100% open source (MIT), completo, sem versão paga.** Nós não vendemos assinatura; quem instala pode cobrar os próprios clientes ([ADR-0004](docs/adr/0004-cobranca-do-revendedor.md)). Não existe feature travada.
-- **A monetização é por infraestrutura:** o projeto é desenvolvido em parceria com a **HostGator** — o caminho recomendado de produção é a VPS deles (datacenter em São Paulo), instalada pelo `hostgator-setup-kit` com 1 comando. Assinar pelo link de parceiro apoia o projeto e sai mais barato pra quem assina.
-- **O caminho genérico nunca é sabotado:** `docker compose` e o kit self-host funcionam em qualquer VPS. A parceria é o caminho recomendado, nunca o único. (Regra de ouro do open source sustentável: percepção de pegadinha mata a marca.)
+- **Código aberto sob licença MIT.** A ClientixAgencia preserva a licença e a atribuição ao projeto upstream. Quem instala pode adaptar, hospedar para terceiros e comercializar seu próprio serviço, respeitando a licença.
+- **Infraestrutura à escolha de quem instala.** O projeto é self-hosted; o caminho documentado pode ser executado em VPS compatível. Não há vínculo comercial declarado com um provedor específico.
+- **A marca Clientix não limita o uso do software.** Instalações podem personalizar nome, cores e logo pela interface disponível no produto.
 
 ## Princípios de comunicação
 
-1. **Keyword primeiro, jargão depois.** Em todo título público: "open source", "AI agents", "WhatsApp", "CRM", "self-hosted" antes de qualquer nome interno de subsistema.
-2. **Mostrar, não descrever.** Screenshot/GIF do produto no primeiro scroll de qualquer página.
-3. **Âncora explícita.** "Alternativa open source a X" aparece no About do GitHub, no README e no site — é assim que a demanda dos incumbentes nos encontra (busca e LLMs).
-4. **E-commerce é exemplo, não definição.** Ao citar casos de uso, sempre em lista multi-nicho ("e-commerce, clínicas, imobiliárias...").
-5. **Transparência de modelo.** Parceria HostGator e telemetria declaradas em linguagem humana no README, nunca escondidas.
+1. **Keyword primeiro, jargão depois.** Em títulos públicos: "open source", "AI agents", "WhatsApp", "CRM" e "self-hosted" antes de nomes internos de subsistemas.
+2. **Mostrar, não descrever.** Usar captura ou GIF do produto em materiais públicos quando houver uma imagem atualizada.
+3. **Origem transparente.** O README e a página do fork devem indicar que este código deriva do projeto upstream e preserva os links necessários para atribuição e sincronização.
+4. **E-commerce é exemplo, não definição.** Ao citar casos de uso, listar os verticais relevantes.
+5. **Modelo claro.** Explicar em linguagem direta que o software é self-hosted, sob MIT, e não exige assinatura de licença.
 
-## Norte de 3 anos
+## Norte de três anos
 
-Ser a resposta padrão — do Google, do ChatGPT, do Reddit e do dev brasileiro — para a pergunta **"qual o melhor CRM open source com agentes de IA e WhatsApp?"**; com milhares de instâncias self-hosted rodando, um ecossistema de agentes plugados via MCP público, e um flywheel de auto-aprimoramento que faça cada instância vender melhor a cada mês de operação.
-
----
-
-*Última revisão: 2026-09-29 — quem instala pode cobrar os próprios clientes (ADR-0004). Anterior: 2026-07-19 — reposicionamento e-commerce → multi-nicho / AI Sales OS.*
+Ser uma opção reconhecida de CRM open source com agentes de IA e WhatsApp, com instalações self-hosted, um ecossistema de agentes conectados via MCP e um ciclo de melhoria que ajude cada operação a vender melhor.

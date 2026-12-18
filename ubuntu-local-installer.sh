@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DeskcommCRM - Instalador Automático (Local Ubuntu VM)
+# Clientix Agência - Instalador Automático (Local Ubuntu VM)
 # Este script prepara a VM, sobe o Supabase local (PostgreSQL + Auth +
 # PostgREST + Storage + Realtime), inicializa os serviços da aplicação e cria
 # o usuário Admin.
@@ -36,9 +36,9 @@ fi
 
 # Se não estivermos na raiz do projeto, clona e entra nele.
 if [ ! -f "package.json" ]; then
-  step "Clonando o repositório DeskcommCRM..."
-  git clone https://github.com/melgarafael/DeskcommCRM.git
-  cd DeskcommCRM
+  step "Clonando o repositório Clientix Agência..."
+  git clone https://github.com/rafaelbravik/ClientixAgencia.git
+  cd ClientixAgencia
 fi
 
 if ! command -v pnpm >/dev/null 2>&1; then
@@ -186,7 +186,7 @@ APP_PORT=$APP_PORT
 SENTRY_DSN=$SENTRY_ESCOLHIDO
 EOF
 
-step "Subindo os serviços do DeskcommCRM (App, Worker, WAHA, Redis)..."
+step "Subindo os serviços do Clientix Agência (App, Worker, WAHA, Redis)..."
 ./scripts/local-stack.sh up
 
 step "Criando usuário Administrador..."

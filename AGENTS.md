@@ -15,6 +15,11 @@ inteiro exposto por MCP. Multi-tenant com RLS desde o dia 1; LGPD nativa. Moneti
 **self-host em VPS**, não assinatura. Posicionamento: [`VISION.md`](VISION.md); estado real de
 implementação: [`docs/current-state.md`](docs/current-state.md).
 
+**Identidade deste fork:** o produto e os novos materiais públicos usam a marca **Clientix
+Agência**. A origem `melgarafael/DeskcommCRM` e o remoto `upstream` devem continuar explícitos
+para atribuição e sincronização. Preserve nomes técnicos herdados quando renomeá-los puder quebrar
+instalações existentes; não os use como marca em telas, e-mails ou instruções novas.
+
 **Consequência que muda como você trabalha:** o produto é distribuído como código. Quem instala
 numa VPS **é** o usuário. Uma mudança que funciona na máquina do dev e quebra no clone fresco é
 **bug de produto**, não detalhe de ambiente. Nada que exija edição manual de arquivo na VPS entra.
@@ -556,11 +561,9 @@ casar, mesmo que a pessoa não saiba que ele existe. Fora de um clone (ou num cl
 | contribuir: corrigir bug, abrir ou atualizar PR, migration, conflito com a `main` | `deskcomm-contribuir` — que fica quieto quando `bash .agents/skills/deskcomm-contribuir/scripts/quem-sou.sh` responde `mantenedor` |
 | escrever ou revisar código aqui | `deskcomm-doutrina` (as três regras que mais custam) e `sistema-vivo` (o gate de arquitetura) |
 
-Os guias têm vitrine pública em [deskcomm.com.br/guias](https://www.deskcomm.com.br/guias) (pt-BR,
-en, es), escrita à mão no repositório `deskcomm-site` (`conteudo/guias.ts`). Guia criado,
-renomeado ou com comando novo → o PR avisa que aquela página precisa acompanhar. Ela sai do mesmo
-PR do `deskcomm-site` que a página de changelog; quem quiser saber se já está no ar usa o `curl` da
-seção "A vitrine" em [`docs/doctrine/versionamento.md`](docs/doctrine/versionamento.md).
+As vitrines de guias e changelog em `deskcomm.com.br` pertencem ao projeto upstream. Não publique
+material da Clientix nelas. Até haver uma vitrine própria, mantenha a documentação neste repositório
+e publique as versões nas [releases da ClientixAgencia](https://github.com/rafaelbravik/ClientixAgencia/releases).
 
 ## Regra final — não invente
 
@@ -576,11 +579,8 @@ nunca o número. O número é calculado a partir do conjunto; confira com `pnpm 
 corte com `pnpm release:cortar`. Régua e porquê: [`docs/doctrine/versionamento.md`](docs/doctrine/versionamento.md).
 Quem instalou lê o [`CHANGELOG.md`](CHANGELOG.md) antes de rodar `update.sh` — mudança que exige
 ação manual aparece sob "⚠️ Requer atenção".
-Toda versão publicada aparece também em [deskcomm.com.br/changelog](https://www.deskcomm.com.br/changelog)
-(pt-BR, en, es): a LP lê o `CHANGELOG.md` da `main`, ninguém escreve release no site, e o último
-passo do corte reprova se a versão não chegou lá. Mudar o cabeçalho `## [X.Y.Z] — AAAA-MM-DD` quebra
-essa página — ver "A vitrine" em `docs/doctrine/versionamento.md`. Enquanto as três páginas não
-responderem 200, esse passo reprova TODO corte; o `curl` que mede isso abre aquela seção.
+As releases da Clientix ficam no GitHub da ClientixAgencia. O site e o changelog do projeto upstream
+continuam sob responsabilidade do upstream; não altere nem publique conteúdo neles a partir deste fork.
 
 **Regra final — não invente.** Este repositório tem PRDs, specs, regras de negócio e doutrina
 escritos. Nunca invente regra de negócio, número, SLA ou comportamento de produto. Se a regra não
