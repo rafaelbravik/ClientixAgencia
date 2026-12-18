@@ -1,9 +1,9 @@
 ---
 impacto: nada_mudou
 secao: alterado
-titulo: A marca do produto passa a exibir Clientix Agência
+titulo: As caixas de seleção acompanham a cor da marca Clientix
 ---
 
-O logotipo dentro do produto identifica a instalação como Clientix Agência, e
-caixas de seleção nativas acompanham a cor configurada para a marca. Não é
-necessário alterar configurações.
+As caixas de seleção e os botões de opção nativos passam a usar a cor de destaque
+configurada para a marca, também no tema escuro. Não é necessário alterar
+configurações.

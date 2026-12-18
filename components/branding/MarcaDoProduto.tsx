@@ -77,11 +77,6 @@ export function LogotipoDoProduto({ nome, className, decorativo = false }: Props
           Clientix
         </text>
       </g>
-      <g data-marca-parte="sufixo" className={SUFIXO_CLARO_ESCURO}>
-        <text x="194" y="137" fontSize="28" fontWeight="500" letterSpacing="5" fontFamily="inherit">
-          AGÊNCIA
-        </text>
-      </g>
     </svg>
   );
 }
