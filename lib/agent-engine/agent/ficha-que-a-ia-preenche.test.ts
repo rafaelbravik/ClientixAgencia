@@ -8,7 +8,7 @@
  * certo de cada arquivo. O comportamento em si (rodar as funções) mora em
  * `ficha-comportamento.test.ts` e na ponte `ficha-no-turno-da-ponte.test.ts`.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const ler = (caminho: string): string => readFileSync(caminho, "utf8");
