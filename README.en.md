@@ -342,6 +342,23 @@ Details: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ---
 
+## 🛠️ Development database
+
+For a new Supabase project used for development, enable the extensions before applying the schema. Otherwise, `baseline.sql` can stop at `type public.vector does not exist`.
+
+```bash
+psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -c \
+  'create extension if not exists vector with schema public;
+   create extension if not exists citext with schema public;
+   create extension if not exists pg_trgm with schema public;'
+
+psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f supabase/baseline.sql
+```
+
+See [`docs/SETUP.md`](docs/SETUP.md) for the integrations and complete local setup guide.
+
+---
+
 ## 📁 Structure
 
 ```
