@@ -28,6 +28,10 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { fail, ok } from "@/lib/api/wrappers";
 import { audit } from "@/lib/audit";
 import { createAdminClient } from "@/lib/supabase/admin";
+import {
+  lojaEmMaisDeUmaEmpresa,
+  recusarLojaEmMaisDeUmaEmpresa,
+} from "@/lib/nuvemshop/loja-em-varias-empresas";
 import { createLgpdRequest, findContactByExternalId } from "@/lib/lgpd/repository";
 import {
   abrirCicloLgpd,
@@ -55,7 +59,8 @@ interface NuvemshopCustomerRedactPayload {
     phone?: string | null;
     [k: string]: unknown;
   };
-  orders_requested?: Array<number | string>;
+  /** Pedidos do titular, como a Nuvemshop documenta o `customers/redact`. */
+  orders_to_redact?: Array<number | string>;
   [k: string]: unknown;
 }
 
@@ -117,6 +122,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     .eq("store_metadata->>store_id", storeId)
     .maybeSingle();
 
+  if (lojaEmMaisDeUmaEmpresa(lookupErr)) {
+    return recusarLojaEmMaisDeUmaEmpresa(
+      rawBody,
+      req.headers.get("x-linkedstore-hmac-sha256"),
+      storeId,
+      "customer/redact",
+    );
+  }
   if (lookupErr || !integration) {
     console.warn(`[lgpd-customer-redact] tenant not found for store_id=${storeId}`);
     // Intentional 404 — this is a LGPD endpoint; fail-open would be wrong.
@@ -237,10 +250,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       receivedAt: now,
       slaDays: 15,
       payload: {
-        // Store customer object for worker — PII stays here, not in audit log
-        customer: body.customer ?? null,
+        // Minimização: só o id na loja. O worker acha o contato por `contact_id`
+        // e `external_customer_id` e não lê e-mail, telefone nem documento;
+        // o e-mail serve só à busca acima, em memória (migration 9768 limpa os antigos).
+        customer: customerId !== null ? { id: body.customer?.id } : null,
         store_id: storeId,
-        orders_requested: body.orders_requested ?? [],
+        orders_to_redact: body.orders_to_redact ?? [],
         webhook_log_id: webhookLogId,
         // Non-sensitive headers for traceability
         x_request_id: req.headers.get("x-request-id") ?? null,

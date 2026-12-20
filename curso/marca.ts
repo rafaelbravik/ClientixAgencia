@@ -67,11 +67,11 @@ export function lerMarca(texto: string): MarcaDoCurso {
   return resultado.data;
 }
 
-const TITULO_PADRAO = "<title>Curso DeskComm</title>";
-const QUADRADO_PADRAO = '<span class="marca-d" aria-hidden="true">D</span>';
-const NOME_PADRAO = '<span class="marca-nome">DeskComm</span>';
+const TITULO_PADRAO = "<title>Curso Clientix</title>";
+const QUADRADO_PADRAO = '<span class="marca-d" aria-hidden="true">C</span>';
+const NOME_PADRAO = '<span class="marca-nome">Clientix</span>';
 const DESCRICAO_PADRAO =
-  "Curso em imagens do DeskComm: cada tela do sistema com fotos reais, setas e um simulador para treinar.";
+  "Curso em imagens do Clientix: cada tela do sistema com fotos reais, setas e um simulador para treinar.";
 
 /** Cabeçalho do documento completo: publicação com base ou com marca. */
 export const CABECALHO = `<!doctype html>
@@ -141,7 +141,7 @@ export function aplicarMarca(documento: string, marca?: MarcaDoCurso | null): st
 
   // O que restou da marca padrão (título dinâmico, navegação, texto de apoio)
   // recebe o nome contratado. Nenhuma marca do produto sobrevive no pacote.
-  return saida.replace(/DeskComm|Deskcomm/g, () => marca.nome);
+  return saida.replace(/Clientix/g, () => marca.nome);
 }
 
 /**

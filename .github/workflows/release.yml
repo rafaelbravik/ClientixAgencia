@@ -260,6 +260,7 @@ jobs:
           # sai com "não é corte" —, e perguntar mesmo assim fazia um soluço da
           # API pintar de vermelho o workflow num merge que não corta nada.
           corte_do_app=nao
+          sincronizacao_da_base=nao
           quem_abriu="(não consultado: este push não apagou fragmento)"
           if [ "${removidos}" -gt 0 ]; then
             if [ -n "${APP_SLUG}" ]; then
@@ -270,17 +271,32 @@ jobs:
             fi
 
             prs=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" \
-                --jq '.[] | "\(.user.login)\t\(.user.type)\t\(.head.ref)\t\(.head.repo.full_name // "-")\t\(.number)"' 2>/dev/null) || {
+                --jq '.[] | "\(.user.login)\t\(.user.type)\t\(.head.ref)\t\(.head.repo.full_name // "-")\t\(.number)\t\(.head.sha)"' 2>/dev/null) || {
               echo "::error::A guarda não conseguiu perguntar à API quem abriu o PR de origem de ${GITHUB_SHA:0:8} — sem prova de identidade a tag NÃO é criada."
               exit 1
             }
 
             quem_abriu="(nenhum PR de origem: o commit foi empurrado direto para a main)"
             primeiro=""
-            while IFS="$(printf '\t')" read -r login tipo ref repo numero; do
+            while IFS="$(printf '\t')" read -r login tipo ref repo numero head_sha; do
               [ -n "${numero:-}" ] || continue
               descricao="${login} (${tipo}) — PR #${numero}, head ${ref} em ${repo}"
               [ -n "${primeiro}" ] || primeiro="${descricao}"
+              # A sync upstream pode remover fragments que a origem já consumiu.
+              # Só ignora esse caso quando a PR usa o prefixo reservado, termina
+              # num merge commit e essa ponta está contida no push atual.
+              if [ "${repo}" = "${GITHUB_REPOSITORY}" ] && [ -n "${head_sha:-}" ] && [ "${head_sha}" != "-" ]; then
+                case "${ref}" in
+                  clientix/upstream-sync-*)
+                    pais=$(git rev-list --parents -n 1 "${head_sha}" 2>/dev/null || true)
+                    quantidade_de_pais=$(printf '%s\n' "${pais}" | awk 'NF { print NF; exit }')
+                    if [ "${quantidade_de_pais:-0}" -ge 3 ] && git merge-base --is-ancestor "${head_sha}" "${GITHUB_SHA}"; then
+                      sincronizacao_da_base=sim
+                      quem_abriu="${descricao} (merge de sincronização confirmado)"
+                    fi
+                    ;;
+                esac
+              fi
               if [ -n "${esperado}" ] && [ "${login}" = "${esperado}" ] && [ "${tipo}" = "Bot" ]; then
                 # Prova 1: o PR de origem foi aberto pelo bot do App que este
                 # workflow usa. Só quem tem a chave do App se apresenta assim.
@@ -333,10 +349,14 @@ jobs:
 
           echo "fragmentos removidos por este commit: ${removidos}"
           echo "quem abriu o PR de origem: ${quem_abriu}"
+          echo "sincronização upstream confirmada: ${sincronizacao_da_base}"
           echo "fragmentos vivos que exigem ação: ${exigem_acao:-nenhum}"
 
           if git rev-parse -q --verify "refs/tags/v${versao}" >/dev/null; then
             echo "v${versao} já existe — nada a cortar"
+            echo "cortar=nao" >> "$GITHUB_OUTPUT"
+          elif [ "${sincronizacao_da_base}" = "sim" ]; then
+            echo "::notice::A sincronização da main base não é um corte de release; os fragmentos já consumidos na origem não criam tag na Clientix."
             echo "cortar=nao" >> "$GITHUB_OUTPUT"
           elif [ "${removidos}" -eq 0 ]; then
             echo "::notice::O CHANGELOG anuncia ${versao} sem tag, mas este push não apagou fragmento nenhum."

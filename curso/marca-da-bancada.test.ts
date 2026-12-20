@@ -7,7 +7,7 @@
  * elas são imagens de uma instalação real, e a instalação da bancada não tinha
  * marca nenhuma — o logo era o do produto e o nome, o da clínica de
  * demonstração. Um revendedor que publica o curso para o cliente final
- * continua vendo o DeskComm dentro das telas.
+ * continua vendo o Clientix dentro das telas.
  *
  * Este teste guarda as QUATRO promessas que fecham esse buraco:
  *
@@ -187,7 +187,7 @@ describe("marca da bancada: as duas camadas recebem a marca", () => {
     expect(rpc?.dados).toMatchObject({ p_org: ORG, p_actor: ATOR });
     // O NOME E A COR TAMBÉM vão para a organização: sem isto, a camada dela
     // ficaria com o nome e a cor do produto, e o menu da foto —
-    // `activeOrg.marca.nome` — continuaria dizendo DeskcommCRM. A asserção
+    // `activeOrg.marca.nome` — continuaria dizendo Clientix. A asserção
     // olha o CONTEÚDO enviado, porque `toMatchObject` sem o nome passaria
     // mesmo com a escrita quebrada.
     expect(rpc?.dados).toMatchObject({

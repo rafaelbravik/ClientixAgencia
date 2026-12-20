@@ -67,8 +67,8 @@ const LOGIN_DO_APP = "deskcommcrm-release[bot]";
 const REPO_DE_CIMA = "melgarafael/DeskcommCRM";
 
 /** Uma linha no formato que o `--jq` da guarda produz: cinco campos por TAB. */
-function linhaDaApi(login: string, tipo: string, ref: string, repo: string, numero: number): string {
-  return [login, tipo, ref, repo, String(numero)].join("\t");
+function linhaDaApi(login: string, tipo: string, ref: string, repo: string, numero: number, headSha = "-"): string {
+  return [login, tipo, ref, repo, String(numero), headSha].join("\t");
 }
 
 /** Corte real do App (PR #1160, 3a4df3cb) — só o head é o do repositório sintético. */
@@ -199,6 +199,29 @@ function corteDeMentira(nomeDoBranch: string, autor: string): string {
   // os dois commits que a guarda antiga podia olhar trazem o nome dela.
   git(["merge", "-q", "--no-ff", "-m", `Merge pull request #9999 from ${nomeDoBranch}`, nomeDoBranch], { autor });
   return git(["rev-parse", "HEAD"]);
+}
+
+/** Merge upstream na branch de sync e depois essa ponta na main, como a PR real. */
+function sincronizacaoDaBase(): { final: string; ponta: string } {
+  fragmento("legado.md");
+  commit("main: fragmento pendente");
+  git(["checkout", "-q", "-b", "base/main"]);
+  rmSync(join(repo, ".changes/legado.md"));
+  commit("upstream: fragmento já consumido");
+  git(["checkout", "-q", "main"]);
+  git(["checkout", "-q", "-b", "clientix/upstream-sync-2026-12-20"]);
+  git(["merge", "-q", "--no-ff", "-m", "sync upstream", "base/main"]);
+  const ponta = git(["rev-parse", "HEAD"]);
+  git(["checkout", "-q", "main"]);
+  git([
+    "merge",
+    "-q",
+    "--no-ff",
+    "-m",
+    "Merge pull request #9998 from clientix/upstream-sync-2026-12-20",
+    "clientix/upstream-sync-2026-12-20",
+  ]);
+  return { final: git(["rev-parse", "HEAD"]), ponta };
 }
 
 interface Resultado {
@@ -338,6 +361,41 @@ describe("a alternativa que a issue cita: head `release/*` do repositório de ci
     const r = rodarGuarda(corte, "");
     expect(r.status, "a guarda tem de sair com 1, e não morrer por outro motivo").toBe(1);
     expect(r.saida).toMatch(/nenhum PR de origem/);
+  });
+});
+
+describe("uma sincronização upstream confirmada não é um corte de release", () => {
+  it("aceita a remoção de fragmentos quando a branch reservada contém um merge real", () => {
+    const { final, ponta } = sincronizacaoDaBase();
+    const resposta = linhaDaApi(
+      "rafaelbravik",
+      "User",
+      "clientix/upstream-sync-2026-12-20",
+      REPO_DE_CIMA,
+      9998,
+      ponta,
+    );
+    const r = rodarGuarda(final, resposta);
+    expect(r.status, `a guarda derrubou a sync: ${r.saida}`).toBe(0);
+    expect(r.decisao).toBe("nao");
+    expect(r.saida).toMatch(/sincronização upstream confirmada: sim/);
+  });
+
+  it("não aceita o prefixo reservado sozinho, sem merge commit na ponta da PR", () => {
+    const final = corteDeMentira("clientix/upstream-sync-falso", "Fulano de Tal");
+    const ponta = git(["rev-parse", `${final}^2`]);
+    const resposta = linhaDaApi(
+      "rafaelbravik",
+      "User",
+      "clientix/upstream-sync-falso",
+      REPO_DE_CIMA,
+      9998,
+      ponta,
+    );
+    const r = rodarGuarda(final, resposta);
+    expect(r.status, "a guarda tem de sair com 1, e não morrer por outro motivo").toBe(1);
+    expect(r.saida).toMatch(/não foi aberto pelo App da release/);
+    expect(r.saida).toMatch(/sincronização upstream confirmada: nao/);
   });
 });
 

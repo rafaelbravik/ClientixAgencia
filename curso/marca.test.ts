@@ -42,6 +42,13 @@ function corpo(): string {
 const documento = () => CABECALHO + corpo();
 
 describe("marca do curso: sem configuração nada muda", () => {
+  it("usa Clientix como marca padrão do curso", () => {
+    const doc = documento();
+    expect(doc).toContain("<title>Curso Clientix</title>");
+    expect(doc).toContain('<span class="marca-nome">Clientix</span>');
+    expect(doc).not.toMatch(/DeskComm|Deskcomm/);
+  });
+
   it("devolve o documento idêntico quando não há marca configurada", () => {
     const doc = documento();
     expect(aplicarMarca(doc, undefined)).toBe(doc);
@@ -93,7 +100,7 @@ describe("marca do curso: a variante white-label", () => {
   });
 
   it("recusa mexer num documento cujas âncoras da marca sumiram", () => {
-    const doc = documento().replace('<span class="marca-nome">DeskComm</span>', "");
+    const doc = documento().replace('<span class="marca-nome">Clientix</span>', "");
     expect(() => aplicarMarca(doc, MARCA)).toThrow(/marca-nome/);
   });
 });

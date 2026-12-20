@@ -8,7 +8,7 @@
  * cabeçalho, cor e descrição do `index.html`. As FOTOS, não: elas são imagens
  * de uma instalação real, e a instalação da bancada não tinha marca nenhuma —
  * o logo era o do produto e o nome, o da clínica de demonstração. Um revendedor
- * que publica o curso para o cliente final continua vendo o DeskComm dentro das
+ * que publica o curso para o cliente final continua vendo o Clientix dentro das
  * telas.
  *
  * Este módulo é a ponte: ele aplica a marca do revendedor NA BANCADA, antes
