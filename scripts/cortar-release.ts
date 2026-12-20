@@ -134,6 +134,11 @@ function main(argv: readonly string[]): number {
 
   const bump = calcularBump(fragmentos.map((f) => f.impacto), pedidoMajor);
   const versao = proximaVersao(base, bump);
+  // Uma sync da base pode avançar o CHANGELOG sem criar uma release Clientix.
+  // A nova versão segue a seção mais recente, mas a comparação começa na última
+  // tag publicada neste fork; caso contrário, o link apontaria para uma tag que
+  // existe só no repositório upstream.
+  const anteriorPublicado = maiorTagLocal() ?? base;
   const secao = montarSecao(fragmentos, versao, hoje());
 
   process.stdout.write(`${base} + ${bump} = ${versao}  (${fragmentos.length} fragmento(s))\n`);
@@ -146,7 +151,7 @@ function main(argv: readonly string[]): number {
     return 0;
   }
 
-  fs.writeFileSync(CHANGELOG, aplicarNoChangelog(changelog, secao, base, compararUrl));
+  fs.writeFileSync(CHANGELOG, aplicarNoChangelog(changelog, secao, anteriorPublicado, compararUrl));
   for (const f of fragmentos) fs.rmSync(path.join(DIR_FRAGMENTOS, f.arquivo));
   process.stdout.write(`\nCHANGELOG.md atualizado; ${fragmentos.length} fragmento(s) consumido(s).\n`);
   process.stdout.write("A tag NÃO é criada aqui — ela nasce no CI, do merge do PR de release.\n");

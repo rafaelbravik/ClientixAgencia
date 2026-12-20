@@ -28,6 +28,7 @@ import { useTrocaDeOrganizacaoDaConversa } from "@/hooks/inbox/useTrocaDeOrganiz
 import { ConversationList } from "./ConversationList";
 import { CoresDosCanaisProvider } from "@/hooks/channels/useCoresDosCanais";
 import { BarraDeAcoesEmLote } from "./BarraDeAcoesEmLote";
+import { EtiquetarConversasEmLote } from "./EtiquetarConversasEmLote";
 import { InboxFilters, type InboxFiltersValue, type InboxTab } from "./InboxFilters";
 import { ChatThread } from "./ChatThread";
 import { Composer, type ComposerHandle, type RascunhoDoComposer } from "./Composer";
@@ -39,6 +40,7 @@ import { VagaDoAssistente } from "@/components/assistente-gerencial/VagaDoAssist
 import { CRMSidePanel } from "./CRMSidePanel";
 import { ColunaDaInbox } from "./ColunaDaInbox";
 import { gradeDoDesktop } from "@/lib/inbox/hierarquia-da-inbox";
+import { disposicaoDaTela, type LayoutDeExtensao } from "@/lib/extensions/layout";
 import type { ModuloDaLateral } from "@/lib/inbox/modulos-da-lateral";
 import type { AbaDaPessoa } from "@/lib/inbox/abas-da-inbox";
 import type { Message as ConversationMensagem } from "@/lib/types/messaging";
@@ -300,8 +302,18 @@ interface InboxLayoutProps {
    * O painel do contato começa recolhido? Vem do cookie lido no SERVIDOR
    * (`app/app/inbox/page.tsx`), como `sidebar_collapsed` no layout da casca: é o
    * que evita o painel nascer aberto e pular para trilho depois da hidratação.
+   *
+   * `undefined` = a pessoa nunca escolheu (cookie ausente) — só aí a disposição
+   * da extensão decide. Quem abriu ou recolheu pelo botão manda (#5977).
    */
   painelRecolhidoInicial?: boolean;
+  /**
+   * A disposição de layout escolhida pela organização numa extensão (#5977).
+   * `null` = nenhuma (o padrão do produto). Vem do SERVIDOR (`app/app/inbox/page.tsx`)
+   * pelo mesmo motivo do recolhido: o primeiro paint já nasce na disposição.
+   * Não troca cor nenhuma — só a forma como as colunas da Inbox se apresentam.
+   */
+  layoutDeExtensao?: LayoutDeExtensao | null;
   /**
    * Quais módulos da lateral do contato aparecem, e em que ordem (#3008).
    *
@@ -316,6 +328,12 @@ interface InboxLayoutProps {
    * (`carregarAbasDaInbox`), pela mesma razão dos módulos acima.
    */
   abasDaInbox?: AbaDaPessoa[];
+  /**
+   * A organização assina as mensagens dos atendentes (#6541). Lido no SERVIDOR
+   * porque a configuração da assinatura é rota de gestor — o atendente não a
+   * lê — e só decide se o compositor mostra «Enviar sem assinatura».
+   */
+  assinaHumanos?: boolean;
 }
 
 export function InboxLayout(props: InboxLayoutProps = {}) {
@@ -326,9 +344,11 @@ export function InboxLayout(props: InboxLayoutProps = {}) {
 function InboxNoEscopo({
   initialSelectedId = null,
   rascunho = null,
-  painelRecolhidoInicial = false,
+  painelRecolhidoInicial,
+  layoutDeExtensao = null,
   modulosDaLateral,
   abasDaInbox,
+  assinaHumanos = false,
 }: InboxLayoutProps = {}) {
   const t = useT();
   const { activeOrg, user } = useAuth();
@@ -452,7 +472,12 @@ function InboxNoEscopo({
    * esquerda (`toggleSidebar`). O estado local dá o retorno IMEDIATO do clique —
    * sem ele o painel só reagiria depois da volta ao servidor.
    */
-  const [painelRecolhido, setPainelRecolhido] = useState(painelRecolhidoInicial);
+  const [painelRecolhido, setPainelRecolhido] = useState(
+    // A escolha da PESSOA vence a da empresa: o layout da extensão só é o ponto
+    // de partida de quem ainda não mexeu no botão (doc 535, opção A).
+    painelRecolhidoInicial ??
+      disposicaoDaTela(layoutDeExtensao, "inbox") === "inbox-em-trilho",
+  );
   const alternarPainelDoContato = useCallback(() => {
     const proximo = !painelRecolhido;
     setPainelRecolhido(proximo);
@@ -829,6 +854,16 @@ function InboxNoEscopo({
     (user.is_platform_admin && !user.support) || roleAtLeast(activeOrg?.role, "agent");
   const selecao = useSelecaoEmLote();
   const lote = useBulkConversations();
+  // O "Etiquetar" do lote age no CONTATO de cada conversa marcada (a etiqueta
+  // que a linha mostra é a dele), sem repetir quem tem mais de uma conversa.
+  const contatosDoLote = [
+    ...new Set(
+      conversasDaLista
+        .filter((c) => selecao.selecionados.has(c.id) && podeAgir(c.id))
+        .map((c) => c.contact_id)
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ];
 
   const rodarLote = useCallback(
     (action: AcaoEmLote, toUserId?: string, reason?: string) => {
@@ -1199,6 +1234,7 @@ function InboxNoEscopo({
        */
       data-realtime-status={listQ.realtimeStatus}
       data-refetch-divergencias={listQ.seguranca?.divergencias ?? 0}
+      data-layout-de-extensao={disposicaoDaTela(layoutDeExtensao, "inbox") ?? undefined}
     >
       {/*
         NO CELULAR, UMA COISA POR VEZ.
@@ -1242,6 +1278,14 @@ function InboxNoEscopo({
             onDevolverAoAutomatico={() => rodarLote("reactivate-bot")}
             onTransferir={(toUserId, reason) => rodarLote("transfer", toUserId, reason)}
             onLimpar={selecao.limpar}
+            etiquetar={
+              <EtiquetarConversasEmLote
+                contatos={contatosDoLote}
+                orgId={activeOrg?.orgId ?? null}
+                pendente={lote.isPending}
+                onFeito={selecao.limpar}
+              />
+            }
           />
         )}
         {filterValue.tab === "unassigned" && (
@@ -1565,6 +1609,7 @@ function InboxNoEscopo({
               // O microfone some no canal que recusa a nota de voz que ele grava
               // (Instagram/Facebook): a pergunta é à capability, nunca ao provider.
               recusaNotaDeVoz={travas.recusaNotaDeVoz}
+              assinaHumanos={assinaHumanos}
               // O aviso é DA conversa da URL: trocar de conversa dentro da inbox
               // não pode deixar um texto sugerido no campo de outra pessoa.
               rascunho={rascunhoVivo}

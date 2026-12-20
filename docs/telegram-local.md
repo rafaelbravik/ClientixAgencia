@@ -1,4 +1,4 @@
-# Telegram no DeskcommCRM
+# Telegram no Clientix Agência
 
 Em **Administração → Recursos opcionais**, ligue **Telegram · bot e conta por telefone**. O recurso usa a chave de módulo existente `canal_bot`. Em **Conexões → Telegram**, um administrador da empresa pode conectar um bot, contas por telefone ou ambos.
 
