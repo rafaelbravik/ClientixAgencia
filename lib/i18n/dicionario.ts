@@ -20863,6 +20863,11 @@ export const DICIONARIO: Traducoes = {
   "Margem bruta": {"es": "Margen bruto"},
   "Nenhum item tem custo cadastrado no catálogo.": {"es": "Ningún ítem tiene costo registrado en el catálogo."},
   "Calculada só sobre {n} de {total} itens: os outros não têm custo cadastrado.": {"es": "Calculado solo sobre {n} de {total} ítems: los demás no tienen costo registrado."},
+  "Calculada só sobre {n} de {total} itens. Fora da conta: {motivos}.": {"es": "Calculado solo sobre {n} de {total} ítems. Fuera del cálculo: {motivos}."},
+  "Nenhum item entra na conta: {motivos}.": {"es": "Ningún ítem entra en el cálculo: {motivos}."},
+  "{n} sem custo cadastrado": {"es": "{n} sin costo registrado"},
+  "{n} com preço a definir": {"es": "{n} con precio a definir"},
+  "{n} em outra moeda": {"es": "{n} en otra moneda"},
   "Sem receita depois dos descontos: não há percentual.": {"es": "Sin ingreso después de los descuentos: no hay porcentaje."},
   "Receita {receita} − custo {custo}, pelo custo atual do catálogo.": {"es": "Ingreso {receita} − costo {custo}, según el costo actual del catálogo."},
   "Só a sua equipe vê. Não vai para o cliente.": {"es": "Solo tu equipo lo ve. No se envía al cliente."},
@@ -21906,6 +21911,12 @@ export const DICIONARIO: Traducoes = {
     es: "Desactivado: la conversación llega, el contacto nace, la IA atiende; solo la ficha no nace. Crear el negocio a mano sigue igual.",
   },
   "Opção de negócio salva.": { es: "Opción de negocio guardada." },
+  "Conversa iniciada pelo celular": { es: "Conversación iniciada por el celular" },
+  "Na hora (como hoje)": { es: "Al momento (como hoy)" },
+  "Só quando o contato responder": { es: "Solo cuando el contacto responda" },
+  "Na hora, a primeira fala do operador pelo celular já abre o card. Só quando o contato responder, a conversa fica no Inbox e o card nasce na resposta, na etapa de entrada.": {
+    es: "Al momento, la primera intervención del operador por el celular ya abre la ficha. Solo cuando el contacto responda, la conversación queda en la Bandeja de entrada y la ficha nace en la respuesta, en la etapa de entrada.",
+  },
   "Acervo ligado: o servidor do canal guarda as conversas deste número. Num número que já estava pareado, guarda daqui em diante; o histórico anterior (cerca de 1 ano) só chega numa vinculação nova. Ocupa disco lá e não é apagado quando o CRM anonimiza um contato.": {
     es: "Acervo activo: el servidor del canal guarda las conversaciones de este número. En un número que ya estaba vinculado, guarda de aquí en adelante; el historial anterior (cerca de 1 año) solo llega en una vinculación nueva. Ocupa disco allí y no se borra cuando el CRM anonimiza un contacto.",
   },
@@ -23152,8 +23163,6 @@ export const DICIONARIO: Traducoes = {
     es: "El navegador rechazó crear la inscripción de Push de este dispositivo, así que los avisos no van a llegar: el interruptor volvió a quedar desactivado.",
   },
   // ─── app no celular (ADR-0006, F1; app/app/settings/aplicativo/_client.tsx) ───
-  "App no celular": { es: "App en el celular" },
-  "Instale o sistema na tela de início do celular e receba os avisos.": { es: "Instala el sistema en la pantalla de inicio del celular y recibe los avisos." },
   "Receber no celular: instalar o app": { es: "Recibir en el celular: instalar la app" },
   "Ligar os avisos em Notificações": { es: "Activar los avisos en Notificaciones" },
   "Esta instalação não tem app no celular.": { es: "Esta instalación no tiene app en el celular." },
@@ -23176,7 +23185,6 @@ export const DICIONARIO: Traducoes = {
   "Depois, abra pelo ícone novo e ligue os avisos em Notificações.": { es: "Después, abre desde el ícono nuevo y activa los avisos en Notificaciones." },
   "Não achou a opção? Se o link foi aberto por outro aplicativo (como o WhatsApp), toque em Abrir no Safari e repita.": { es: "¿No encontraste la opción? Si el enlace se abrió desde otra aplicación (como WhatsApp), toca Abrir en Safari y repite." },
   "Não achou a opção? Se o link foi aberto por outro aplicativo (como o WhatsApp), toque no menu (⋮), escolha Abrir no Chrome e repita.": { es: "¿No encontraste la opción? Si el enlace se abrió desde otra aplicación (como WhatsApp), toca el menú (⋮), elige Abrir en Chrome y repite." },
-  "Abra este endereço no celular. No computador, Chrome e Edge instalam pelo ícone na barra de endereço.": { es: "Abre esta dirección en el celular. En la computadora, Chrome y Edge instalan desde el ícono en la barra de direcciones." },
   // Prospecção: estratégia, problemas e motivo do score na tela (#2711).
   "o site responde com erro ({codigo})": { es: "el sitio responde con error ({codigo})" },
   "feito em construtor pronto ({nome}) — mesma cara de milhares de outros": { es: "hecho con un constructor de sitios ({nome}) — la misma cara que miles de otros" },
@@ -23824,6 +23832,9 @@ export const DICIONARIO: Traducoes = {
   "Depois do esquema, escreva // e o endereço.": { es: "Después del esquema, escribe // y la dirección." },
   "O domínio tem de ser fixo: use marcadores só depois da primeira /.": {
     es: "El dominio tiene que ser fijo: usa marcadores solo después de la primera /.",
+  },
+  "Informe um domínio completo, com ponto (ex.: pedidos.empresa.com).": {
+    es: "Indica un dominio completo, con punto (p. ej.: pedidos.empresa.com).",
   },
   "O limite é de seis atalhos por funil.": { es: "El límite es de seis accesos por embudo." },
   // O motivo do botão que NÃO abre (#3487): o atalho existe, o dado é que falta.
@@ -25118,6 +25129,13 @@ export const DICIONARIO: Traducoes = {
   "é o destinatário responsável por este atendimento.": { es: "es el destinatario responsable de esta atención." },
   "é o paciente correto e que": { es: "es el paciente correcto y que" },
   "Chegou": { es: "Llegó" },
+  "Consultar um contato cadastrado (opcional)": { es: "Consultar un contacto registrado (opcional)", en: "Look up a saved contact (optional)" },
+  "Ao selecionar, este teste pode ler os dados desse contato. Nenhuma mensagem é enviada. Nome e telefone de amostra não autorizam essa consulta.": { es: "Al seleccionarlo, esta prueba puede leer los datos de ese contacto. No se envía ningún mensaje. El nombre y teléfono de ejemplo no autorizan esta consulta.", en: "Once selected, this test can read that contact's data. No message is sent. The sample name and phone do not authorize this lookup." },
+  "Remover contato do teste": { es: "Quitar contacto de la prueba", en: "Remove contact from the test" },
+  "Digite pelo menos três caracteres para buscar": { es: "Escribe al menos tres caracteres para buscar", en: "Type at least three characters to search" },
+  "Buscando contatos…": { es: "Buscando contactos…", en: "Searching contacts…" },
+  "Não foi possível buscar os contatos. Tente novamente.": { es: "No se pudieron buscar los contactos. Inténtalo de nuevo.", en: "Could not search contacts. Try again." },
+  "Contato não disponível para este teste.": { es: "Contacto no disponible para esta prueba.", en: "Contact not available for this test." },
   // #4864 — tela inicial (Configurações › Empresa › Menu lateral, e a interface
   // do membro em Equipe). O nome da porta NÃO entra aqui: vem do catálogo e é
   // traduzido por `entradaDoCatalogo`, que já tem espanhol para toda porta.
@@ -25454,6 +25472,7 @@ export const DICIONARIO: Traducoes = {
   "Locais": { es: "Consultorios" },
   "Profissionais": { es: "Profesionales" },
   "Consultas particulares": { es: "Consultas privadas" },
+  "Procedimentos": { es: "Procedimientos" },
   "Convênios e planos": { es: "Aseguradoras y planes" },
   "Token da API do Feegow": { es: "Token de la API de Feegow" },
   "Limite geral da clínica para o Feegow": { es: "Permisos de la clínica para Feegow" },
@@ -25464,7 +25483,10 @@ export const DICIONARIO: Traducoes = {
   "Consultar aniversariantes (somente equipe)": { es: "Consultar cumpleaños (solo el equipo)" },
   "Selecione após testar a conexão": { es: "Selecciona tras probar la conexión" },
   "Unidade salva": { es: "Sede guardada" },
-  "Profissional autorizado para marcações automáticas": { es: "Profesional autorizado para citas automáticas" },
+  "Profissional que o agente pode consultar e marcar": { es: "Profesional que el agente puede consultar y agendar" },
+  "Com um profissional escolhido, os horários livres, os dias com vaga e as listas de profissionais que a IA consulta ficam restritos a ele. Sem escolha, ela consulta todos. A equipe continua vendo todos.": {
+    es: "Con un profesional elegido, los horarios libres, los días con cupo y las listas de profesionales que consulta la IA se limitan a él. Sin elección, consulta a todos. El equipo sigue viendo a todos.",
+  },
   "Selecione a unidade e teste a conexão": { es: "Selecciona la sede y prueba la conexión" },
   "Profissional configurado": { es: "Profesional configurado" },
   "Usar Feegow como agenda principal": { es: "Usar Feegow como agenda principal" },
@@ -25484,6 +25506,7 @@ export const DICIONARIO: Traducoes = {
   "Não foi possível buscar pacientes.": { es: "No se pudo buscar a los pacientes." },
   "ID no Feegow": { es: "ID en Feegow" },
   "Novas consultas são feitas no Feegow.": { es: "Las nuevas citas se programan en Feegow." },
+  "Os horários desta clínica ficam no Feegow.": { es: "Los horarios de esta clínica se consultan en Feegow." },
   "Abrir agenda Feegow": { es: "Abrir la agenda de Feegow" },
   "Consulte a equipe responsável pela agenda da clínica.": { es: "Consulta con el equipo responsable de la agenda de la clínica." },
   "Consultar locais de atendimento": { es: "Consultar consultorios" },
@@ -25792,6 +25815,58 @@ export const DICIONARIO: Traducoes = {
   "Não consegui salvar o material. Recarregue a página e confira antes de tentar de novo.": {
     es: "No pude guardar el material. Recarga la página y compruébalo antes de volver a intentarlo.",
   },
+  Yampi: { es: "Yampi" },
+  "Conector nativo de checkout Yampi (pedidos, PIX pendente, rastreio e carrinho abandonado).": {
+    es: "Conector nativo de checkout Yampi (pedidos, PIX pendiente, seguimiento y carrito abandonado).",
+  },
+  "Quando um pedido for criado no checkout": {
+    es: "Cuando se cree un pedido en el checkout",
+  },
+  "Quando um pedido for pago no checkout": {
+    es: "Cuando se pague un pedido en el checkout",
+  },
+  "Quando um pagamento for recusado no checkout": {
+    es: "Cuando se rechace un pago en el checkout",
+  },
+  "Quando o rastreio do pedido for atualizado": {
+    es: "Cuando se actualice el seguimiento del pedido",
+  },
+  "Quando um carrinho for abandonado no checkout": {
+    es: "Cuando se abandone un carrito en el checkout",
+  },
+  "Conector nativo para checkout Yampi: ingere pedidos, pagamentos, recusas e carrinhos abandonados em tempo real para recuperar PIX pendente e avisar etapa/rastreio no WhatsApp via": {
+    es: "Conector nativo para checkout Yampi: ingiere pedidos, pagos, rechazos y carritos abandonados en tiempo real para recuperar PIX pendiente y avisar etapa/seguimiento por WhatsApp mediante",
+  },
+  "Configuração do Webhook": { es: "Configuración del Webhook" },
+  "Assinatura validada com HMAC-SHA256 via cabeçalho": {
+    es: "Firma validada con HMAC-SHA256 mediante el encabezado",
+  },
+  "Somente administradores podem configurar integrações.": {
+    es: "Solo los administradores pueden configurar integraciones.",
+  },
+  "URL do Webhook na Yampi": { es: "URL del Webhook en Yampi" },
+  "Cole esta URL em": { es: "Pega esta URL en" },
+  "Yampi › Configurações › Webhooks": { es: "Yampi › Configuración › Webhooks" },
+  "e marque os eventos": { es: "y marca los eventos" },
+  "Alias da loja na Yampi (opcional)": { es: "Alias de la tienda en Yampi (opcional)" },
+  "ex.: minha-loja": { es: "ej.: mi-tienda" },
+  "Chave Secreta do Webhook": { es: "Clave Secreta del Webhook" },
+  "Digite para atualizar a chave secreta": { es: "Escribe para actualizar la clave secreta" },
+  "Cole a secret key gerada na Yampi": { es: "Pega la secret key generada en Yampi" },
+  "Atualizar chave": { es: "Actualizar clave" },
+  "Ativar conector Yampi": { es: "Activar conector Yampi" },
+  "Erro ao salvar integração Yampi:": { es: "Error al guardar la integración Yampi:" },
+  "Integração Yampi salva! Copie a URL do webhook abaixo.": {
+    es: "¡Integración Yampi guardada! Copia la URL del webhook abajo.",
+  },
+  "Erro ao desconectar Yampi:": { es: "Error al desconectar Yampi:" },
+  "Integração Yampi desconectada.": { es: "Integración Yampi desconectada." },
+  "URL do webhook copiada!": { es: "¡URL del webhook copiada!" },
+  "Não foi possível copiar a URL.": { es: "No fue posible copiar la URL." },
+  "Conector nativo Yampi": { es: "Conector nativo Yampi" },
+  "Recebe webhooks da Yampi (pedidos, PIX pendente, pagamento recusado, rastreio e carrinho abandonado) e dispara automações no CRM e WhatsApp.": {
+    es: "Recibe webhooks de Yampi (pedidos, PIX pendiente, pago rechazado, seguimiento y carrito abandonado) y dispara automatizaciones en el CRM y WhatsApp.",
+  },
 
   // #4916 — proxy de saída por número e padrão por empresa.
   "Proxy salvo. Vale na próxima reconexão deste número.": { es: "Proxy guardado. Se aplica en la próxima reconexión de este número." },
@@ -26052,6 +26127,45 @@ export const DICIONARIO: Traducoes = {
     es: "No se pudo confirmar el envío. Revisa la conversación antes de intentarlo de nuevo.",
     en: "Could not confirm the send. Check the conversation before trying again.",
   },
+  "Nova versão do sistema disponível. Recarregue a página quando terminar o que está fazendo.": { es: "Nueva versión del sistema disponible. Recarga la página cuando termines lo que estás haciendo." },
+  "Instalar o aplicativo": { es: "Instalar la aplicación" },
+  "Não foi possível renovar a inscrição.": { es: "No se pudo renovar la suscripción." },
+  "Instale o sistema como aplicativo, no celular ou no computador, e receba os avisos.": { es: "Instala el sistema como aplicación, en el celular o en la computadora, y recibe los avisos." },
+  "No computador, o Chrome e o Edge instalam pelo ícone na barra de endereço. No celular, abra este endereço no Chrome (Android) ou no Safari (iPhone).": { es: "En la computadora, Chrome y Edge instalan desde el ícono en la barra de direcciones. En el celular, abre esta dirección en Chrome (Android) o en Safari (iPhone)." },
+  // Agendamento da atualização (#5562).
+  "Agendar atualização": { es: "Programar actualización" },
+  "Data e hora do início": { es: "Fecha y hora de inicio" },
+  "Horário no fuso do seu navegador:": { es: "Hora en la zona horaria de tu navegador:" },
+  "Escolha um horário entre 30 minutos e 30 dias a partir de agora.": { es: "Elige una hora entre 30 minutos y 30 días a partir de ahora." },
+  "Todos os usuários são avisados assim que você agendar.": { es: "Todos los usuarios reciben el aviso en cuanto programas." },
+  "A atualização começa em até 5 minutos depois do horário escolhido.": { es: "La actualización comienza hasta 5 minutos después de la hora elegida." },
+  "Se o servidor tiver uma janela de manutenção configurada, a atualização só começa quando essa janela abrir.": { es: "Si el servidor tiene una ventana de mantenimiento configurada, la actualización espera a que esa ventana se abra." },
+  "Já há uma versão mais nova que a agendada. Para instalá-la, cancele este agendamento e agende de novo.": { es: "Ya hay una versión más nueva que la programada. Para instalarla, cancela esta programación y programa de nuevo." },
+  "O horário agendado já passou e a atualização não começou.": { es: "La hora programada ya pasó y la actualización no comenzó." },
+  "Trocar horário": { es: "Cambiar la hora" },
+  "Salvar novo horário": { es: "Guardar la nueva hora" },
+  "Cancelar agendamento da atualização": { es: "Cancelar la programación de la actualización" },
+  "A atualização está esperando o servidor confirmar a execução dos serviços.": { es: "La actualización está esperando que el servidor confirme la ejecución de los servicios." },
+  "A atualização está esperando o servidor conseguir comparar a versão instalada com a publicada.": { es: "La actualización está esperando que el servidor logre comparar la versión instalada con la publicada." },
+  "A atualização está esperando outra atualização em andamento terminar.": { es: "La actualización está esperando que termine otra actualización en curso." },
+  "A atualização está esperando uma extensão terminar de ser preparada.": { es: "La actualización está esperando que termine de prepararse una extensión." },
+  "O início da atualização foi adiado e será tentado de novo em alguns minutos.": { es: "El inicio de la actualización se aplazó y se intentará de nuevo en unos minutos." },
+  "Não consegui agendar a atualização. Tente de novo em instantes.": { es: "No pude programar la actualización. Inténtalo de nuevo en unos instantes." },
+  "Não consegui cancelar o agendamento. Tente de novo em instantes.": { es: "No pude cancelar la programación. Inténtalo de nuevo en unos instantes." },
+  "Informe a data e a hora do agendamento.": { es: "Indica la fecha y la hora de la programación." },
+  "Agende com pelo menos 30 minutos de antecedência.": { es: "Programa con al menos 30 minutos de anticipación." },
+  "Agende com no máximo 30 dias de antecedência.": { es: "Programa con 30 días de anticipación como máximo." },
+  "O agendamento mudou enquanto você o editava. Recarregue a página e tente de novo.": { es: "La programación cambió mientras la editabas. Recarga la página e inténtalo de nuevo." },
+  "A atualização agendada já começou e não pode mais ser cancelada.": { es: "La actualización programada ya comenzó y ya no se puede cancelar." },
+  "Atualização do sistema agendada para {quando}, com previsão de 15 a 30 minutos para retorno.": { es: "Actualización del sistema programada para {quando}, con un tiempo estimado de 15 a 30 minutos para la vuelta." },
+  "A atualização do sistema vai começar em instantes, com previsão de 15 a 30 minutos para retorno.": { es: "La actualización del sistema comenzará en unos instantes, con un tiempo estimado de 15 a 30 minutos para la vuelta." },
+  "Aviso de manutenção": { es: "Aviso de mantenimiento" },
+  "{data} às {hora} ({fuso})": { es: "{data} a las {hora} ({fuso})" },
+  "A atualização do sistema está em andamento, com previsão de 15 a 30 minutos para retorno.": { es: "La actualización del sistema está en curso, con un tiempo estimado de 15 a 30 minutos para la vuelta." },
+  "Você não tem permissão para agendar a atualização.": { es: "No tienes permiso para programar la actualización." },
+  "Você não tem permissão para cancelar o agendamento da atualização.": { es: "No tienes permiso para cancelar la programación de la actualización." },
+  "Versão {versao} agendada para {quando}.": { es: "Versión {versao} programada para {quando}." },
+  "Ela não começa mais sozinha: escolha um novo horário ou cancele o agendamento.": { es: "Ya no comenzará por sí sola: elige una nueva hora o cancela la programación." },
 };
 
 /**

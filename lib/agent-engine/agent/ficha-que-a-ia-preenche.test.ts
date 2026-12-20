@@ -1,5 +1,7 @@
 /**
- * CERCAS dos itens 1 a 7 do parecer do mantenedor no PR #5456 (issue #5317).
+ * CERCAS dos itens 1 a 6 do parecer do mantenedor no PR #5456 (issue #5317).
+ * (O item 7, o fragmento em `.changes/`, saiu no corte da 1.158.0: o corte
+ * consome os fragmentos, e um teste que exige um deles reprova a release.)
  *
  * Este arquivo é só leitura de fonte (roda no projeto `cercas`, sem jsdom e
  * sem importar a cadeia do runtime): prova que cada conserto está no lugar
@@ -118,12 +120,11 @@ describe("#5456 — item 7: fragmento em .changes/", () => {
     }
 
     const changelog = ler("CHANGELOG.md");
-    const linhas = changelog.split("\n");
-    const inicio = linhas.findIndex((linha) => /^## \[\d+\.\d+\.\d+\] — /.test(linha));
-    const fim = linhas.findIndex((linha, indice) => indice > inicio && linha.startsWith("## ["));
-    const secao = inicio < 0 ? "" : linhas.slice(inicio, fim < 0 ? undefined : fim).join("\n");
-    expect(inicio, "seção da versão gerada em CHANGELOG.md").toBeGreaterThanOrEqual(0);
-    expect(secao).toContain("Contribuição de @webtecnica, a partir da issue #5317.");
+    // A atualização do upstream pode acrescentar uma versão acima daquela que
+    // contém o fragmento; procure o registro no histórico inteiro.
+    expect(changelog).toMatch(
+      /Contribuição de @webtecnica(?: \(#5456\))?, a partir da issue #5317\./,
+    );
 
   });
 });
