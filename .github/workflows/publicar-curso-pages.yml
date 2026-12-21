@@ -1,0 +1,41 @@
+name: Publicar curso Clientix no GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - curso/site-publico/**
+      - .github/workflows/publicar-curso-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Obter arquivos do repositório
+        uses: actions/checkout@v7.0.1
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v6.0.0
+      - name: Preparar artefato do curso
+        uses: actions/upload-pages-artifact@v5.0.1
+        with:
+          path: curso/site-publico
+      - name: Publicar curso
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
