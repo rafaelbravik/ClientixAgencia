@@ -32,6 +32,7 @@ São conclusões de leitura de código.
 | Path | Guard próprio dentro da rota | Rate limit |
 |---|---|---|
 | `/`, `/login`, `/signup`, `/auth/confirm` | Supabase Auth | ❌ |
+| `/curso/`, `/curso/index.html`, `/curso/course-capturas/*.jpg` | conteúdo estático público do curso PT-BR; nomes de arquivos limitados no handler | ❌ |
 | `/team/accept-invite/:token` | HMAC-SHA256 + `timingSafeEqual` (`lib/auth/invite-token.ts`) | ❌ |
 | `/api/v1/health` | nenhum (por design) | ❌ |
 | `/api/v1/webhooks/waha/:token` | HMAC-SHA512 + `timingSafeEqual` (`lib/waha/ingest.ts`) | ❌ |

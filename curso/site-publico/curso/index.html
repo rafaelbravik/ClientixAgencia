@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; }
   display: flex; flex-direction: column; gap: 18px;
 }
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta); padding-inline: 6px; }
-.marca-d { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--oliva); color: var(--sobre-oliva); font-weight: 700; }
+.marca-icone { display: block; flex: 0 0 30px; width: 30px; height: 30px; object-fit: contain; }
 .marca-nome { font-weight: 700; font-size: var(--t-3); }
 .marca-selo { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--oliva); background: var(--oliva-suave); padding: 2px 7px; border-radius: 99px; }
 #menu-grupos { display: flex; flex-direction: column; gap: 16px; }
@@ -316,7 +316,7 @@ a.cartao:hover { border-color: var(--oliva); box-shadow: var(--sombra); }
 <div class="casca">
   <aside class="menu" id="menu" aria-label="Menu do sistema">
     <a class="marca" href="#inicio">
-      <span class="marca-d" aria-hidden="true">C</span>
+      <img class="marca-icone" src="clientix-icon.png" alt="" aria-hidden="true" width="30" height="30">
       <span class="marca-nome">Clientix</span>
       <span class="marca-selo">Curso</span>
     </a>
