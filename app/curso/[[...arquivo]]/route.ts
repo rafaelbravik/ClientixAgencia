@@ -37,9 +37,12 @@ export async function GET(_request: Request, { params }: ContextoDaRota): Promis
     /^[A-Za-z0-9_-]+\.jpg$/.test(segmentos[1])
       ? segmentos[1]
       : null;
+  const ehIconeDaMarca = segmentos.length === 1 && segmentos[0] === "clientix-icon.png";
 
   let caminho = join(DIRETORIO_DO_CURSO, "index.html");
-  if (!ehPagina) {
+  if (ehIconeDaMarca) {
+    caminho = join(DIRETORIO_DO_CURSO, "clientix-icon.png");
+  } else if (!ehPagina) {
     if (!nomeDaCaptura) notFound();
     caminho = join(DIRETORIO_DO_CURSO, "course-capturas", nomeDaCaptura);
   }
@@ -68,7 +71,7 @@ export async function GET(_request: Request, { params }: ContextoDaRota): Promis
     return new Response(imagem, {
       headers: {
         ...CABECALHOS_PUBLICOS,
-        "Content-Type": "image/jpeg",
+        "Content-Type": ehIconeDaMarca ? "image/png" : "image/jpeg",
       },
     });
   } catch (erro) {
