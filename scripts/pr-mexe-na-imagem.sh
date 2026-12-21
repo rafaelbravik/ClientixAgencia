@@ -37,7 +37,9 @@ while IFS= read -r caminho || [ -n "$caminho" ]; do
     # isso todo padrão aqui começa pelo nome do diretório da raiz.
     evidence | .superpowers | backups) ;;
     node_modules/* | .next/* | .git/* | test-results/* | tests/* | .lina/* \
-      | docs/* | tasks/* | scratchpad/* | .vercel/* | curso | curso/* \
+      | docs/* | tasks/* | scratchpad/* | .vercel/* \
+      | curso/site-publico/curso/course-capturas \
+      | curso/site-publico/curso/course-capturas/* \
       | .claude/* | .agents/* | .agent/* | .codex/* | .cursor/* \
       | .opencode/* | .specs/* | .changes/* | evidence/* | .superpowers/* \
       | backups/*) ;;
