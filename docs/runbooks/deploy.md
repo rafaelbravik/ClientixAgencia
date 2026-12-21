@@ -45,7 +45,7 @@ está bom.
 
 `healthy` no `docker ps` **não prova que o site está acessível** — o healthcheck
 é um probe TCP interno e passa mesmo com o roteamento quebrado. Verifique as
-duas coisas:
+rotas do app e do curso:
 
 ```bash
 # 1) as labels do Traefik existem?
@@ -65,7 +65,20 @@ curl -s -o /dev/null -w "%{http_code}\n" https://<DOMAIN>/
 curl -s -o /dev/null -w '%{http_code}\n' https://<DOMAIN>/app
 # esperado: 307 (para /login) — o sinal de que quem responde é o app, e não
 #           outra coisa no domínio que também daria 200 em /
+
+# 3) o curso e uma captura respondem sem sessão?
+curl -s -L -o /dev/null -w '%{http_code}\n' https://<DOMAIN>/curso/
+# esperado: 200 (curso PT-BR)
+curl -s -o /dev/null -w '%{http_code}\n' \
+  https://<DOMAIN>/curso/course-capturas/prospeccao--conhecendo-a-prospeccao--p1.jpg
+# esperado: 200 (captura JPEG)
 ```
+
+O curso PT-BR fica no checkout versionado em `curso/site-publico/curso/` e é
+montado somente para leitura no app. Caddy, Traefik e Cloudflare Tunnel já
+encaminham esse caminho ao mesmo app; a publicação no GitHub Pages continua
+independente. Instalar ou atualizar para uma release com esta mudança habilita
+`https://<DOMAIN>/curso/` sem um domínio ou ajuste manual adicional.
 
 ---
 

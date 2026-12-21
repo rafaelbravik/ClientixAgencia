@@ -121,6 +121,11 @@ services:
       timeout: 5s
       retries: 15
       start_period: 40s
+    # O curso PT-BR fica versionado no mesmo checkout usado pelo instalador.
+    # O handler público do app lê a página e as capturas deste bind mount; isso
+    # mantém a imagem do app leve e faz o update.sh atualizar o curso junto.
+    volumes:
+      - ./curso/site-publico/curso:/app/curso/site-publico/curso:ro
     logging: *default-logging
     networks: [internal]
 

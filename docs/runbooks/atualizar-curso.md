@@ -8,9 +8,10 @@ app e não publica. Não existe um daemon ou uma cobrança de IA adicional impl�
 **CONFIRMADO:** lições em `curso/licoes/*.json`, roteiros em `curso/demonstracoes/*.json`,
 capturadores em `curso/capturar.ts` e `curso/capturar-jornadas.ts`, montagem em `curso/montar.ts`.
 O site canônico PT-BR/ES continua em **melgarafael/deskcomm-site**, atualizado no clone/PR próprio.
-Este repositório também publica um espelho estático PT-BR em `curso/site-publico/` via
-`.github/workflows/publicar-curso-pages.yml`; inglês e espanhol seguem no site canônico. A fonte
-canônica da skill fica em `.agents/skills/deskcomm-curso/`; `pnpm skills:sync` gera o espelho Claude.
+Este repositório publica o espelho estático PT-BR em `curso/site-publico/` via
+`.github/workflows/publicar-curso-pages.yml` e, nas releases instaladas em VPS, também o serve
+no caminho `/curso/` do mesmo domínio do Clientix. Inglês e espanhol seguem no site canônico.
+A fonte canônica da skill fica em `.agents/skills/deskcomm-curso/`; `pnpm skills:sync` gera o espelho Claude.
 `scripts/instalar-guias.sh` instala os guias `deskcomm-*` para Claude e Codex.
 
 Chame **`/deskcomm-curso` no Claude Code** ou **`$deskcomm-curso` no Codex**, seguido do pedido
