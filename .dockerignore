@@ -15,10 +15,10 @@ docs
 tasks
 scratchpad
 .vercel
-# As capturas do curso PT-BR ficam no checkout da VPS e são montadas
-# somente para leitura no app. O Pages publica os mesmos arquivos por outro
-# workflow; não mande as fotos no contexto de build da imagem.
-curso/site-publico/curso/course-capturas/
+# O curso PT-BR fica no checkout da VPS e é montado somente para leitura no
+# app. O Pages publica os mesmos arquivos por outro workflow; não mande o
+# conteúdo do curso no contexto de build da imagem.
+curso
 # Harness de sessão de IA (skills, hooks, config de CLI): não é código de
 # runtime e entrava inteiro na imagem do worker (`COPY . .`).
 .claude

@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -13,13 +14,6 @@ const CABECALHOS_PUBLICOS = {
 type ContextoDaRota = {
   params: Promise<{ arquivo?: string[] }>;
 };
-
-function respostaNaoEncontrada(): Response {
-  return new Response(null, {
-    status: 404,
-    headers: { "Cache-Control": "no-store" },
-  });
-}
 
 function erroDeArquivoAusente(erro: unknown): boolean {
   return (
@@ -46,7 +40,7 @@ export async function GET(_request: Request, { params }: ContextoDaRota): Promis
 
   let caminho = join(DIRETORIO_DO_CURSO, "index.html");
   if (!ehPagina) {
-    if (!nomeDaCaptura) return respostaNaoEncontrada();
+    if (!nomeDaCaptura) notFound();
     caminho = join(DIRETORIO_DO_CURSO, "course-capturas", nomeDaCaptura);
   }
 
@@ -78,7 +72,7 @@ export async function GET(_request: Request, { params }: ContextoDaRota): Promis
       },
     });
   } catch (erro) {
-    if (erroDeArquivoAusente(erro)) return respostaNaoEncontrada();
+    if (erroDeArquivoAusente(erro)) notFound();
     throw erro;
   }
 }
