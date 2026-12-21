@@ -245,6 +245,12 @@ const GATILHO_ESPERADO: Record<string, { condicao: string | null; efeito: string
     condicao: null,
     efeito: "Este é o check obrigatório `build-and-size` (`pnpm build` em Node 22).",
   },
+  "publicar-curso-pages.yml::deploy": {
+    condicao: null,
+    efeito:
+      "Publica o snapshot do curso no GitHub Pages após a mudança chegar à `main`. Sem este job, " +
+      "as correções ficam no repositório mas não atualizam o site público.",
+  },
   "mysql-integracao.yml::integracao-mysql": {
     condicao: null,
     efeito:
