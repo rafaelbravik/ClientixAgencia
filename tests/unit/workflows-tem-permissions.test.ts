@@ -54,6 +54,10 @@ const DIR = join(process.cwd(), ".github/workflows");
 const ESCRITA_JUSTIFICADA: Record<string, string> = {
   "publish-image.yml::packages: write":
     "publica a imagem do app no GHCR — é o artefato que o self-hoster instala",
+  "publicar-curso-pages.yml::pages: write":
+    "publica o artefato estático do curso no ambiente GitHub Pages; sem esse escopo, o deploy é rejeitado",
+  "publicar-curso-pages.yml::id-token: write":
+    "emite o token OIDC que o GitHub Pages valida para autorizar o deploy deste workflow",
   "vigia-de-colisao.yml::pull-requests: write":
     "comenta e rotula o PR cujo número de migration foi tomado depois de ele ficar verde; " +
     "é o mínimo que escreve (um comentário editado por PR + o rótulo), o workflow não roda " +
