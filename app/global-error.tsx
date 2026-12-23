@@ -45,8 +45,8 @@ export default function GlobalError({
           margin: 0,
           fontFamily:
             "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
-          background: "#fafaf9",
-          color: "#1c1917",
+          background: "#f4f5f0",
+          color: "#242a26",
           minHeight: "100vh",
           display: "flex",
           alignItems: "center",
@@ -58,8 +58,8 @@ export default function GlobalError({
           style={{
             maxWidth: 480,
             width: "100%",
-            background: "white",
-            border: "1px solid #e7e5e4",
+            background: "#f7f8f4",
+            border: "1px solid #d8dbd1",
             borderRadius: 12,
             padding: "2rem",
             textAlign: "center",
@@ -86,9 +86,9 @@ export default function GlobalError({
                     fontSize: "0.75rem",
                     borderRadius: 4,
                     border: "1px solid",
-                    borderColor: ativo ? "#1c1917" : "#e7e5e4",
-                    background: ativo ? "#1c1917" : "white",
-                    color: ativo ? "white" : "#57534e",
+                    borderColor: ativo ? "#3c7955" : "#d8dbd1",
+                    background: ativo ? "#3c7955" : "#f7f8f4",
+                    color: ativo ? "white" : "#5d655f",
                     cursor: "pointer",
                     fontWeight: ativo ? 600 : 400,
                   }}
@@ -101,7 +101,7 @@ export default function GlobalError({
           <h1 style={{ fontSize: "1.5rem", margin: "0 0 0.5rem", fontWeight: 600 }}>
             {traduzir("Algo deu errado", idioma)}
           </h1>
-          <p style={{ color: "#57534e", margin: "0 0 1.5rem" }}>
+          <p style={{ color: "#5d655f", margin: "0 0 1.5rem" }}>
             {traduzir(
               "Tente novamente em instantes. Se persistir, contate o suporte com o ID abaixo.",
               idioma,
@@ -111,7 +111,7 @@ export default function GlobalError({
             style={{
               fontFamily: "ui-monospace, monospace",
               fontSize: "0.75rem",
-              background: "#f5f5f4",
+              background: "#eaece4",
               padding: "0.5rem",
               borderRadius: 6,
               marginBottom: "1rem",
@@ -133,8 +133,9 @@ export default function GlobalError({
               }}
               style={{
                 padding: "0.5rem 1rem",
-                border: "1px solid #d6d3d1",
-                background: "white",
+                border: "1px solid #c4c8c1",
+                background: "#f7f8f4",
+                color: "#242a26",
                 borderRadius: 6,
                 cursor: "pointer",
               }}
@@ -146,8 +147,8 @@ export default function GlobalError({
               onClick={() => reset()}
               style={{
                 padding: "0.5rem 1rem",
-                border: "1px solid #1c1917",
-                background: "#1c1917",
+                border: "1px solid #326045",
+                background: "#3c7955",
                 color: "white",
                 borderRadius: 6,
                 cursor: "pointer",

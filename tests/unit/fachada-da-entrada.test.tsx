@@ -66,12 +66,18 @@ describe("a casca das telas de acesso", () => {
     expect(html).not.toContain("<img");
   });
 
-  it("sem logo e com o nome padrão do produto, o logotipo é inline (SVG), nunca <img>", async () => {
+  it("sem logo e com o nome padrão, usa a arte Clientix correspondente a cada tema", async () => {
     const { DEFAULT_APP_NAME } = await import("@/lib/branding");
     const html = await fachada({ ...MARCA_PERSONALIZADA, nome: DEFAULT_APP_NAME });
 
-    expect(html).not.toContain("<img");
-    expect(conteinerDoLogo(html)).toContain("<svg");
+    const conteiner = conteinerDoLogo(html);
+    expect(conteiner).toContain('src="/branding/clientix-logo.png"');
+    expect(conteiner).toContain('src="/branding/clientix-logo-dark.png"');
+    expect(conteiner).toContain('data-testid="logo-do-produto-claro-da-fachada"');
+    expect(conteiner).toContain('data-testid="logo-do-produto-escuro-da-fachada"');
+    expect(conteiner).toContain("dark:hidden");
+    expect(conteiner).toContain("dark:block");
+    expect(conteiner).not.toContain('data-testid="logo-da-fachada"');
   });
 
   it("com logo claro e escuro, os dois data-testid existem e o chip branco não é aplicado", async () => {

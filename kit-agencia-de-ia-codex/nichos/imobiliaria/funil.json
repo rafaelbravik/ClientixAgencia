@@ -1,0 +1,12 @@
+{
+  "nome": "Interessados",
+  "etapas": [
+    {"nome": "Novo interessado", "passo": "new", "horas": 1, "criterio": "Chegou agora e ainda não conversou."},
+    {"nome": "Já respondi", "passo": "contacted", "horas": 24, "criterio": "Respondeu ao menos uma vez, mas ainda não disse o que procura."},
+    {"nome": "Entendendo o que procura", "passo": "qualifying", "horas": 24, "criterio": "Disse se quer comprar ou alugar. Faltam região, faixa de valor ou tamanho."},
+    {"nome": "Sei o que oferecer", "passo": "qualified", "horas": 48, "criterio": "Finalidade, região, faixa de valor e quartos conhecidos. Pronto para ver opções."},
+    {"nome": "Visitando imóveis", "passo": "negotiating", "horas": 72, "criterio": "Tem visita marcada ou já visitou."}
+  ],
+  "ganho": "Fechou negócio",
+  "perda": "Desistiu"
+}

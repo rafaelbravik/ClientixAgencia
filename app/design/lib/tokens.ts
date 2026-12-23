@@ -1,5 +1,5 @@
 // Design tokens for Clientix Agência showcase.
-// "Soft-tech / calmo" — neutros desaturados (greige/warm-gray), accent não-saturado.
+// "Soft-tech / calmo" — neutros desaturados cinza-esverdeados, acento verde Clientix.
 // 5-Constraint Rule applied: Shape, Color (exact hex), Typography, Motion, Layout.
 
 export type PaletteId = "sage" | "clay" | "mist" | "plum" | "olive";
@@ -24,7 +24,7 @@ export type PaletteDef = {
   name: string;
   description: string;
   accent: ColorScale;
-  // Greige/warm-gray neutrals — explicitly NOT slate/zinc.
+  // Neutros cinza-esverdeados; evitam o contraste frio de slate/zinc.
   neutralLight: ColorScale;
   neutralDark: ColorScale;
   states: { light: StateColors; dark: StateColors };
@@ -40,30 +40,30 @@ export type PaletteDef = {
 export const PALETTES: Record<PaletteId, PaletteDef> = {
   sage: {
     id: "sage",
-    name: "Sage",
-    description: "Verde-erva desaturado. Calmo, confiável, vegetal.",
+    name: "Sage Clientix",
+    description: "Verde de marca com neutros esverdeados, baseado nas referências Clientix.",
     accent: {
-      50: "#f3f6f1", 100: "#e4ebe0", 200: "#c8d6c1", 300: "#a4ba9a",
-      400: "#82a077", 500: "#67885d", 600: "#506d48", 700: "#41573b",
-      800: "#374731", 900: "#2f3c2b", 950: "#171f15",
+      50: "#f0f7f2", 100: "#deeee3", 200: "#bedbc7", 300: "#94c2a4",
+      400: "#6cab83", 500: "#4e946a", 600: "#3c7955", 700: "#326045",
+      800: "#2b4e39", 900: "#274130", 950: "#112017",
     },
     neutralLight: {
-      50: "#faf9f6", 100: "#f3f1ec", 200: "#e7e3da", 300: "#d2cdbf",
-      400: "#a9a395", 500: "#7d786c", 600: "#5d594f", 700: "#46433b",
-      800: "#2e2c26", 900: "#1c1a16", 950: "#0e0d0a",
+      50: "#f4f5f0", 100: "#eaece4", 200: "#d8dbd1", 300: "#c4c8c1",
+      400: "#9ba49b", 500: "#737c75", 600: "#5d655f", 700: "#424b45",
+      800: "#2f3731", 900: "#242a26", 950: "#121714",
     },
     neutralDark: {
-      50: "#f5f4ef", 100: "#e6e4dc", 200: "#bbb8ac", 300: "#8e8b7f",
-      400: "#605e54", 500: "#444239", 600: "#33312a", 700: "#272620",
-      800: "#1d1c17", 900: "#161510", 950: "#0c0b08",
+      50: "#ebf0ec", 100: "#c5d0c8", 200: "#9ba89f", 300: "#75827a",
+      400: "#59665d", 500: "#424e47", 600: "#2e3a34", 700: "#242d28",
+      800: "#1d2321", 900: "#121714", 950: "#0d110f",
     },
     states: {
       light: { success: "#5a8a5f", warning: "#966102", error: "#a94a3c", info: "#4a7a93" },
       dark:  { success: "#82a077", warning: "#d09455", error: "#c87263", info: "#7da9bf" },
     },
     surfaces: {
-      light: { bg: "#faf9f6", surface: "#ffffff", surfaceElevated: "#f5f3ee", text: "#1c1a16", textMuted: "#5d594f", border: "#e7e3da" },
-      dark:  { bg: "#161510", surface: "#1d1c17", surfaceElevated: "#272620", text: "#f5f4ef", textMuted: "#a19e92", border: "#33312a" },
+      light: { bg: "#f4f5f0", surface: "#f7f8f4", surfaceElevated: "#eaece4", text: "#242a26", textMuted: "#5d655f", border: "#d8dbd1" },
+      dark:  { bg: "#121714", surface: "#1b211e", surfaceElevated: "#1d2321", text: "#ebf0ec", textMuted: "#9ba89f", border: "#2e3a34" },
     },
   },
   clay: {

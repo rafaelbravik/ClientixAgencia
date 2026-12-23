@@ -807,11 +807,10 @@ export function ConversationListItem({
         aparece sob o cursor continuaria escondido no celular, onde não há
         hover — e o alvo de toque é maior do que o desenho sugere.
 
-        Desmarcado usa `text-text-muted`, não `text-text-subtle`: é componente
-        gráfico e precisa de 3:1 contra o fundo da linha. Medido na prova de
-        tela, subtle dava 2,81:1 no escuro (#605e54 sobre #161510). Muted, no
-        pior fundo de cada tema (linha selecionada, `bg-accent-soft`): 5,74:1 no
-        claro (#5d594f sobre #e4ebe0) e 4,23:1 no escuro (#8e8b7f sobre #272b20).
+        Desmarcado usa `text-text-muted`, não `text-text-subtle`, para manter
+        esta ação gráfica na mesma hierarquia do texto secundário quando a linha
+        está selecionada. A paleta escura usa um fundo verde profundo nessa
+        seleção; o contraste do rótulo continua legível.
       */}
       {onAlternarExemplo && (
         <button

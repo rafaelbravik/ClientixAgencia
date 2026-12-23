@@ -1,0 +1,155 @@
+{
+  "format": "followup_flow",
+  "version": 1,
+  "exported_at": "2026-12-18T12:00:00.000Z",
+  "flow": {
+    "name": "Interessado que parou de responder",
+    "surface": "followup",
+    "handoff_policy": "pause",
+    "trigger_config": {
+      "kind": "silence",
+      "params": {
+        "threshold_minutes": 2880,
+        "max_silence_minutes": 5760
+      },
+      "cancel_on_reply": true
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "inicio",
+          "type": "trigger",
+          "label": "Dois dias em silêncio",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {}
+        },
+        {
+          "id": "msg1",
+          "type": "action",
+          "label": "Retomar pelo que a pessoa procura",
+          "position": {
+            "x": 0,
+            "y": 140
+          },
+          "config": {
+            "mode": "ai_message",
+            "prompt_hint": "Retome em até 2 frases citando o que a pessoa disse que procura. Faça uma única pergunta, fácil de responder. Sem urgência falsa e sem inventar imóvel."
+          }
+        },
+        {
+          "id": "espera",
+          "type": "wait",
+          "label": "Esperar 3 dias",
+          "position": {
+            "x": 0,
+            "y": 280
+          },
+          "config": {
+            "mode": "fixed",
+            "duration_ms": 259200000,
+            "ate_o_horario": {
+              "start": "09:00",
+              "end": "18:00",
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          }
+        },
+        {
+          "id": "msg2",
+          "type": "action",
+          "label": "Última mensagem",
+          "position": {
+            "x": 0,
+            "y": 420
+          },
+          "config": {
+            "mode": "text",
+            "body": "Oi, {{primeiro_nome}}! Vou deixar o seu perfil guardado aqui. Se quiser retomar a busca, é só me chamar por esta conversa."
+          }
+        },
+        {
+          "id": "tag",
+          "type": "edit_lead_tag",
+          "label": "Marcar como frio",
+          "position": {
+            "x": 0,
+            "y": 560
+          },
+          "config": {
+            "tags": [
+              "frio"
+            ]
+          }
+        },
+        {
+          "id": "fim",
+          "type": "end",
+          "label": "Encerrar",
+          "position": {
+            "x": 0,
+            "y": 700
+          },
+          "config": {
+            "outcome": "exhausted"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "inicio",
+          "target": "msg1",
+          "priority": 0,
+          "condition": {
+            "type": "always"
+          }
+        },
+        {
+          "id": "e2",
+          "source": "msg1",
+          "target": "espera",
+          "priority": 0,
+          "condition": {
+            "type": "always"
+          }
+        },
+        {
+          "id": "e3",
+          "source": "espera",
+          "target": "msg2",
+          "priority": 0,
+          "condition": {
+            "type": "always"
+          }
+        },
+        {
+          "id": "e4",
+          "source": "msg2",
+          "target": "tag",
+          "priority": 0,
+          "condition": {
+            "type": "always"
+          }
+        },
+        {
+          "id": "e5",
+          "source": "tag",
+          "target": "fim",
+          "priority": 0,
+          "condition": {
+            "type": "always"
+          }
+        }
+      ]
+    }
+  }
+}

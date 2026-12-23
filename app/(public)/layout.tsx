@@ -1,4 +1,3 @@
-import { LogotipoDoProduto } from "@/components/branding/MarcaDoProduto";
 import { marcaEhADoProduto } from "@/lib/branding";
 import { marcaDaSaida } from "@/lib/branding/saida";
 import { createClient } from "@/lib/supabase/server";
@@ -26,10 +25,10 @@ import { idiomaDoVisitante } from "@/lib/i18n/idiomaAnonimo";
  * ou um logo mal gravados não podem derrubar a única tela por onde se entra para
  * corrigi-los.
  *
- * Sem logo configurado E com o nome padrão, a fachada mostra o logotipo do
- * PRODUTO (`components/branding/MarcaDoProduto.tsx`) — inline, sem `<img>`,
- * para que `tests/e2e/marca-logo.spec.ts` continue medindo "a fachada está sem
- * `<img>`" como "sem logo do revendedor".
+ * Sem logo configurado E com o nome padrão, a fachada usa os dois arquivos
+ * oficiais do Clientix, escolhendo a arte clara ou escura pelo tema. Eles têm
+ * identificadores próprios; não são confundidos com o logo que o administrador
+ * envia, que continua usando `logo-da-fachada` e `logo-escuro-da-fachada`.
  *
  * O conteúdo de cada página resolve o próprio nome. A tela de login usa
  * `marcaDaSaida(null)`, como o título da aba, para que a marca alterada pela
@@ -42,6 +41,32 @@ import { idiomaDoVisitante } from "@/lib/i18n/idiomaAnonimo";
  * /admin/marca…" de `tests/e2e/marca-logo.spec.ts`, que digita o nome na tela e
  * o confere no login de quem não entrou. Não apague um sem o outro.
  */
+function LogotipoDoProdutoNaFachada({ nome }: { readonly nome: string }) {
+  return (
+    <div className="flex justify-center">
+      {/* Arte clara para o tema claro e a versão de letras brancas para o escuro. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        data-testid="logo-do-produto-claro-da-fachada"
+        src="/branding/clientix-logo.png"
+        alt={nome}
+        width={312}
+        height={91}
+        className="h-auto max-h-12 w-auto max-w-[12rem] object-contain dark:hidden"
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        data-testid="logo-do-produto-escuro-da-fachada"
+        src="/branding/clientix-logo-dark.png"
+        alt={nome}
+        width={312}
+        height={91}
+        className="hidden h-auto max-h-12 w-auto max-w-[12rem] object-contain dark:block"
+      />
+    </div>
+  );
+}
+
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const marca = await marcaDaSaida(null);
   // A maioria destas telas roda ANTES do login (não há usuário nenhum), mas
@@ -117,9 +142,7 @@ export default async function PublicLayout({ children }: { children: React.React
                 </div>
               </div>
             ) : marcaEhADoProduto({ name: marca.nome, logoUrl: null }) ? (
-              <div className="flex justify-center">
-                <LogotipoDoProduto nome={marca.nome} className="h-12 w-auto" />
-              </div>
+              <LogotipoDoProdutoNaFachada nome={marca.nome} />
             ) : null}
           </div>
           {children}

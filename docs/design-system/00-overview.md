@@ -8,7 +8,7 @@ O DeskcommCRM é uma ferramenta operacional para **atendentes que ficam 8 horas 
 
 Por isso a direção é **soft-tech / calmo**:
 
-- **Soft** — neutros greige (warm-gray), nunca slate/zinc; acentos baixos em saturação; sombras em cor neutra, não preto puro.
+- **Soft** — neutros desaturados cinza-esverdeados, nunca slate/zinc; acentos verdes da marca; sombras em cor neutra, não preto puro.
 - **Tech** — tipografia precisa, dados em mono tabular, hierarquia disciplinada, microinterações com propósito.
 - **Calmo** — sem decoração, sem celebração, sem AI-sparkle, sem gradientes. Confiança vem de consistência, não de efeito.
 
@@ -49,6 +49,6 @@ A linguagem do DeskcommCRM toma emprestado partes específicas (não estética i
 - **Arc browser** — sidebar como "casa", microinterações de hover com propósito espacial, paleta neutra com 1 accent destacado.
 - **Notion** — densidade aerada (row 56 / gap 24), tipografia humanista grande, hierarquia por peso e tamanho mais que por cor.
 - **Things 3** — calma absoluta, ausência de ornamento, ícones com peso próprio, mono para dados (datas, contadores).
-- **Mercury (banking)** — confiança operacional via consistência, paleta greige, números em tabular nums, tom de voz sóbrio em microcopy.
+- **Mercury (banking)** — confiança operacional via consistência, números em tabular nums, tom de voz sóbrio em microcopy.
 
 O que **não** importamos: o Geist sans da Vercel/Linear (saturação de mercado), o roxo Linear (overuse), o glass do Mercury (mais tarefa que valor), os gradientes do Arc.

@@ -1,0 +1,343 @@
+schema: "paperclip/v1"
+agents:
+  diretor:
+    role: "ceo"
+    capabilities: "Transforma a meta do dono em tarefas, coloca cada cliente na etapa certa, cobra quem travou e leva ao dono só o que é decisão dele"
+    adapter:
+      type: "codex_local"
+      config:
+        engine: "auto"
+        cwd: "/home/paperclip/agencia"
+        dangerouslyBypassApprovalsAndSandbox: false
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        AGENCIA_KIT:
+          description: "Pasta deste kit"
+          kind: "plain"
+          default: "/home/paperclip/kit-agencia-de-ia-codex"
+          portability: "system_dependent"
+          requirement: "optional"
+        AGENCIA_DIR:
+          description: "A agência: agencia.md e uma pasta por cliente"
+          kind: "plain"
+          default: "/home/paperclip/agencia"
+          portability: "system_dependent"
+          requirement: "optional"
+        CLIENTIX_URL:
+          description: "Endereço do Clientix"
+          kind: "plain"
+          default: "https://crm.seudominio.com.br"
+          portability: "system_dependent"
+          requirement: "optional"
+  comercial:
+    role: "general"
+    capabilities: "Lê o funil da agência no Clientix, retoma conversa parada pelo WhatsApp, qualifica e marca a reunião com o dono"
+    adapter:
+      type: "codex_local"
+      config:
+        engine: "auto"
+        cwd: "/home/paperclip/agencia"
+        dangerouslyBypassApprovalsAndSandbox: false
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        AGENCIA_KIT:
+          description: "Pasta deste kit"
+          kind: "plain"
+          default: "/home/paperclip/kit-agencia-de-ia-codex"
+          portability: "system_dependent"
+          requirement: "optional"
+        AGENCIA_DIR:
+          description: "A agência: agencia.md e uma pasta por cliente"
+          kind: "plain"
+          default: "/home/paperclip/agencia"
+          portability: "system_dependent"
+          requirement: "optional"
+        CLIENTIX_URL:
+          description: "Endereço do Clientix"
+          kind: "plain"
+          default: "https://crm.seudominio.com.br"
+          portability: "system_dependent"
+          requirement: "optional"
+  propostas:
+    role: "general"
+    capabilities: "Lê a transcrição da reunião, separa dor, escopo e objeções, monta a proposta com a tabela de preços do dono e deixa o rascunho no CRM"
+    adapter:
+      type: "codex_local"
+      config:
+        engine: "auto"
+        cwd: "/home/paperclip/agencia"
+        dangerouslyBypassApprovalsAndSandbox: false
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        AGENCIA_KIT:
+          description: "Pasta deste kit"
+          kind: "plain"
+          default: "/home/paperclip/kit-agencia-de-ia-codex"
+          portability: "system_dependent"
+          requirement: "optional"
+        AGENCIA_DIR:
+          description: "A agência: agencia.md e uma pasta por cliente"
+          kind: "plain"
+          default: "/home/paperclip/agencia"
+          portability: "system_dependent"
+          requirement: "optional"
+        CLIENTIX_URL:
+          description: "Endereço do Clientix"
+          kind: "plain"
+          default: "https://crm.seudominio.com.br"
+          portability: "system_dependent"
+          requirement: "optional"
+  financeiro:
+    role: "general"
+    capabilities: "Cria a cobrança no Asaas ou na Stripe, confere o pagamento no provedor, avisa o atraso e libera o onboarding"
+    adapter:
+      type: "codex_local"
+      config:
+        engine: "auto"
+        cwd: "/home/paperclip/agencia"
+        dangerouslyBypassApprovalsAndSandbox: false
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        AGENCIA_KIT:
+          description: "Pasta deste kit"
+          kind: "plain"
+          default: "/home/paperclip/kit-agencia-de-ia-codex"
+          portability: "system_dependent"
+          requirement: "optional"
+        AGENCIA_DIR:
+          description: "A agência: agencia.md e uma pasta por cliente"
+          kind: "plain"
+          default: "/home/paperclip/agencia"
+          portability: "system_dependent"
+          requirement: "optional"
+        CLIENTIX_URL:
+          description: "Endereço do Clientix"
+          kind: "plain"
+          default: "https://crm.seudominio.com.br"
+          portability: "system_dependent"
+          requirement: "optional"
+  onboarding:
+    role: "general"
+    capabilities: "Coleta pelo WhatsApp o que o atendimento do cliente precisa saber, cobra o que falta e fecha o briefing sem lacuna"
+    adapter:
+      type: "codex_local"
+      config:
+        engine: "auto"
+        cwd: "/home/paperclip/agencia"
+        dangerouslyBypassApprovalsAndSandbox: false
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        AGENCIA_KIT:
+          description: "Pasta deste kit"
+          kind: "plain"
+          default: "/home/paperclip/kit-agencia-de-ia-codex"
+          portability: "system_dependent"
+          requirement: "optional"
+        AGENCIA_DIR:
+          description: "A agência: agencia.md e uma pasta por cliente"
+          kind: "plain"
+          default: "/home/paperclip/agencia"
+          portability: "system_dependent"
+          requirement: "optional"
+        CLIENTIX_URL:
+          description: "Endereço do Clientix"
+          kind: "plain"
+          default: "https://crm.seudominio.com.br"
+          portability: "system_dependent"
+          requirement: "optional"
+  implementador:
+    role: "engineer"
+    capabilities: "Transforma o briefing em funil, memória, base de conhecimento, prompt, ferramentas e follow-up no Clientix do cliente"
+    adapter:
+      type: "codex_local"
+      config:
+        engine: "auto"
+        cwd: "/home/paperclip/agencia"
+        dangerouslyBypassApprovalsAndSandbox: false
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        AGENCIA_KIT:
+          description: "Pasta deste kit"
+          kind: "plain"
+          default: "/home/paperclip/kit-agencia-de-ia-codex"
+          portability: "system_dependent"
+          requirement: "optional"
+        AGENCIA_DIR:
+          description: "A agência: agencia.md e uma pasta por cliente"
+          kind: "plain"
+          default: "/home/paperclip/agencia"
+          portability: "system_dependent"
+          requirement: "optional"
+        CLIENTIX_URL:
+          description: "Endereço do Clientix"
+          kind: "plain"
+          default: "https://crm.seudominio.com.br"
+          portability: "system_dependent"
+          requirement: "optional"
+  testador:
+    role: "qa"
+    capabilities: "Testa o agente do cliente com conversas reais e difíceis, aponta cada erro com a frase exata e aprova ou veta"
+    adapter:
+      type: "codex_local"
+      config:
+        engine: "auto"
+        cwd: "/home/paperclip/agencia"
+        dangerouslyBypassApprovalsAndSandbox: false
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        AGENCIA_KIT:
+          description: "Pasta deste kit"
+          kind: "plain"
+          default: "/home/paperclip/kit-agencia-de-ia-codex"
+          portability: "system_dependent"
+          requirement: "optional"
+        AGENCIA_DIR:
+          description: "A agência: agencia.md e uma pasta por cliente"
+          kind: "plain"
+          default: "/home/paperclip/agencia"
+          portability: "system_dependent"
+          requirement: "optional"
+        CLIENTIX_URL:
+          description: "Endereço do Clientix"
+          kind: "plain"
+          default: "https://crm.seudominio.com.br"
+          portability: "system_dependent"
+          requirement: "optional"
+  sucesso-do-cliente:
+    role: "general"
+    capabilities: "Lê os atendimentos de cada cliente, escreve o relatório, encontra onde o agente falha e pede a melhoria ao Implementador"
+    adapter:
+      type: "codex_local"
+      config:
+        engine: "auto"
+        cwd: "/home/paperclip/agencia"
+        dangerouslyBypassApprovalsAndSandbox: false
+    runtime:
+      heartbeat:
+        enabled: false
+        wakeOnDemand: true
+        maxConcurrentRuns: 1
+        skipTimerWhenNoActionableWork: true
+    permissions:
+      canCreateAgents: false
+    permissionGrants:
+      - permissionKey: "tasks:assign"
+      - permissionKey: "tasks:manage_active_checkouts"
+      - permissionKey: "tools:use"
+    inputs:
+      env:
+        AGENCIA_KIT:
+          description: "Pasta deste kit"
+          kind: "plain"
+          default: "/home/paperclip/kit-agencia-de-ia-codex"
+          portability: "system_dependent"
+          requirement: "optional"
+        AGENCIA_DIR:
+          description: "A agência: agencia.md e uma pasta por cliente"
+          kind: "plain"
+          default: "/home/paperclip/agencia"
+          portability: "system_dependent"
+          requirement: "optional"
+        CLIENTIX_URL:
+          description: "Endereço do Clientix"
+          kind: "plain"
+          default: "https://crm.seudominio.com.br"
+          portability: "system_dependent"
+          requirement: "optional"
+company:
+  requireBoardApprovalForNewAgents: true
+schemaVersion: 7
+sidebar:
+  agents:
+    - "diretor"
+    - "comercial"
+    - "propostas"
+    - "financeiro"
+    - "onboarding"
+    - "implementador"
+    - "testador"
+    - "sucesso-do-cliente"

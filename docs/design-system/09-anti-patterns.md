@@ -23,14 +23,14 @@ Lista canônica do que **não fazer** no DeskcommCRM. Anti-patterns ficam aqui p
 ## 3. ❌ Gradient roxo/azul/rosa em hero ou primary button
 
 **Por quê:** símbolo do "AI SaaS 2024". Datado e clichê. Não combina com soft-tech calmo.
-**✅ Sim:** solid `accent-500` (Sage `#67885d`). Profundidade vem de border + shadow neutro, não gradient.
+**✅ Sim:** solid `accent-600` (Sage Clientix `#3c7955`). Profundidade vem de border + shadow neutro, não gradient.
 
 ---
 
 ## 4. ❌ `bg-zinc-900` ou `bg-slate-900` em dark mode
 
-**Por quê:** zinc/slate são cool-gray geométricos. A paleta é warm (greige). Misturar quebra coerência.
-**✅ Sim:** `bg: #161510` (warm dark canônico). Ver `02-palette-sage.md`.
+**Por quê:** zinc/slate são cool-gray geométricos. A paleta usa neutros cinza-esverdeados. Misturar quebra coerência.
+**✅ Sim:** `bg: #121714` (dark canônico). Ver `02-palette-sage.md`.
 
 ---
 
@@ -57,7 +57,7 @@ Lista canônica do que **não fazer** no DeskcommCRM. Anti-patterns ficam aqui p
 
 ## 8. ❌ Sage accent como bg de toda a sidebar
 
-**Por quê:** a sidebar é greige (`surface` ou `surface-elevated`). Accent na sidebar fica saturado e cansa em 8h.
+**Por quê:** a sidebar usa a superfície cinza-esverdeada (`surface` ou `surface-elevated`). Accent na sidebar fica saturado e cansa em 8h.
 **✅ Sim:** sidebar `surface`, com hover `accent-soft` em items de nav, active `accent-soft` + text `accent`.
 
 ---
@@ -107,14 +107,14 @@ Lista canônica do que **não fazer** no DeskcommCRM. Anti-patterns ficam aqui p
 ## 15. ❌ Sombras com preto puro (`rgba(0,0,0,0.X)`)
 
 **Por quê:** preto puro contra warm-bg vibra (gera halo cinza). Quebra coerência.
-**✅ Sim:** `rgba(20, 18, 14, X)` — cor do texto neutro. Ver `01-foundation-tokens.md` § Shadow.
+**✅ Sim:** `rgba(18, 23, 20, X)` — cor do texto neutro. Ver `01-foundation-tokens.md` § Shadow.
 
 ---
 
 ## 16. ❌ `#fff` puro como bg de página em light mode
 
 **Por quê:** branco puro reflete demais em sessão longa, causa fadiga.
-**✅ Sim:** `bg: #faf9f6` (offwhite warm). `surface` (cards) sim usa `#ffffff` puro pra contraste.
+**✅ Sim:** `bg: #f4f5f0` e `surface: #f7f8f4`. Ver `02-palette-sage.md`.
 
 ---
 

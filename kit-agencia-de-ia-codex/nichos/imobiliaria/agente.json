@@ -1,0 +1,7 @@
+{
+  "nome": "Atendimento da <<nome da imobiliária>>",
+  "provedor": "anthropic",
+  "modelo": "claude-sonnet-5-5",
+  "ferramentas": ["crm_search_knowledge", "crm_get_lead", "crm_update_lead", "crm_move_lead_stage", "crm_find_free_slots", "crm_book_appointment", "crm_request_human_handoff"],
+  "palavras_para_humano": ["falar com corretor", "falar com uma pessoa", "atendente", "humano"]
+}

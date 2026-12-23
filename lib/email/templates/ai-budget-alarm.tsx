@@ -47,14 +47,14 @@ export function buildBudgetAlarmEmail(opts: BudgetAlarmEmailOptions): {
   const nomeProduto = process.env.APP_NAME?.trim() || DEFAULT_APP_NAME;
   const subject = `${t("Alerta IA: orçamento atingiu {pct}", { pct: pctStr })} — ${nomeProduto}`;
   const orgLine = opts.orgName
-    ? `<p style="margin:0 0 16px;font-size:14px;color:#57534e">${escapeHtml(t("Organização:"))} <strong>${escapeHtml(opts.orgName)}</strong></p>`
+    ? `<p style="margin:0 0 16px;font-size:14px;color:#5d655f">${escapeHtml(t("Organização:"))} <strong>${escapeHtml(opts.orgName)}</strong></p>`
     : "";
 
   const html = `<!doctype html>
 <html lang="${idioma}">
-<body style="margin:0;padding:0;background:#f5f5f4;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#1c1917">
+<body style="margin:0;padding:0;background:#f4f5f0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#242a26">
   <div style="max-width:560px;margin:0 auto;padding:32px 24px">
-    <h1 style="font-size:22px;line-height:1.3;margin:0 0 16px;color:#0c0a09">
+    <h1 style="font-size:22px;line-height:1.3;margin:0 0 16px;color:#242a26">
       ${escapeHtml(t("Orçamento mensal de IA atingiu {pct}", { pct: pctStr }))}
     </h1>
     ${orgLine}
@@ -62,7 +62,7 @@ export function buildBudgetAlarmEmail(opts: BudgetAlarmEmailOptions): {
       ${escapeHtml(t("Consumo no mês:"))} <strong>${escapeHtml(fmt(opts.consumedCents))}</strong>
       ${escapeHtml(t("de"))} <strong>${escapeHtml(fmt(opts.limitCents))}</strong>.
     </p>
-    <p style="margin:0 0 16px;font-size:14px;color:#57534e">
+    <p style="margin:0 0 16px;font-size:14px;color:#5d655f">
       ${escapeHtml(
         t(
           "Ao atingir 100%, o bot de IA será automaticamente pausado ou desabilitado conforme a política configurada. Atendimento humano segue normalmente.",
@@ -70,7 +70,7 @@ export function buildBudgetAlarmEmail(opts: BudgetAlarmEmailOptions): {
       )}
     </p>
     <p style="margin:24px 0">
-      <a href="${opts.dashboardUrl}" style="display:inline-block;padding:12px 24px;background:#0ea5e9;color:#ffffff;border-radius:6px;text-decoration:none;font-weight:600">
+      <a href="${opts.dashboardUrl}" style="display:inline-block;padding:12px 24px;background:#3c7955;color:#ffffff;border-radius:6px;text-decoration:none;font-weight:600">
         ${escapeHtml(t("Ver dashboard de uso"))}
       </a>
     </p>

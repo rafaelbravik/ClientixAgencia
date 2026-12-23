@@ -72,10 +72,10 @@ function applyToRoot(s: State) {
   root.style.setProperty("--ds-text", surfaces.text);
   root.style.setProperty("--ds-text-muted", surfaces.textMuted);
   root.style.setProperty("--ds-border", surfaces.border);
-  root.style.setProperty("--ds-accent", p.accent[s.theme === "dark" ? 400 : 600]);
-  root.style.setProperty("--ds-accent-hover", p.accent[s.theme === "dark" ? 300 : 700]);
-  root.style.setProperty("--ds-accent-soft", p.accent[s.theme === "dark" ? 800 : 100]);
-  root.style.setProperty("--ds-accent-fg", s.theme === "dark" ? "#0c0b08" : "#ffffff");
+  root.style.setProperty("--ds-accent", p.accent[s.theme === "dark" ? 500 : 600]);
+  root.style.setProperty("--ds-accent-hover", p.accent[s.theme === "dark" ? 400 : 700]);
+  root.style.setProperty("--ds-accent-soft", p.accent[s.theme === "dark" ? 900 : 100]);
+  root.style.setProperty("--ds-accent-fg", s.theme === "dark" ? "#121714" : "#ffffff");
 
   root.style.setProperty("--ds-success", states.success);
   root.style.setProperty("--ds-warning", states.warning);

@@ -57,10 +57,9 @@ export const COLUNAS_DA_INBOX: readonly ColunaDeclarada[] = [
  *
  * A lista usa dois degraus de `surface-elevated` e a ficha um, sobre o
  * `background` da conversa. São três planos distintos nos dois temas, mas o
- * sentido muda: no claro (`#f5f3ee` sobre `#faf9f6`) a conversa é o plano mais
- * CLARO; no escuro (`#272620` sobre `#161510`) as laterais sobem e a conversa é
- * o plano mais FUNDO. Medido pela tela em 04/12 (#5497): claro 247/250/248,
- * escuro 31/31/25 · 27/25/21 · 22/21/16 (lista · ficha · conversa, em sRGB).
+ * sentido muda: no claro (`#eaece4` sobre `#f4f5f0`) a conversa é o plano mais
+ * CLARO; no escuro (`#1d2321` sobre `#121714`) as laterais sobem e a conversa é
+ * o plano mais FUNDO. Os tons saem das superfícies do tema, não de hexes locais.
  * Inverter o escuro exigiria trocar também o `bg-background` do cabeçalho, do
  * compositor e do painel, que cobrem a coluna.
  */

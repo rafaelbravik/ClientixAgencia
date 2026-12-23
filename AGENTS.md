@@ -201,11 +201,12 @@ a pessoa não saiba que ele existe — `tests/unit/skills-embutidas.test.ts` exi
 cite cada um:
 
 **Os cinco são checks obrigatórios** na branch protection da `main` — medido em 2026-08-14 @ `741c4ec8` (o comando exige permissão de **admin** no repositório: com token de contribuidor ele devolve `404`, medido em 2026-09-13):
-| Situação                                                                            | Guia                    |
-| ----------------------------------------------------------------------------------- | ----------------------- |
-| Instalar, atualizar ou consertar a instalação numa VPS; domínio, Supabase, WhatsApp | `deskcomm-instalar`     |
-| Usar o CRM no dia a dia; encontrar telas, fluxos e configurações pela interface     | `deskcomm-operacao`     |
-| Atualizar aulas, traduções e capturas do curso com as mudanças do produto           | `deskcomm-curso`        |
+| Situação                                                                                     | Guia                    |
+| -------------------------------------------------------------------------------------------- | ----------------------- |
+| Instalar, atualizar ou consertar a instalação numa VPS; domínio, Supabase, WhatsApp          | `deskcomm-instalar`     |
+| Usar o CRM no dia a dia; encontrar telas, fluxos e configurações pela interface              | `deskcomm-operacao`     |
+| Adaptar os oito agentes do kit para Paperclip e Codex na VPS, alinhados ao modelo de revenda Clientix | `clientix-agencia` |
+| Atualizar aulas, traduções e capturas do curso com as mudanças do produto                    | `deskcomm-curso`        |
 | Configurar o CRM para um cliente ou nicho: agentes, roteadores, follow-ups, base    | `deskcomm-cliente-novo` |
 | Revender como SaaS: planos, cobrança pela Stripe ou Asaas, régua, contrato          | `deskcomm-saas`         |
 | Desempenho, conversão, custo de IA, funil, relatório                                | `deskcomm-metricas`     |

@@ -8,8 +8,8 @@
  * quem escolheu, porque o marcador `[data-tema-extensao]` é emitido por
  * `app/app/layout.tsx` e o CSS é escopado por `body:has(...)`. Fora dali —
  * login, `/admin`, organizações sem tema — a paleta de fábrica fica intacta,
- * mesmo com a marca aplicada na tela Marca. Medido numa 1.96.0: bordas
- * `#e7e3da`, campos `#faf9f6` e texto em cinza quente dentro do `/admin`.
+ * mesmo com a marca aplicada na tela Marca. A paleta de fábrica mantém fundos
+ * cinza-esverdeados no `/admin`, com os mesmos tokens globais do produto.
  *
  * ── O que é gravado, e o que NÃO é ─────────────────────────────────────────
  *

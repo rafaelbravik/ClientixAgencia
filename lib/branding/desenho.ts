@@ -25,6 +25,6 @@ export const LOGOTIPO = {
 
 /** Cores da marca por tema. */
 export const CORES_DA_MARCA = {
-  claro: { simbolo: "#506d48", nome: "#1c1a16" },
-  escuro: { simbolo: "#82a077", nome: "#f5f4ef" },
+  claro: { simbolo: "#3c7955", nome: "#242a26" },
+  escuro: { simbolo: "#6cab83", nome: "#ebf0ec" },
 } as const;

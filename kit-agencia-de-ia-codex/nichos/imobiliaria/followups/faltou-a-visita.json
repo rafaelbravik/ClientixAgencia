@@ -1,0 +1,107 @@
+{
+  "format": "followup_flow",
+  "version": 1,
+  "exported_at": "2026-12-18T12:00:00.000Z",
+  "flow": {
+    "name": "Faltou à visita",
+    "surface": "followup",
+    "handoff_policy": "pause",
+    "trigger_config": {
+      "kind": "appointment_no_show",
+      "params": {},
+      "cancel_on_reply": true
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "inicio",
+          "type": "trigger",
+          "label": "Falta confirmada pela equipe",
+          "position": {
+            "x": 0,
+            "y": 0
+          },
+          "config": {}
+        },
+        {
+          "id": "espera",
+          "type": "wait",
+          "label": "Esperar 2 horas",
+          "position": {
+            "x": 0,
+            "y": 140
+          },
+          "config": {
+            "mode": "fixed",
+            "duration_ms": 7200000,
+            "ate_o_horario": {
+              "start": "09:00",
+              "end": "18:00",
+              "weekdays": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          }
+        },
+        {
+          "id": "msg",
+          "type": "action",
+          "label": "Oferecer outro horário",
+          "position": {
+            "x": 0,
+            "y": 280
+          },
+          "config": {
+            "mode": "text",
+            "body": "Oi, {{primeiro_nome}}! A visita de hoje não aconteceu, sem problema. Quer que eu veja outro horário para você?"
+          }
+        },
+        {
+          "id": "fim",
+          "type": "end",
+          "label": "Encerrar",
+          "position": {
+            "x": 0,
+            "y": 420
+          },
+          "config": {
+            "outcome": "exhausted"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "e1",
+          "source": "inicio",
+          "target": "espera",
+          "priority": 0,
+          "condition": {
+            "type": "always"
+          }
+        },
+        {
+          "id": "e2",
+          "source": "espera",
+          "target": "msg",
+          "priority": 0,
+          "condition": {
+            "type": "always"
+          }
+        },
+        {
+          "id": "e3",
+          "source": "msg",
+          "target": "fim",
+          "priority": 0,
+          "condition": {
+            "type": "always"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,25 +1,25 @@
 /* Layout: a casca do próprio Clientix (menu lateral com os grupos reais + área de trabalho);
    cada lição é uma página de manual de campo, com a foto da tela como figura principal. */
 :root {
-  --papel: #faf9f6;
-  --folha: #ffffff;
-  --folha-2: #f5f3ee;
-  --tinta: #1c1a16;
-  --tinta-2: #5d594f;
-  --tinta-3: #7d786c;
-  --linha: #e7e3da;
-  --linha-forte: #d2cdbf;
-  --oliva: #506d48;
-  --oliva-forte: #41573b;
-  --oliva-suave: #e4ebe0;
+  --papel: #f4f5f0;
+  --folha: #f7f8f4;
+  --folha-2: #eaece4;
+  --tinta: #242a26;
+  --tinta-2: #5d655f;
+  --tinta-3: #626b64;
+  --linha: #d8dbd1;
+  --linha-forte: #c4c8c1;
+  --oliva: #3c7955;
+  --oliva-forte: #326045;
+  --oliva-suave: #deeee3;
   --sobre-oliva: #ffffff;
   --marca: #c2602a;            /* cor das anotações: precisa saltar sobre qualquer print */
   --marca-suave: rgba(194, 96, 42, 0.14);
   --sobre-marca: #ffffff;
-  --veu: rgba(28, 26, 22, 0.32);
-  --aviso: #875a1a;
+  --veu: rgba(18, 23, 20, 0.42);
+  --aviso: #966102;
   --aviso-fundo: rgba(176, 122, 43, 0.12);
-  --sombra: 0 1px 2px rgba(28, 26, 22, 0.06), 0 8px 24px rgba(28, 26, 22, 0.08);
+  --sombra: 0 1px 2px rgba(18, 23, 20, 0.04), 0 8px 24px rgba(18, 23, 20, 0.08);
 
   --fonte: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -35,25 +35,25 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --papel: #161510; --folha: #1d1c17; --folha-2: #272620;
-    --tinta: #f5f4ef; --tinta-2: #b4b0a3; --tinta-3: #8e8b7f;
-    --linha: #33312a; --linha-forte: #46433a;
-    --oliva: #8fae84; --oliva-forte: #a9c49f; --oliva-suave: rgba(143, 174, 132, 0.16); --sobre-oliva: #161510;
+    --papel: #121714; --folha: #1b211e; --folha-2: #1d2321;
+    --tinta: #ebf0ec; --tinta-2: #9ba89f; --tinta-3: #89968d;
+    --linha: #2e3a34; --linha-forte: #3c4740;
+    --oliva: #4e946a; --oliva-forte: #6cab83; --oliva-suave: #274130; --sobre-oliva: #121714;
     --marca: #ec8a52; --marca-suave: rgba(236, 138, 82, 0.18); --sobre-marca: #1c1a16;
-    --veu: rgba(0, 0, 0, 0.38);
-    --aviso: #e0b067; --aviso-fundo: rgba(224, 176, 103, 0.12);
+    --veu: rgba(0, 0, 0, 0.55);
+    --aviso: #d09455; --aviso-fundo: rgba(208, 148, 85, 0.18);
     --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --papel: #161510; --folha: #1d1c17; --folha-2: #272620;
-  --tinta: #f5f4ef; --tinta-2: #b4b0a3; --tinta-3: #8e8b7f;
-  --linha: #33312a; --linha-forte: #46433a;
-  --oliva: #8fae84; --oliva-forte: #a9c49f; --oliva-suave: rgba(143, 174, 132, 0.16); --sobre-oliva: #161510;
+  --papel: #121714; --folha: #1b211e; --folha-2: #1d2321;
+  --tinta: #ebf0ec; --tinta-2: #9ba89f; --tinta-3: #89968d;
+  --linha: #2e3a34; --linha-forte: #3c4740;
+  --oliva: #4e946a; --oliva-forte: #6cab83; --oliva-suave: #274130; --sobre-oliva: #121714;
   --marca: #ec8a52; --marca-suave: rgba(236, 138, 82, 0.18); --sobre-marca: #1c1a16;
-  --veu: rgba(0, 0, 0, 0.38);
-  --aviso: #e0b067; --aviso-fundo: rgba(224, 176, 103, 0.12);
+  --veu: rgba(0, 0, 0, 0.55);
+  --aviso: #d09455; --aviso-fundo: rgba(208, 148, 85, 0.18);
   --sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
 }
