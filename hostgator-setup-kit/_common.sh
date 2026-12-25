@@ -271,8 +271,7 @@ verificar_arquitetura_do_kit() {
 # Este arquivo é compartilhado por várias ferramentas. A limitação de imagem só
 # deve bloquear os dois caminhos que realmente instalam/atualizam contêineres.
 # update.sh sourceia aqui antes de qualquer trabalho; install.sh sourceia depois
-# de localizar/clonar o repo, mas ainda antes de consultar ou baixar imagens do
-# DeskcommCRM.
+# de localizar/clonar o repo, mas ainda antes de consultar ou baixar imagens.
 _deskcomm_chamador="${BASH_SOURCE[1]:-}"
 _deskcomm_chamador="${_deskcomm_chamador##*/}"
 case "$_deskcomm_chamador" in
@@ -880,18 +879,21 @@ AVISO
 # repositório, onde fica o botão. Sai no fim do install.sh e, para quem instalou
 # antes de o pedido existir, na primeira atualização limpa feita pelo terminal;
 # o marcador nasce junto com o texto, e daí em diante nenhum dos dois repete.
-# O link vai para docs/obrigado.md, e não para a raiz: o caminho dela aparece
-# com contagem de únicos no tráfego do repositório, e é o único número público
-# de quantas pessoas chegaram ao fim de uma instalação.
-MARCA_ESTRELA_NOME=".deskcomm-estrela-pedida"
+# O link aponta para o repositório Clientix, onde fica o botão Star.
+MARCA_ESTRELA_NOME=".clientix-estrela-pedida"
+MARCA_ESTRELA_NOME_ANTIGA=".deskcomm-estrela-pedida"
 pedido_de_estrela() {  # pedido_de_estrela <instalacao|atualizacao>
-  local marca="${PROJECT_DIR:-$PWD}/$MARCA_ESTRELA_NOME"
-  local url="https://github.com/melgarafael/DeskcommCRM/blob/main/docs/obrigado.md"
-  [ -e "$marca" ] && return 0
+  local pasta="${PROJECT_DIR:-$PWD}"
+  local marca="$pasta/$MARCA_ESTRELA_NOME"
+  local marca_antiga="$pasta/$MARCA_ESTRELA_NOME_ANTIGA"
+  local url="https://github.com/rafaelbravik/ClientixAgencia"
+  if [ -e "$marca" ] || [ -e "$marca_antiga" ]; then
+    return 0
+  fi
   if [ "${1:-}" = atualizacao ]; then
     cat <<ESTRELA
 
-  ⭐ Tudo no ar. Se o DeskcommCRM está te servindo, deixe uma estrela no
+  ⭐ Tudo no ar. Se o Clientix está te servindo, deixe uma estrela no
      GitHub (entre na sua conta e clique em Star, no topo da página):
      ${url}
      Este aviso aparece só uma vez.
@@ -901,11 +903,10 @@ ESTRELA
 
 $(c_grn "  ─── $(t "Uma ajuda de 10 segundos") ────────────────────────────")
 
-  $(t "O DeskcommCRM é gratuito e aberto. Quando o CRM abrir aí, deixe uma")
-  $(t "estrela no GitHub: abra o link abaixo, entre na sua conta (criar é")
-  $(t "grátis) e clique em ☆ Star, no topo da página.")
-  $(t "A estrela faz o projeto aparecer para mais gente. Não muda nada na")
-  $(t "sua instalação e não custa nada.")
+  $(t "Se o Clientix está te ajudando, deixe uma estrela no GitHub.")
+  $(t "Abra o link abaixo, entre na sua conta e clique em ☆ Star.")
+  $(t "A estrela ajuda outras pessoas a encontrar o projeto.")
+  $(t "Isso não muda sua instalação.")
 
        ${url}
 ESTRELA
@@ -2481,7 +2482,7 @@ nome_do_projeto_atual() {
 #
 # Duas cópias do repo na mesma VPS — o clone de produção e um de teste ao lado —
 # recebem o MESMO nome de projeto compose: o docker o deriva do basename do
-# diretório, e `/root/DeskcommCRM` e `/root/apagar6/DeskcommCRM` dão os dois
+# diretório, e `/root/ClientixAgencia` e `/root/apagar6/ClientixAgencia` dão os dois
 # `deskcommcrm`. Os contêineres são UM conjunto só; os `.env` são dois. Cada
 # `up -d` recria o parque com as credenciais da SUA árvore, e a outra fica
 # falando com um transporte que não a reconhece mais.

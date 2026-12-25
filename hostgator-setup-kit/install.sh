@@ -778,8 +778,8 @@ decide_proxy() {  # decide_proxy <portas_ocupadas> <projeto_do_dono> <projeto_at
   # próprio kit ensina como caminho para corrigir uma resposta.
   #
   # Só que "mesma instalação" NÃO é o mesmo que "mesmo nome de projeto": o nome
-  # é o basename da pasta, e toda cópia do repo se chama DeskcommCRM. Duas
-  # árvores irmãs (/root/DeskcommCRM e /root/apagar7/DeskcommCRM) colidem no
+  # é o basename da pasta, e toda cópia do repo se chama ClientixAgencia. Duas
+  # árvores irmãs (/root/ClientixAgencia e /root/apagar7/ClientixAgencia) colidem no
   # nome `deskcommcrm` e esta linha as declarava re-execução uma da outra —
   # exatamente o caso que a varredura de portas foi escrita para pegar. Medido
   # numa VPS de produção em 2026-08-24: a instalação de uma aula passou por
@@ -1121,7 +1121,7 @@ fi
 #
 # A varredura NÃO procura por "traefik": procura por QUEM PUBLICA as portas, e
 # só depois pergunta o que é. A versão anterior só reconhecia Traefik, então um
-# Caddy — inclusive o de outro DeskcommCRM instalado na mesma VPS — passava
+# Caddy — inclusive o de outro Clientix instalado na mesma VPS — passava
 # despercebido e a instalação escolhia `caddy`, garantindo o choque de portas.
 # Medido numa VPS com produção rodando: exatamente esse erro, na fase 4.
 #
@@ -1149,7 +1149,7 @@ if [ -n "$portas_ocupadas" ]; then
     unset _resto
     # De qual cópia do repo saiu esse contêiner. É o que separa "sou eu rodando
     # de novo" de "é a instalação irmã que está no ar" quando as duas pastas se
-    # chamam DeskcommCRM e por isso compartilham o nome do projeto.
+    # chamam ClientixAgencia e por isso compartilham o nome do projeto.
     dono_arvore="$(docker inspect "$dono_portas" --format '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' 2>/dev/null || true)"
     dono_arvore="${dono_arvore%/}"
   fi
