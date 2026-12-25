@@ -83,10 +83,10 @@ describe("senha na conclusão da instalação", () => {
 });
 
 describe("estrela na conclusão da instalação", () => {
-  it("pede a estrela uma vez, com o link de docs/obrigado.md", () => {
+  it("pede a estrela uma vez, com o link do repositório Clientix", () => {
     const saida = banner(false);
     expect(saida).toContain("☆ Star");
-    expect(saida.match(/docs\/obrigado\.md/g)).toHaveLength(1);
+    expect(saida.match(/https:\/\/github\.com\/rafaelbravik\/ClientixAgencia/g)).toHaveLength(1);
   });
 });
 
