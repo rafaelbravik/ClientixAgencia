@@ -55,6 +55,11 @@
  * marca no cabeçalho e no rodapé. Assunto, texto puro, destinatário, links e
  * o texto do corpo seguem iguais aos da gravação anterior; as comparações
  * continuam byte a byte contra o fixture regravado.
+ *
+ * Oitava exceção, também só na moldura: o tema claro padrão do Clientix usa
+ * `#f4f5f0` / `#f7f8f4` / `#242a26` / `#d8dbd1` / `#5d655f`. Os fixtures
+ * esperam essa paleta nos e-mails; acento, assunto, links e texto do corpo
+ * continuam comparados byte a byte.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";

@@ -55,20 +55,21 @@ describe("o arquivo do assinador real", () => {
     expect(ASSINADO.assinaturas.map((a) => a.chave)).toEqual(["LOCAL"]);
   });
 
-  it("com a chave de teste → aceito, com os dois recados e nenhum descartado", () => {
+  it("com a chave de teste → aceita o arquivo e filtra o link da base", () => {
     const r = verificarArquivo(ASSINADO, ctx([CHAVE]));
     if (r.situacao !== "aceito") throw new Error(`esperava aceito, veio ${r.situacao}`);
     expect(r.arquivo.recados.map((x) => [x.id, x.tipo])).toEqual([
-      ["exemplo-versao-corrige-audio", "aviso"],
       ["exemplo-oportunidade-sem-botao", "oportunidade"],
     ]);
-    expect(r.arquivo.descartados).toBe(0);
+    // O aviso aponta ao release do repositório DeskcommCRM. Este fork valida
+    // links contra o repositório Clientix e não exibe o destino da base.
+    expect(r.arquivo.descartados).toBe(1);
     expect(r.conteudoNovo).toBe(true);
     expect(r.pisos.get("LOCAL")).toBe(Date.parse(r.arquivo.emitidoEm));
-    // E o que foi aceito está dentro da validade em `AGORA`: é o que a tela mostraria.
+    // O recado sem link está dentro da validade em `AGORA`: é o que aparece.
     expect(
       recadosVisiveis(r.arquivo.recados, { agora: AGORA, aviso: true, oportunidade: true, marcas: {} }),
-    ).toHaveLength(2);
+    ).toHaveLength(1);
   });
 
   it("1 byte trocado no conteúdo → recusado", () => {

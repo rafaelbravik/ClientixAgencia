@@ -52,16 +52,25 @@ const aviso = (id: string, extra: Record<string, unknown> = {}) => ({
 });
 
 describe("conferidor de publicação", () => {
-  it("o arquivo do assinador real, com a chave de teste dele: tudo aceito, código 0", () => {
+  it("o arquivo do assinador real: o link da base é descartado, código 1", () => {
     const pasta = path.join(process.cwd(), "lib/recados/__fixtures__");
     const arquivo: unknown = JSON.parse(readFileSync(path.join(pasta, "assinado-de-teste.json"), "utf8"));
     const spki = /spki: "([A-Za-z0-9+/=]+)"/.exec(readFileSync(path.join(pasta, "chave-publica-de-teste.txt"), "utf8"));
     const conferencia = conferirArquivo(arquivo, ctx([{ id: "LOCAL", papel: "uso", spki: spki?.[1] ?? "" }]));
-    expect(conferencia).toEqual({ recusa: null, aceitos: 2, descartados: [] });
-    expect(relatorio(conferencia)).toEqual({
-      linhas: ["2 recado(s) aceito(s), 0 descartado(s).", "Tudo certo: as instalações mostram o arquivo inteiro."],
-      codigo: 0,
+    expect(conferencia).toMatchObject({
+      recusa: null,
+      aceitos: 1,
+      descartados: [{ posicao: 1, id: "exemplo-versao-corrige-audio" }],
     });
+    expect(conferencia.descartados[0]?.motivo).toContain("fora da lista de destinos aceitos");
+    expect(conferencia.descartados[0]?.motivo).toContain(
+      "https://github.com/melgarafael/DeskcommCRM/releases/tag/v1.170.0",
+    );
+    const resumo = relatorio(conferencia);
+    expect(resumo.codigo).toBe(1);
+    expect(resumo.linhas[0]).toBe("1 recado(s) aceito(s), 1 descartado(s).");
+    expect(resumo.linhas[1]).toContain("exemplo-versao-corrige-audio");
+    expect(resumo.linhas[2]).toContain("NÃO está certo:");
   });
 
   it("cada descartado sai com posição, id e motivo — e a contagem é a do leitor real", () => {
