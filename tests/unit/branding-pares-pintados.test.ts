@@ -20,7 +20,8 @@ import { camadaDoAmbiente, resolverMarca, type CorResolvida } from "@/lib/brandi
  * 2026-08-12, com `APP_ACCENT_HEX="#0f172a"`: o anel de foco no tema escuro deu
  * **2,86** contra `--color-bg` e **2,37** contra `--color-surface-elevated`,
  * abaixo do piso 3,0 de WCAG 1.4.11 — com a suíte inteira verde, porque a
- * derivação mediu o stop deslocado (5,28 e 4,39) e o CSS emitiu o stop cru.
+ * derivação mediu o stop deslocado e o CSS emitiu o stop cru. A paleta Clientix
+ * posterior foi recalibrada; os casos abaixo medem seus pixels atuais.
  *
  * Então este arquivo NÃO chama `medirPares`. Ele lê o TEXTO que `cssDaMarca`
  * produz, monta a cascata em miniatura (bloco emitido, 0,2,0, vencendo o
@@ -46,8 +47,9 @@ const SEMENTES = [
   "#fafafa", "#506d48",
 ] as const;
 
-/** Quantos pares cada tema tem no globals.css de hoje — o piso da vacuidade. */
-const PARES_DE_HOJE = { claro: 18, escuro: 26 } as const;
+/** Quantos pares cada tema tem no globals.css de hoje — o piso da vacuidade.
+ * No escuro, `--color-accent-soft` é uma superfície opaca: há 4 superfícies. */
+const PARES_DE_HOJE = { claro: 18, escuro: 18 } as const;
 
 const TEMAS = [
   { nome: "claro" as const, seletor: ":root:root" },
@@ -332,35 +334,28 @@ describe("o bloco emitido não pode contradizer o globals.css", () => {
         );
       }
     }
-    expect(andaram).toBe(13);
+    expect(andaram).toBe(15);
   });
 });
 
 describe("controle positivo — o produto sem marca não pode se mexer", () => {
   it("a Sage reproduz, pintada, os números do design system", () => {
-    // `#506d48` é a semente do próprio produto: ela não desloca nada, e os pares
+    // `#3c7955` é o accent 600 do produto: ele não desloca nada, e os pares
     // pintados têm que dar o que o `globals.css` sempre deu. Se estes números
     // mudarem, o conserto vazou para quem não pediu.
-    const cor = corDe("#506d48");
+    const cor = corDe("#3c7955");
     expect(cor.derivada?.claro.deslocamento).toBe(0);
     expect(cor.derivada?.escuro.deslocamento).toBe(0);
 
-    const p = pintadosDaSemente("#506d48");
-    // Claro: os dois números que `contraste.ts` documenta como medidos à mão.
-    expect(foco(p.claro, "--color-bg")).toBeCloseTo(3.79, 2);
-    expect(foco(p.claro, "--color-surface-elevated")).toBeCloseTo(3.6, 2);
-    // Escuro: 6,30 e 5,22 na rampa DERIVADA da semente; os literais do
-    // `globals.css` (`#82a077`) dão 6,31 e 5,23 — a rampa reproduz a Sage com
-    // Δ ≤ 2/255 por canal, e a diferença de 0,01 é esse arredondamento.
-    expect(foco(p.escuro, "--color-bg")).toBeCloseTo(6.3, 2);
-    expect(foco(p.escuro, "--color-surface-elevated")).toBeCloseTo(5.22, 2);
-    // No escuro o anel NÃO fica apertado contra as bases: quem aperta é o
-    // `-soft` COMPOSTO. 4,58 aqui — é este o par que a prova em tela reportou
-    // como "4,58 no escuro", e não `foco × --color-bg` (6,30). Nos literais do
-    // `globals.css` o mesmo par dá 4,59, e `superficiesDoTema` documenta o trio
-    // 4,99 · 4,59 · 4,02.
-    expect(foco(p.escuro, "--color-accent-soft@--color-surface")).toBeCloseTo(4.58, 2);
-    expect(foco(p.escuro, "--color-accent-soft@--color-surface-elevated")).toBeCloseTo(4.03, 2);
+    const p = pintadosDaSemente("#3c7955");
+    // Claro: o anel usa `accent-500` e fica acima do piso nas superfícies Clientix.
+    expect(foco(p.claro, "--color-bg")).toBeCloseTo(3.32, 2);
+    expect(foco(p.claro, "--color-surface-elevated")).toBeCloseTo(3.05, 2);
+    expect(foco(p.claro, "--color-accent-soft")).toBeCloseTo(3.02, 2);
+    // Escuro: o verde mint passa nas três bases e na superfície suave opaca.
+    expect(foco(p.escuro, "--color-bg")).toBeCloseTo(6.73, 2);
+    expect(foco(p.escuro, "--color-surface-elevated")).toBeCloseTo(5.93, 2);
+    expect(foco(p.escuro, "--color-accent-soft")).toBeCloseTo(4.13, 2);
   });
 
   it("sem marca configurada nada é injetado, e a tela fica como está", () => {
@@ -372,15 +367,13 @@ describe("controle positivo — o produto sem marca não pode se mexer", () => {
 
 describe("a navy #0f172a — o defeito que a prova em tela achou", () => {
   it("os quatro números do anel de foco, agora acima do piso", () => {
-    // ANTES (medido no browser, servidor de dev na 3111): claro 10,77 e 10,22;
-    // escuro 2,86 e 2,37 — os dois de baixo abaixo do piso 3,0, porque o anel
-    // pintava `--color-accent-400: #545f77`, o stop CRU. O tema escuro anda -1,
-    // então o anel agora pinta `#828a9d`, o stop 300 da rampa da marca.
+    // Com a paleta Clientix atual, o anel mantém contraste bem acima de 3:1
+    // nos dois temas: 10,34 / 9,51 no claro e 9,42 / 8,30 no escuro.
     const p = pintadosDaSemente("#0f172a");
-    expect(foco(p.claro, "--color-bg")).toBeCloseTo(10.77, 2);
-    expect(foco(p.claro, "--color-surface-elevated")).toBeCloseTo(10.22, 2);
-    expect(foco(p.escuro, "--color-bg")).toBeCloseTo(5.28, 2);
-    expect(foco(p.escuro, "--color-surface-elevated")).toBeCloseTo(4.39, 2);
+    expect(foco(p.claro, "--color-bg")).toBeCloseTo(10.34, 2);
+    expect(foco(p.claro, "--color-surface-elevated")).toBeCloseTo(9.51, 2);
+    expect(foco(p.escuro, "--color-bg")).toBeCloseTo(9.42, 2);
+    expect(foco(p.escuro, "--color-surface-elevated")).toBeCloseTo(8.3, 2);
     for (const superficie of ["--color-bg", "--color-surface-elevated"] as const) {
       expect(foco(p.escuro, superficie), superficie).toBeGreaterThanOrEqual(PISOS.componente);
     }

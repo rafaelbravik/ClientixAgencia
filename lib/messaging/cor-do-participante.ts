@@ -18,18 +18,18 @@
 import type { RemetenteDeGrupo } from "@/lib/messaging/remetente-de-grupo";
 
 export const PALETA_DE_PARTICIPANTES = [
-  { claro: "#c8218a", escuro: "#f24fae" },
-  { claro: "#036adb", escuro: "#398eff" },
-  { claro: "#067a70", escuro: "#02a698" },
-  { claro: "#bc4801", escuro: "#fc6d26" },
-  { claro: "#8f42e8", escuro: "#aa70fe" },
-  { claro: "#077d58", escuro: "#35cd96" },
-  { claro: "#cc3037", escuro: "#f55958" },
-  { claro: "#017892", escuro: "#00b2d6" },
-  { claro: "#846b04", escuro: "#c4a000" },
-  { claro: "#5864cc", escuro: "#7c8cf8" },
-  { claro: "#b24a68", escuro: "#ff8fab" },
-  { claro: "#4d7903", escuro: "#8bc34a" },
+  { claro: "#bf1f84", escuro: "#f24fae" },
+  { claro: "#0364d0", escuro: "#398eff" },
+  { claro: "#06746b", escuro: "#02a698" },
+  { claro: "#b34401", escuro: "#fc6d26" },
+  { claro: "#873edb", escuro: "#aa70fe" },
+  { claro: "#077653", escuro: "#35cd96" },
+  { claro: "#c22e34", escuro: "#f55958" },
+  { claro: "#01718a", escuro: "#00b2d6" },
+  { claro: "#7d6504", escuro: "#c4a000" },
+  { claro: "#535ec1", escuro: "#7c8cf8" },
+  { claro: "#a94663", escuro: "#ff8fab" },
+  { claro: "#497303", escuro: "#8bc34a" },
 ] as const;
 
 export type CorDoParticipante = (typeof PALETA_DE_PARTICIPANTES)[number];
@@ -45,7 +45,9 @@ function hash(texto: string): number {
 }
 
 /** A cor do participante; `null` quando não dá para saber quem é. */
-export function corDoParticipante(r: Pick<RemetenteDeGrupo, "lid" | "phone" | "name">): CorDoParticipante | null {
+export function corDoParticipante(
+  r: Pick<RemetenteDeGrupo, "lid" | "phone" | "name">,
+): CorDoParticipante | null {
   const chave = r.lid ?? r.phone ?? r.name;
   if (!chave) return null;
   return PALETA_DE_PARTICIPANTES[hash(chave) % PALETA_DE_PARTICIPANTES.length] ?? null;

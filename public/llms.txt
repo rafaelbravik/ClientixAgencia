@@ -5,6 +5,17 @@
 ## Projeto
 
 - Marca: Clientix Agência
+- Categoria: CRM de código aberto e auto-hospedável para atendimento, vendas, WhatsApp e agentes de IA.
+- Agentes de IA: RAG por organização com pgvector, análise de sentimento, transferência auditada para atendimento humano e orçamento por organização.
+- MCP: servidor integrado em `/api/mcp`, com token de API ou OAuth 2.1; agentes externos podem operar o CRM e consultar o guia de uso por `crm_get_guide`.
+- WhatsApp: integração via WAHA, com múltiplos números, mídia e detecção de pedidos de parada.
+- Nichos: vocabulário configurável por funil e integração Nuvemshop para e-commerce.
+- Conformidade: isolamento multi-tenant com RLS em Postgres, recursos LGPD e trilha de auditoria append-only.
+- Stack: Next.js 16, React 19, TypeScript, Supabase, Vercel AI SDK e WAHA.
+- Licença: MIT. O projeto pode ser auto-hospedado; os dados permanecem na infraestrutura escolhida pelo operador.
+- Código-fonte e documentação: veja os links abaixo.
+
+- Marca: Clientix Agência
 - Licença: MIT; veja [LICENSE](https://github.com/rafaelbravik/ClientixAgencia/blob/main/LICENSE)
 - Código-fonte: https://github.com/rafaelbravik/ClientixAgencia
 - Origem: fork do projeto [melgarafael/DeskcommCRM](https://github.com/melgarafael/DeskcommCRM); o remoto upstream é mantido para sincronizar atualizações.

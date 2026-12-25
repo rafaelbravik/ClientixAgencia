@@ -87,9 +87,17 @@ test.describe("Configurações › Aparência", () => {
     ]) {
       expect(await marcador(page, nome), nome).toBeNull();
     }
-    // O menu de fábrica: superfície (`bg-card`) e fonte Atkinson.
+    // O menu de fábrica usa a superfície elevada Clientix e a fonte Atkinson.
     const fundoDoMenu = await estiloDe(page, '[data-casca-lugar="lateral"]', "background-color");
-    expect(fundoDoMenu).toBe("rgb(255, 255, 255)");
+    const fundoClientix = await page.evaluate(() => {
+      const amostra = document.createElement("div");
+      amostra.style.backgroundColor = "var(--color-surface-elevated)";
+      document.body.append(amostra);
+      const cor = getComputedStyle(amostra).backgroundColor;
+      amostra.remove();
+      return cor;
+    });
+    expect(fundoDoMenu).toBe(fundoClientix);
     expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/atkinson/i);
   });
 
