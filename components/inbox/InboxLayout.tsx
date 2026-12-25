@@ -1362,7 +1362,7 @@ function InboxNoEscopo({
                   "inline-flex h-8 min-w-0 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2 transition-colors",
                   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   ordemDaFila === valor
-                    ? "bg-accent-soft font-medium text-accent"
+                    ? "bg-accent-soft font-medium text-text"
                     : "text-text-muted hover:bg-surface-elevated hover:text-text",
                 )}
               >
