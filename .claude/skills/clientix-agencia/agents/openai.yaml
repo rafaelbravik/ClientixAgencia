@@ -1,6 +1,0 @@
-interface:
-  display_name: "Agentes Clientix no Paperclip"
-  short_description: "Prepara e orienta os agentes Codex na VPS"
-  default_prompt: "Revise o kit Clientix adaptado para Paperclip e Codex na VPS e identifique o próximo passo com as credenciais e aprovações necessárias."
-policy:
-  allow_implicit_invocation: true
