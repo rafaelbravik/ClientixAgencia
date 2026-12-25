@@ -16,10 +16,13 @@ if ! git rev-parse --verify "${base_ref}^{commit}" >/dev/null 2>&1; then
 fi
 
 protegidos=(
-  app/globals.css
   'app/(public)/login/page.tsx'
-  components/branding/
-  public/branding/
+  components/branding/CampoDeLogo.tsx
+  components/branding/CampoDoIconeDaAba.tsx
+  components/branding/MarcaDoProduto.tsx
+  components/branding/TiraDeTons.tsx
+  public/branding/clientix-logo.png
+  public/branding/clientix-logo-dark.png
   curso/site-publico/
   app/api/v1/channels/conta-pessoal/
   components/connections/ContaPessoal.tsx
@@ -33,6 +36,34 @@ mapfile -t alterados < <(git diff --name-only "$base_ref" -- "${protegidos[@]}")
 mapfile -t telegram_alterados < <(
   git diff --name-only "$base_ref" -- | grep -Ei 'telegram|conta-pessoal' || true
 )
+
+capturar_tokens_de_tema() {
+  awk '
+    /^:root[[:space:]]*\{$/ ||
+    /^\[data-theme="light"\][[:space:]]*\{$/ ||
+    /^\[data-theme="dark"\][[:space:]]*\{$/ ||
+    /^@theme inline[[:space:]]*\{$/ {
+      dentro = 1
+      print "BLOCO " $0
+      next
+    }
+    dentro && /^}/ {
+      dentro = 0
+      next
+    }
+    dentro && /^[[:space:]]*--[A-Za-z0-9_-]+:/ {
+      sub(/[[:space:]]*\/\*.*$/, "")
+      print
+    }
+  '
+}
+
+if ! diff -u \
+  <(git show "${base_ref}:app/globals.css" | capturar_tokens_de_tema) \
+  <(capturar_tokens_de_tema < app/globals.css) >/dev/null; then
+  echo "Os tokens de cor do Clientix mudaram na integração; a revisão manual é necessária." >&2
+  exit 1
+fi
 
 if ((${#alterados[@]} > 0 || ${#telegram_alterados[@]} > 0)); then
   echo "A integração alterou arquivos que precisam de revisão manual:" >&2
@@ -61,6 +92,11 @@ done
 if ((${#faltando[@]} > 0)); then
   echo "A integração removeu arquivos essenciais do Clientix:" >&2
   printf '  %s\n' "${faltando[@]}" >&2
+  exit 1
+fi
+
+if ! grep -Fq 'https://github.com/rafaelbravik/ClientixAgencia' lib/branding.ts; then
+  echo "O link de identidade do produto não aponta para o repositório ClientixAgencia." >&2
   exit 1
 fi
 
