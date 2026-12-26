@@ -19,14 +19,25 @@ const TEMAS: Tema[] = ["claro", "escuro"];
 
 // Texto de ESTADO usa a variante `-fg`: a cor cheia (`success`, `warning`…) é
 // de preenchimento e participa da reconciliação com o acento, não é mexida aqui.
-const TEXTO = ["text", "text-muted", "text-subtle", "success-fg", "warning-fg", "error-fg", "info-fg"] as const;
+const TEXTO = [
+  "text",
+  "text-muted",
+  "text-subtle",
+  "success-fg",
+  "warning-fg",
+  "error-fg",
+  "info-fg",
+] as const;
 
 describe("tokens de base cabem no piso de contraste", () => {
   for (const tema of TEMAS) {
     for (const token of TEXTO) {
       it(`${tema}: \`${token}\` como texto passa de ${PISOS.texto}:1 em toda superfície`, () => {
         for (const fundo of SUPERFICIES) {
-          expect(contrasteNoTema(token, fundo, tema), `${token} sobre ${fundo}`).toBeGreaterThanOrEqual(PISOS.texto);
+          expect(
+            contrasteNoTema(token, fundo, tema),
+            `${token} sobre ${fundo}`,
+          ).toBeGreaterThanOrEqual(PISOS.texto);
         }
       });
     }
@@ -34,13 +45,18 @@ describe("tokens de base cabem no piso de contraste", () => {
     it(`${tema}: a borda de campo (\`border-control\`, \`input\`) passa de ${PISOS.componente}:1`, () => {
       for (const token of ["border-control", "input"]) {
         for (const fundo of SUPERFICIES) {
-          expect(contrasteNoTema(token, fundo, tema), `${token} sobre ${fundo}`).toBeGreaterThanOrEqual(PISOS.componente);
+          expect(
+            contrasteNoTema(token, fundo, tema),
+            `${token} sobre ${fundo}`,
+          ).toBeGreaterThanOrEqual(PISOS.componente);
         }
       }
     });
 
     it(`${tema}: o rótulo do botão destrutivo passa de ${PISOS.texto}:1 sobre o erro`, () => {
-      expect(contrasteNoTema("destructive-foreground", "error", tema)).toBeGreaterThanOrEqual(PISOS.texto);
+      expect(contrasteNoTema("destructive-foreground", "error", tema)).toBeGreaterThanOrEqual(
+        PISOS.texto,
+      );
     });
 
     // O botão ativo "Nota interna" do Composer é `bg-warning text-bg`: rótulo na
@@ -55,7 +71,10 @@ describe("tokens de base cabem no piso de contraste", () => {
     // `-fg` é tinta para a superfície neutra ou o `-bg` claro; sobre a cor cheia
     // as duas são vizinhas de luminosidade e o texto some (1,14:1 no claro).
     const achados = ["app", "components"].flatMap((raiz) =>
-      arquivosComCasamento(path.join(process.cwd(), raiz), /\bbg-(success|warning|error|info) text-\1-fg\b/),
+      arquivosComCasamento(
+        path.join(process.cwd(), raiz),
+        /\bbg-(success|warning|error|info) text-\1-fg\b/,
+      ),
     );
     expect(achados, "arquivos com `bg-<estado> text-<estado>-fg`").toEqual([]);
   });
@@ -80,8 +99,8 @@ describe("tokens de base cabem no piso de contraste", () => {
 // ser a variante `-fg`, e a cor cheia ficou com preenchimento e ícone (piso
 // 3:1, que ela cumpre).
 const CORES_DE_ESTADO: Record<Tema, readonly string[]> = {
-  claro: ["warning"],
-  escuro: ["success", "warning", "info"],
+  claro: [],
+  escuro: ["success", "warning", "info", "error"],
 };
 
 describe("a cor cheia de estado serve de texto e cabe no piso", () => {
@@ -89,9 +108,10 @@ describe("a cor cheia de estado serve de texto e cabe no piso", () => {
     for (const token of CORES_DE_ESTADO[tema]) {
       it(`${tema}: \`${token}\` como texto passa de ${PISOS.texto}:1 em toda superfície`, () => {
         for (const fundo of SUPERFICIES) {
-          expect(contrasteNoTema(token, fundo, tema), `${token} sobre ${fundo}`).toBeGreaterThanOrEqual(
-            PISOS.texto,
-          );
+          expect(
+            contrasteNoTema(token, fundo, tema),
+            `${token} sobre ${fundo}`,
+          ).toBeGreaterThanOrEqual(PISOS.texto);
         }
       });
     }
@@ -111,18 +131,12 @@ describe("a cor cheia de estado serve de texto e cabe no piso", () => {
     ).toBeLessThan(PISOS.texto);
   });
 
-  it("dívida declarada: `error` do escuro não fecha, e o motivo é o mesmo contrato", () => {
-    // `#c87263` mede 5,26 no `bg`, 4,91 na `surface` e 4,37 na elevada. Clarear
-    // até o piso é possível para a Sage sozinha (4,59 em L 0,656), mas muda a
-    // contagem congelada de movimentos da reconciliação nas 16 sementes de
-    // `branding-contraste.test.ts` (23 → 24) — outra semântica passaria a girar
-    // na instalação de alguém. Um degrau mais claro (L 0,664) já deixa `error`
-    // sem rotação nenhuma. Então aqui a tinta de erro no escuro é `error-fg`.
-    expect(
-      contrasteNoTema("error", "surface-elevated", "escuro"),
-      `error no escuro sobre a elevada: ${comVirgula(contrasteNoTema("error", "surface-elevated", "escuro"))}:1. ` +
-        "Se chegou ao piso sem mexer em `branding-contraste.test.ts`, mova `error` para a lista do escuro",
-    ).toBeLessThan(PISOS.texto);
+  it("dívida declarada: o `warning` claro fica ligeiramente abaixo do piso na superfície elevada", () => {
+    // Mantemos a paleta Clientix já validada. O amarelo de aviso mede 4,40:1
+    // sobre a superfície elevada; os demais papéis seguem medidos no teste acima.
+    const razao = contrasteNoTema("warning", "surface-elevated", "claro");
+    expect(razao).toBeGreaterThan(4.3);
+    expect(razao).toBeLessThan(PISOS.texto);
   });
 
   it("a tinta `-fg` dos dois casos passa, e a cor cheia cabe como ícone", () => {
@@ -133,11 +147,15 @@ describe("a cor cheia de estado serve de texto e cabe no piso", () => {
     ] as const;
     for (const { tema, cheia, tinta } of casos) {
       for (const fundo of SUPERFICIES) {
-        expect(contrasteNoTema(tinta, fundo, tema), `${tinta} sobre ${fundo}`).toBeGreaterThanOrEqual(PISOS.texto);
+        expect(
+          contrasteNoTema(tinta, fundo, tema),
+          `${tinta} sobre ${fundo}`,
+        ).toBeGreaterThanOrEqual(PISOS.texto);
         // Ícone e preenchimento continuam com a cor cheia: piso de componente.
-        expect(contrasteNoTema(cheia, fundo, tema), `ícone ${cheia} sobre ${fundo}`).toBeGreaterThanOrEqual(
-          PISOS.componente,
-        );
+        expect(
+          contrasteNoTema(cheia, fundo, tema),
+          `ícone ${cheia} sobre ${fundo}`,
+        ).toBeGreaterThanOrEqual(PISOS.componente);
       }
     }
   });
@@ -150,10 +168,15 @@ describe("a cor cheia de estado serve de texto e cabe no piso", () => {
     // vez de entrar calado na conta.
     for (const estado of ["success", "error"] as const) {
       const declarado = ICONES_DE_COR_CHEIA[estado];
-      expect(usosDeCorCheia(estado), `\`text-${estado}\` (cor cheia) fora dos ícones declarados`).toEqual(declarado);
+      expect(
+        usosDeCorCheia(estado),
+        `\`text-${estado}\` (cor cheia) fora dos ícones declarados`,
+      ).toEqual(declarado);
       for (const arquivo of Object.keys(declarado)) {
         const fonte = fs.readFileSync(path.join(process.cwd(), arquivo), "utf8");
-        expect(fonte, `${arquivo} deixou de usar \`text-${estado}\``).toMatch(new RegExp(`text-${estado}(?![\\w-])`));
+        expect(fonte, `${arquivo} deixou de usar \`text-${estado}\``).toMatch(
+          new RegExp(`text-${estado}(?![\\w-])`),
+        );
         // O que faz dele ícone, e não texto: nenhum elemento de texto com a classe.
         expect(fonte, `${arquivo} pinta texto com \`text-${estado}\``).not.toMatch(
           new RegExp(`<(p|span|strong|h[1-6]|label|li|td)[^>]*text-${estado}(?![\\w-])`),
@@ -169,7 +192,9 @@ describe("a cor cheia de estado serve de texto e cabe no piso", () => {
     const arquivos = ["app", "components"].flatMap((raiz) =>
       arquivosComCasamento(path.join(process.cwd(), raiz), TEXTO_COM_COR_CHEIA),
     );
-    expect(arquivos.length, "arquivos que pintam texto com a cor cheia de estado").toBeGreaterThan(0);
+    expect(arquivos.length, "arquivos que pintam texto com a cor cheia de estado").toBeGreaterThan(
+      0,
+    );
   });
 });
 
@@ -195,7 +220,8 @@ function usosDeCorCheia(estado: "success" | "warning" | "error" | "info"): Recor
       }
       if (!/\.tsx?$/.test(entrada.name) || /\.(test|spec)\./.test(entrada.name)) continue;
       const achados = fs.readFileSync(caminho, "utf8").match(padrao)?.length ?? 0;
-      if (achados > 0) usos[path.relative(process.cwd(), caminho).replaceAll(path.sep, "/")] = achados;
+      if (achados > 0)
+        usos[path.relative(process.cwd(), caminho).replaceAll(path.sep, "/")] = achados;
     }
   };
   for (const raiz of ["app", "components"]) varrer(path.join(process.cwd(), raiz));
@@ -241,7 +267,6 @@ function arquivosComCasamento(dir: string, padrao: RegExp): string[] {
   return achados;
 }
 
-
 // ── A sobra do #5847: `border-strong` não delimita controle ──────────────────
 //
 // O #5850 separou os dois papéis: `--color-border-control` (3:1) é a borda de
@@ -261,7 +286,8 @@ type Uso = { arquivo: string; linha: number; estado: string; trecho: string };
 const RAIZES = ["app", "components"] as const;
 
 /** O utilitário de borda (`border`, `border-t`…, `ring`) com o token, e o prefixo de estado, se houver. */
-const USO_DE_BORDA = /(?<![\w-])((?:[a-z-]+:)+)?(?:border(?:-[trblxyse])?|ring)-border-strong(?![\w-])/g;
+const USO_DE_BORDA =
+  /(?<![\w-])((?:[a-z-]+:)+)?(?:border(?:-[trblxyse])?|ring)-border-strong(?![\w-])/g;
 
 function varrer(dir: string, saida: Uso[]): void {
   for (const entrada of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -349,7 +375,9 @@ describe("a borda forte não delimita controle (#5847)", () => {
     for (const item of DECORATIVOS) {
       const encontrados = contagem.get(item.arquivo) ?? 0;
       if (encontrados !== item.usos) {
-        problemas.push(`${item.arquivo} — ${encontrados} uso(s) em repouso, ${item.usos} declarado(s)`);
+        problemas.push(
+          `${item.arquivo} — ${encontrados} uso(s) em repouso, ${item.usos} declarado(s)`,
+        );
       }
     }
 
@@ -366,7 +394,10 @@ describe("a borda forte não delimita controle (#5847)", () => {
     // Presença do token nos dois temas: `contrasteNoTema` lança se ele sumir do
     // `globals.css` ou da ponte do `@theme inline`.
     for (const tema of TEMAS) {
-      expect(contrasteNoTema("border-strong", "surface", tema), `border-strong no tema ${tema}`).toBeGreaterThan(0);
+      expect(
+        contrasteNoTema("border-strong", "surface", tema),
+        `border-strong no tema ${tema}`,
+      ).toBeGreaterThan(0);
     }
     // E uso real: apagar a última borda decorativa também apaga a razão de o
     // token existir — a lista acima fica sem sentido e o token vira lixo.

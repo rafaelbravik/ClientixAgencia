@@ -65,6 +65,17 @@ const ESCRITA_JUSTIFICADA: Record<string, string> = {
   "acolhida.yml::pull-requests: write":
     "comenta a acolhida no PR de fork; é o ÚNICO escopo do workflow (o bloco zera o resto), " +
     "e o job não faz checkout nem usa action nenhuma — ver tests/unit/acolhida-nao-toca-no-fork.test.ts",
+  "sync-upstream.yml::permission-contents: write":
+    "o token do App cria somente um branch de integração, sem permissão para atualizar a main; " +
+    "o workflow só abre um PR para revisão",
+  "sync-upstream.yml::permission-pull-requests: write":
+    "o token do App abre o PR de sincronização para revisão humana; não mescla nem publica releases",
+  "agradecimento.yml::pull-requests: write":
+    "comenta o agradecimento no primeiro PR mesclado de cada pessoa; roda por cron o script da main, " +
+    "nunca código de PR — ver tests/unit/agradecimento-no-merge.test.ts",
+  "agradecimento.yml::issues: write":
+    "comenta o agradecimento na primeira issue resolvida de cada pessoa (comentar em issue, e não em PR, " +
+    "pede este escopo); mesmo script, mesma âncora, um comentário por pessoa — ver o mesmo teste",
 };
 
 interface Workflow {

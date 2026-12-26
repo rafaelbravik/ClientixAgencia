@@ -14,10 +14,8 @@
 set -euo pipefail
 
 REPO_URL="${REPO_URL:-https://github.com/rafaelbravik/ClientixAgencia.git}"
-# Link de parceria com a HostGator. Mesma URL e mesmo rótulo do README: uma
-# promessa só, num lugar só — duas redações da mesma oferta viram duas ofertas.
 VPS_URL="https://www.hostgator.com.br/"
-COMUNIDADE_URL="https://github.com/rafaelbravik/ClientixAgencia"
+COMUNIDADE_GRATUITA_URL="https://github.com/rafaelbravik/ClientixAgencia/discussions"
 
 # ── Aparência ───────────────────────────────────────────────────────────────
 # Gêmeas das do install.sh (que por sua vez é standalone porque roda antes do
@@ -223,9 +221,9 @@ done
 cat <<FIM
   ─── Quando travar ────────────────────────────────────────
 
-  Tem gente rodando exatamente este CRM na comunidade, e é lá que saem os
-  avisos de versão nova:
+  Tem gente rodando exatamente este CRM na comunidade gratuita, e dá pra
+  perguntar lá:
 
-       ${COMUNIDADE_URL}
+       ${COMUNIDADE_GRATUITA_URL}
 
 FIM

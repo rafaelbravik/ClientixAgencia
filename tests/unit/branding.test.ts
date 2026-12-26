@@ -48,10 +48,7 @@ describe("resolveBranding", () => {
 
 describe("guarda de white-label (self-host)", () => {
   const branding = fs.readFileSync(path.join(RAIZ, "lib/branding.ts"), "utf8");
-  const publicEnvScript = fs.readFileSync(
-    path.join(RAIZ, "app/public-env-script.tsx"),
-    "utf8",
-  );
+  const publicEnvScript = fs.readFileSync(path.join(RAIZ, "app/public-env-script.tsx"), "utf8");
   const layoutRaiz = fs.readFileSync(path.join(RAIZ, "app/layout.tsx"), "utf8");
 
   it("não usa prefixo NEXT_PUBLIC_ para a marca", () => {
@@ -101,7 +98,7 @@ describe("guarda de white-label (self-host)", () => {
       layoutRaiz.match(/await marcaResolvida\(\)/g) ?? [],
       "os quatro consumidores do layout raiz são `generateMetadata` (aba), " +
         "`EstiloDaMarca` (cor), `MarcaNoNavegador` (`window.__PUBLIC_ENV__`) e " +
-        "`MarcaDosClientComponents` (o contexto que os `\"use client\"` leem). " +
+        '`MarcaDosClientComponents` (o contexto que os `"use client"` leem). ' +
         "Consumidor a mais é legítimo — atualize o número. Consumidor a MENOS " +
         "significa que alguém voltou a montar a pilha por fora.",
     ).toHaveLength(4);
@@ -193,9 +190,7 @@ type CategoriaDeMarca =
    *  resolve — pendência sem prazo é pendência esquecida. */
   | "DIVIDA"
   /** Só desenvolvimento: fixture de teste. Não embarca na imagem. */
-  | "DEV"
-  /** A definição do nome padrão do produto. Tem de existir em UM lugar. */
-  | "PADRAO";
+  | "DEV";
 
 type EntradaDeMarca = {
   categoria: CategoriaDeMarca;
@@ -231,7 +226,12 @@ const MARCA_CONGELADA: Record<string, EntradaDeMarca> = {
     categoria: "PROTOCOLO",
     motivo:
       "é a guarda do contrato acima: este teste é o que reprova quem renomear o header. Trocar a string aqui para 'limpar a marca' desarmaria a única proteção que o contrato tem",
-    marcas: ["x-deskcomm-event", "x-deskcomm-signature", "x-deskcomm-signature", "x-deskcomm-signature"],
+    marcas: [
+      "x-deskcomm-event",
+      "x-deskcomm-signature",
+      "x-deskcomm-signature",
+      "x-deskcomm-signature",
+    ],
   },
   "lib/mcp/server.ts": {
     categoria: "PROTOCOLO",
@@ -243,7 +243,12 @@ const MARCA_CONGELADA: Record<string, EntradaDeMarca> = {
     categoria: "PROTOCOLO",
     motivo:
       "clientInfo do handshake `initialize` do MCP que este cliente manda ao servidor REMOTO: ele registra quem conectou e é comum haver regra de acesso por identificação do cliente lá do lado. Não é texto de interface — a tela nunca mostra — e renomear muda a identidade reportada no fio do protocolo. E os cabeçalhos `X-Deskcomm-Contato-*`/`X-Deskcomm-Canal` (#2147): o servidor externo FILTRA os dados do cliente da conversa por esses nomes exatos; renomear faz o servidor deixar de achar a identidade e, conforme a implementação dele, responder sem filtro",
-    marcas: ["deskcomm-crm", "x-deskcomm-canal", "x-deskcomm-contato-id", "x-deskcomm-contato-telefone"],
+    marcas: [
+      "deskcomm-crm",
+      "x-deskcomm-canal",
+      "x-deskcomm-contato-id",
+      "x-deskcomm-contato-telefone",
+    ],
   },
   "lib/mcp/servidor-externo/externo.test.ts": {
     categoria: "PROTOCOLO",
@@ -346,7 +351,6 @@ const MARCA_CONGELADA: Record<string, EntradaDeMarca> = {
     marcas: ["deskcommcrm", "deskcommcrm", "deskcommcrm"],
   },
 
-  // ─── PADRAO — a marca padrão precisa existir em algum lugar. ───
   // `lib/video/jitsi.ts` ficou DE FORA por decisão do review do #2441: ele
   // prefixa a sala do Jitsi com `sala-`, neutro. O link é repassado no chat e
   // cai na tela do cliente final de quem revende a instalação — a sala não é
@@ -426,7 +430,12 @@ function marcasNoTexto(fonte: string): string[] {
     for (const casada of linha.matchAll(/[\w@.-]*deskcomm[\w@.-]*/gi)) {
       // Pontuação encostada (o ponto final de "no DeskcommCRM.") não faz parte
       // do identificador e faria a lista mudar por causa de uma vírgula.
-      achadas.push(casada[0].toLowerCase().replace(/^[.-]+/, "").replace(/[.-]+$/, ""));
+      achadas.push(
+        casada[0]
+          .toLowerCase()
+          .replace(/^[.-]+/, "")
+          .replace(/[.-]+$/, ""),
+      );
     }
   }
   return achadas.sort();
@@ -596,7 +605,9 @@ describe("catraca de marca hardcoded", () => {
       const atual = encontrado.get(arquivo) ?? [];
       const congelado = [...entrada.marcas].sort();
       if (JSON.stringify(atual) !== JSON.stringify(congelado)) {
-        divergentes.push(`  ${arquivo}\n    lista: ${JSON.stringify(congelado)}\n    disco: ${JSON.stringify(atual)}`);
+        divergentes.push(
+          `  ${arquivo}\n    lista: ${JSON.stringify(congelado)}\n    disco: ${JSON.stringify(atual)}`,
+        );
       }
     }
     expect(
@@ -620,11 +631,14 @@ describe("catraca de marca hardcoded", () => {
   });
 
   it("toda entrada declara categoria e explica o porquê", () => {
-    const validas: CategoriaDeMarca[] = ["PROTOCOLO", "INFRA", "DIVIDA", "DEV", "PADRAO"];
+    const validas: CategoriaDeMarca[] = ["PROTOCOLO", "INFRA", "DIVIDA", "DEV"];
     const ruins = Object.entries(MARCA_CONGELADA)
       .filter(([, e]) => !validas.includes(e.categoria) || e.motivo.trim().length < 40)
       .map(([f]) => f);
-    expect(ruins, `entrada sem categoria válida ou sem justificativa escrita:\n  ${ruins.join("\n  ")}`).toEqual([]);
+    expect(
+      ruins,
+      `entrada sem categoria válida ou sem justificativa escrita:\n  ${ruins.join("\n  ")}`,
+    ).toEqual([]);
   });
 
   it("a Fase 4 fechou: não sobra dívida de marca", () => {
@@ -649,7 +663,10 @@ describe("catraca de marca hardcoded", () => {
     const semFase = Object.entries(MARCA_CONGELADA)
       .filter(([, e]) => (e.categoria === "DIVIDA") !== (typeof e.fase === "number"))
       .map(([f]) => f);
-    expect(semFase, `DIVIDA sem fase, ou fase declarada onde não é dívida:\n  ${semFase.join("\n  ")}`).toEqual([]);
+    expect(
+      semFase,
+      `DIVIDA sem fase, ou fase declarada onde não é dívida:\n  ${semFase.join("\n  ")}`,
+    ).toEqual([]);
   });
 });
 
@@ -723,7 +740,10 @@ describe("catraca de marca no que o GoTrue renderiza", () => {
     for (const { arquivo } of ALVOS) {
       expect(fs.existsSync(path.join(RAIZ, arquivo)), `${arquivo} sumiu`).toBe(true);
     }
-    for (const modelo of ["supabase/templates/confirmation.html", "supabase/templates/recovery.html"]) {
+    for (const modelo of [
+      "supabase/templates/confirmation.html",
+      "supabase/templates/recovery.html",
+    ]) {
       const texto = fs.readFileSync(path.join(RAIZ, modelo), "utf8");
       expect(texto, `${modelo} não substitui a marca`).toContain("__APP_NAME__");
       expect(texto, `${modelo} não substitui o accent`).toContain("__ACCENT__");
@@ -732,13 +752,17 @@ describe("catraca de marca no que o GoTrue renderiza", () => {
 
   it("comentário de HTML não conta, e `-->` no meio da linha não engole o resto", () => {
     expect(marcasNoTexto(semComentariosHtml("<!-- fala do DeskcommCRM -->"))).toEqual([]);
-    expect(marcasNoTexto(semComentariosHtml("<!--\n  DeskcommCRM\n  em várias linhas\n-->"))).toEqual([]);
+    expect(
+      marcasNoTexto(semComentariosHtml("<!--\n  DeskcommCRM\n  em várias linhas\n-->")),
+    ).toEqual([]);
     // O caso que a regra de `//` erraria: marca REAL depois do fecho.
     expect(marcasNoTexto(semComentariosHtml("<!-- nota --> Sua conta no DeskcommCRM"))).toEqual([
       "deskcommcrm",
     ]);
     // E a marca fora de comentário nenhum continua contando.
-    expect(marcasNoTexto(semComentariosHtml("<p>conta no DeskcommCRM</p>"))).toEqual(["deskcommcrm"]);
+    expect(marcasNoTexto(semComentariosHtml("<p>conta no DeskcommCRM</p>"))).toEqual([
+      "deskcommcrm",
+    ]);
   });
 
   it("comentário de TOML não conta, mas `#` dentro de string não vira comentário", () => {
@@ -746,7 +770,9 @@ describe("catraca de marca no que o GoTrue renderiza", () => {
     expect(marcasNoTexto(semComentariosToml('cor = "#506d48"  # DeskcommCRM'))).toEqual([
       "deskcommcrm",
     ]);
-    expect(marcasNoTexto(semComentariosToml('subject = "Olá — DeskcommCRM"'))).toEqual(["deskcommcrm"]);
+    expect(marcasNoTexto(semComentariosToml('subject = "Olá — DeskcommCRM"'))).toEqual([
+      "deskcommcrm",
+    ]);
   });
 
   it("nenhum arquivo do GoTrue fixa a marca fora da lista", () => {
@@ -761,7 +787,10 @@ describe("catraca de marca no que o GoTrue renderiza", () => {
 
   it("a lista do GoTrue não guarda arquivo que já não tem marca", () => {
     const obsoletos = Object.keys(CONGELADO_SUPABASE).filter((f) => !encontradoAqui.has(f));
-    expect(obsoletos, `apague a linha destes de CONGELADO_SUPABASE:\n  ${obsoletos.join("\n  ")}`).toEqual([]);
+    expect(
+      obsoletos,
+      `apague a linha destes de CONGELADO_SUPABASE:\n  ${obsoletos.join("\n  ")}`,
+    ).toEqual([]);
   });
 
   it("arquivo congelado do GoTrue não mudou de conjunto sem a lista acompanhar", () => {
@@ -838,15 +867,28 @@ type CategoriaDeHost =
    * reconhecimento sem esconder destino nenhum, porque dado nenhum vai para
    * lá. Cresce por decisão escrita, como as demais fechadas.
    */
-  | "RECONHECIMENTO";
+  | "RECONHECIMENTO"
+  /**
+   * O endereço do PRÓPRIO projeto. Só pode ser exibido atrás de
+   * `marcaEhADoProduto` — numa instalação com marca do revendedor ele não
+   * aparece, pela mesma regra que esconde o logo do produto. Mora num arquivo
+   * só (`lib/branding.ts`, constante não exportada). NÃO cresce: é uma exceção
+   * nomeada de um host, fixada por nome no caso de baixo, e não uma porta para
+   * o próximo link do produto.
+   */
+  | "PRODUTO";
 
 type EntradaDeHost = { categoria: CategoriaDeHost; motivo: string };
 
 const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
+  // O mesmo host é também informado no User-Agent da integração Nuvemshop para
+  // que a equipe identifique o responsável pelo app; o produto não faz chamadas
+  // ao GitHub. O link do repositório só aparece via pedido de estrela, protegido
+  // por marcaEhADoProduto.
   "github.com": {
-    categoria: "SUPORTE",
+    categoria: "PRODUTO",
     motivo:
-      "URL de suporte no User-Agent da integração Nuvemshop (`lib/nuvemshop/config.ts`): permite que a equipe da plataforma encontre o responsável pelo app. O produto não faz chamadas para o GitHub por esse motivo.",
+      "repositório do produto, exibido somente no pedido de estrela atrás de `marcaEhADoProduto`; também é o domínio de suporte informado no User-Agent da integração Nuvemshop. O produto não faz chamadas ao GitHub por nenhum desses motivos.",
   },
   // ── amostra de FORMATO: chega à tela como prévia, não é destino de chamada ──
   "loja.exemplo": {
@@ -863,7 +905,7 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
   "api.ipify.org": {
     categoria: "FORNECEDOR",
     motivo:
-      "eco de IP público usado SÓ no clique de \"Testar proxy\" (`lib/channels/saida-pelo-proxy.ts`): é para onde o produto fala para saber por qual endereço a requisição saiu, direto e pelo proxy do número — sem resposta dele não há como provar que o tráfego passou pelo proxy. Devolve só o IP; sem chave, sem restrição de uso comercial e sem identificador da instalação (o request leva só o IP de quem chamou, como qualquer requisição HTTP). Endereço sobrescrevível por `PROXY_ECHO_URL` — quem não quiser falar com este host, ou quiser a cidade, aponta o eco da própria infraestrutura. Nenhum caminho quente chama: receber mensagem, listar números e abrir Conexões não disparam requisição.",
+      'eco de IP público usado SÓ no clique de "Testar proxy" (`lib/channels/saida-pelo-proxy.ts`): é para onde o produto fala para saber por qual endereço a requisição saiu, direto e pelo proxy do número — sem resposta dele não há como provar que o tráfego passou pelo proxy. Devolve só o IP; sem chave, sem restrição de uso comercial e sem identificador da instalação (o request leva só o IP de quem chamou, como qualquer requisição HTTP). Endereço sobrescrevível por `PROXY_ECHO_URL` — quem não quiser falar com este host, ou quiser a cidade, aponta o eco da própria infraestrutura. Nenhum caminho quente chama: receber mensagem, listar números e abrir Conexões não disparam requisição.',
   },
   // ── Módulo opcional `amigo` (#4227): a API do sistema de clínicas ──
   "amigobot-api.amigoapp.com.br": {
@@ -889,7 +931,8 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
   },
   "datamanager.googleapis.com": {
     categoria: "FORNECEDOR",
-    motivo: "endpoint oficial da Google Data Manager API: recebe conversões e consulta o processamento na conta autorizada pela própria organização. O destino pertence ao fornecedor e não à instalação do CRM.",
+    motivo:
+      "endpoint oficial da Google Data Manager API: recebe conversões e consulta o processamento na conta autorizada pela própria organização. O destino pertence ao fornecedor e não à instalação do CRM.",
   },
   "meet.googleapis.com": {
     categoria: "FORNECEDOR",
@@ -936,17 +979,23 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
   "nominatim.openstreetmap.org": {
     categoria: "FORNECEDOR",
     motivo:
-      "geocodificação do OpenStreetMap que o NAVEGADOR consulta no mapa da busca da Prospecção (`app/app/prospecting/_mapa-da-busca.tsx`): o ponto clicado vira nome de bairro e o botão \"Achar a cidade no mapa\" vira ponto. Só quando a pessoa abre o mapa e clica; o servidor não chama.",
+      'geocodificação do OpenStreetMap que o NAVEGADOR consulta no mapa da busca da Prospecção (`app/app/prospecting/_mapa-da-busca.tsx`): o ponto clicado vira nome de bairro e o botão "Achar a cidade no mapa" vira ponto. Só quando a pessoa abre o mapa e clica; o servidor não chama.',
   },
   "www.openstreetmap.org": {
     categoria: "FORNECEDOR",
     motivo:
-      "link da atribuição \"© OpenStreetMap\" no canto do mapa da busca da Prospecção (`app/app/prospecting/_mapa-da-busca.tsx`), que a política de uso dos blocos exige apontar para a página de direitos. É um link que a pessoa clica; nem o navegador nem o servidor o chamam sozinhos.",
+      'link da atribuição "© OpenStreetMap" no canto do mapa da busca da Prospecção (`app/app/prospecting/_mapa-da-busca.tsx`), que a política de uso dos blocos exige apontar para a página de direitos. É um link que a pessoa clica; nem o navegador nem o servidor o chamam sozinhos.',
   },
   "tile.openstreetmap.org": {
     categoria: "FORNECEDOR",
     motivo:
       "servidor de blocos do OpenStreetMap que o NAVEGADOR baixa para desenhar o mapa da busca da Prospecção (`app/app/prospecting/_mapa-da-busca.tsx`). Só quando a pessoa liga a busca por raio; o servidor não chama.",
+  },
+  // ── canal de recados: o arquivo assinado e o destino dos avisos ──
+  "raw.githubusercontent.com": {
+    categoria: "FORNECEDOR",
+    motivo:
+      "onde mora o arquivo de recados (`lib/recados/busca.ts`, repositório de nome neutro `melgarafael/recados`). É o destino do ÚNICO pedido do canal: sob demanda, no máximo a cada 6 h, só com o canal ligado e depois da estreia, sem cookie nem versão. O conteúdo só vale com assinatura Ed25519 de uma chave embutida; `RECADOS_ORIGEM` troca a origem (e2e, fork).",
   },
   // ── identificador de fio: NÃO é destino de chamada nem texto de tela ──────
   "s.whatsapp.net": {
@@ -1165,8 +1214,7 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
   },
   "allmylinks.com": {
     categoria: "RECONHECIMENTO",
-    motivo:
-      "agregador de bio-links: marca agregador sem fetch. Nunca chamado, nunca exibido.",
+    motivo: "agregador de bio-links: marca agregador sem fetch. Nunca chamado, nunca exibido.",
   },
   "partners.tiendanube.com": {
     categoria: "CONSOLE",
@@ -1262,8 +1310,7 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
   },
   "beacons.ai": {
     categoria: "RECONHECIMENTO",
-    motivo:
-      "agregador de bio-links: marca agregador sem fetch. Nunca chamado, nunca exibido.",
+    motivo: "agregador de bio-links: marca agregador sem fetch. Nunca chamado, nunca exibido.",
   },
   "canva.site": {
     categoria: "RECONHECIMENTO",
@@ -1272,8 +1319,7 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
   },
   "carrd.co": {
     categoria: "RECONHECIMENTO",
-    motivo:
-      "agregador de bio-links: marca agregador sem fetch. Nunca chamado, nunca exibido.",
+    motivo: "agregador de bio-links: marca agregador sem fetch. Nunca chamado, nunca exibido.",
   },
   "facebook.com": {
     categoria: "RECONHECIMENTO",
@@ -1297,8 +1343,7 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
   },
   "linkbio.co": {
     categoria: "RECONHECIMENTO",
-    motivo:
-      "agregador de bio-links: marca agregador sem fetch. Nunca chamado, nunca exibido.",
+    motivo: "agregador de bio-links: marca agregador sem fetch. Nunca chamado, nunca exibido.",
   },
   "linkedin.com": {
     categoria: "RECONHECIMENTO",
@@ -1312,13 +1357,11 @@ const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
   },
   "static.parastorage.com": {
     categoria: "RECONHECIMENTO",
-    motivo:
-      "assinatura de HTML do Wix no raio-X. Nunca chamada, nunca exibida.",
+    motivo: "assinatura de HTML do Wix no raio-X. Nunca chamada, nunca exibida.",
   },
   "static.wixstatic.com": {
     categoria: "RECONHECIMENTO",
-    motivo:
-      "assinatura de HTML do Wix no raio-X. Nunca chamada, nunca exibida.",
+    motivo: "assinatura de HTML do Wix no raio-X. Nunca chamada, nunca exibida.",
   },
   "tiktok.com": {
     categoria: "RECONHECIMENTO",
@@ -1467,6 +1510,7 @@ describe("catraca de host de terceiro no código que embarca", () => {
       "AUTORIDADE",
       "SUPORTE",
       "RECONHECIMENTO",
+      "PRODUTO",
     ];
     for (const [host, entrada] of Object.entries(HOSTS_DECLARADOS)) {
       expect(categorias, `${host}: categoria desconhecida`).toContain(entrada.categoria);
@@ -1544,7 +1588,11 @@ describe("catraca de host de terceiro no código que embarca", () => {
       // rede na 1ª mensagem; a tela e o prompt recebem o rótulo, nunca o host
       // como destino de chamada. Mesma classe dos três vizinhos desta lista.
       "fb.com",
-      // Decisão escrita: URL de suporte entregue no User-Agent da Nuvemshop.
+      // Decisão escrita (doc de decisão 572, de 21/12/2026, onde o dono
+      // responde se o produto pede a estrela): o repositório do produto no
+      // pedido de estrela, categoria PRODUTO. Ver o caso "PRODUTO é um host
+      // só" logo abaixo. O canal de recados valida o link de um aviso contra
+      // o mesmo endereço, sem repeti-lo (`caminhoNoRepositorioDoProduto`).
       "github.com",
       // Decisão escrita (spec 24, auditoria de site): substring `google.com/maps`
       // comparada no HTML para detectar endereço/mapa — nunca chamada por causa
@@ -1640,6 +1688,40 @@ describe("catraca de host de terceiro no código que embarca", () => {
       // Ver a decisão escrita em `fb.com`: mesma classe, mesmo módulo, o rótulo
       // da rede na 1ª mensagem.
       "youtube.com",
+    ]);
+  });
+
+  it("PRODUTO é um host só, e o endereço do projeto mora num arquivo só", () => {
+    // A categoria é uma exceção nomeada, não uma porta: um segundo host nela, ou
+    // o endereço copiado para outro arquivo, deixaria de passar por
+    // `enderecoDoPedidoDeEstrela` — e é essa função que esconde o endereço
+    // quando a marca não é a do produto.
+    const doProduto = Object.entries(HOSTS_DECLARADOS)
+      .filter(([, entrada]) => entrada.categoria === "PRODUTO")
+      .map(([host]) => host);
+    expect(doProduto).toEqual(["github.com"]);
+    expect(encontrados.get("github.com")).toEqual(["lib/branding.ts", "lib/nuvemshop/config.ts"]);
+
+    // O endereço para o pedido de estrela mora só em branding.ts. A outra URL
+    // GitHub é o canal de suporte declarado no User-Agent da Nuvemshop.
+    // `alvos` = o código que EMBARCA (sem fixture de teste): a fixture do
+    // CHANGELOG em `lib/system/changelog.test.ts` cita o repositório e já está
+    // congelada como DEV na catraca de marca.
+    const ondeEsta = alvos
+      .map((arquivo) => ({
+        arquivo,
+        vezes: linhasQueContam(fs.readFileSync(path.join(RAIZ, arquivo), "utf8")).filter((l) =>
+          /github\.com\/rafaelbravik\/clientixagencia/i.test(l),
+        ).length,
+      }))
+      .filter((x) => x.vezes > 0);
+    expect(
+      ondeEsta,
+      "o endereço do repositório apareceu fora da constante de lib/branding.ts. " +
+        "Importe `enderecoDoPedidoDeEstrela` em vez de repetir o endereço.",
+    ).toEqual([
+      { arquivo: "lib/branding.ts", vezes: 1 },
+      { arquivo: "lib/nuvemshop/config.ts", vezes: 1 },
     ]);
   });
 

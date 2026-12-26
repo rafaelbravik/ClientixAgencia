@@ -1,0 +1,111 @@
+name: Propor atualização da base DeskcommCRM
+
+on:
+  schedule:
+    - cron: "23 10 * * 1"
+  workflow_dispatch:
+
+# O GITHUB_TOKEN só lê. O GitHub App já usado pelo workflow de release cria
+# o branch e o PR para que os checks do PR também sejam executados.
+permissions:
+  contents: read
+
+concurrency:
+  group: sincronizar-base-deskcommcrm
+  cancel-in-progress: false
+
+jobs:
+  propor-atualizacao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/create-github-app-token@v3
+        id: token
+        with:
+          app-id: ${{ secrets.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ steps.token.outputs.token }}
+
+      - name: Preparar integração da base
+        id: candidata
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          REPOSITORIO: ${{ github.repository }}
+          NUMERO_EXECUCAO: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+
+          # Não abre uma sequência de PRs se já há uma sincronização esperando revisão.
+          existente=$(gh pr list --repo "$REPOSITORIO" --state open --limit 100 --json headRefName,url \
+            --jq '[.[] | select(.headRefName | startswith("automation/upstream-")) | .url][0] // ""' || true)
+          if [ -n "$existente" ]; then
+            echo "Já existe uma atualização da base aguardando revisão: $existente"
+            exit 0
+          fi
+
+          git remote add upstream https://github.com/melgarafael/DeskcommCRM.git
+          git fetch --no-tags upstream +refs/heads/main:refs/remotes/upstream/main
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
+
+          base=$(git rev-parse origin/main)
+          upstream=$(git rev-parse upstream/main)
+          if git merge-base --is-ancestor "$upstream" "$base"; then
+            echo "A main do Clientix já contém a main da base ($upstream)."
+            exit 0
+          fi
+
+          base_curta=${base:0:10}
+          upstream_curta=${upstream:0:10}
+          branch="automation/upstream-${upstream_curta}-${base_curta}-${NUMERO_EXECUCAO}"
+          git config user.name "Clientix Agência Sync"
+          git config user.email "clientix-agencia-sync[bot]@users.noreply.github.com"
+          git switch --create "$branch" "$base"
+
+          if ! git merge --no-edit --no-ff upstream/main; then
+            conflitos=$(git diff --name-only --diff-filter=U || true)
+            echo "::error::A base tem conflitos; nenhum branch ou PR foi publicado."
+            if [ -n "$conflitos" ]; then printf '%s\n' "$conflitos"; fi
+            git merge --abort
+            exit 1
+          fi
+
+          bash scripts/verificar-preservacao-clientix.sh "$base"
+          if git diff --quiet "$base" HEAD; then
+            echo "A integração não trouxe alterações novas."
+            exit 0
+          fi
+
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          echo "upstream=${upstream_curta}" >> "$GITHUB_OUTPUT"
+
+      - name: Abrir PR para revisão
+        if: steps.candidata.outputs.branch != ''
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          BRANCH: ${{ steps.candidata.outputs.branch }}
+          VERSAO_BASE: ${{ steps.candidata.outputs.upstream }}
+          REPOSITORIO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git push origin "$BRANCH"
+          fi
+
+          cat > /tmp/corpo-sync.md <<'EOF'
+          Esta proposta traz a `main` da base DeskcommCRM.
+
+          A rotina conferiu os arquivos protegidos de cores, logos, página de curso e Telegram. Se algum deles divergir, o fluxo para antes de publicar este PR.
+
+          Revise os conflitos e os checks do GitHub antes de mesclar. Esta rotina não mescla atualizações automaticamente.
+          EOF
+          printf '\nVersão da base analisada: `%s`.\n' "$VERSAO_BASE" >> /tmp/corpo-sync.md
+
+          gh pr create --repo "$REPOSITORIO" --base main --head "$BRANCH" \
+            --title "Atualiza a base DeskcommCRM (${VERSAO_BASE})" \
+            --body-file /tmp/corpo-sync.md
