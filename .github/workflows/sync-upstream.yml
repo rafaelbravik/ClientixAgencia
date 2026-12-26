@@ -43,7 +43,7 @@ jobs:
 
           # Não abre uma sequência de PRs se já há uma sincronização esperando revisão.
           existente=$(gh pr list --repo "$REPOSITORIO" --state open --limit 100 --json headRefName,url \
-            --jq '[.[] | select(.headRefName | startswith("automation/upstream-")) | .url][0] // ""' || true)
+            --jq '[.[] | select(.headRefName | startswith("clientix/upstream-sync-")) | .url][0] // ""' || true)
           if [ -n "$existente" ]; then
             echo "Já existe uma atualização da base aguardando revisão: $existente"
             exit 0
@@ -62,7 +62,7 @@ jobs:
 
           base_curta=${base:0:10}
           upstream_curta=${upstream:0:10}
-          branch="automation/upstream-${upstream_curta}-${base_curta}-${NUMERO_EXECUCAO}"
+          branch="clientix/upstream-sync-${upstream_curta}-${base_curta}-${NUMERO_EXECUCAO}"
           git config user.name "Clientix Agência Sync"
           git config user.email "clientix-agencia-sync[bot]@users.noreply.github.com"
           git switch --create "$branch" "$base"
