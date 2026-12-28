@@ -1,8 +1,6 @@
 name: Propor atualização da base DeskcommCRM
 
 on:
-  schedule:
-    - cron: "23 10 * * 1"
   workflow_dispatch:
 
 # O GITHUB_TOKEN só lê. O GitHub App já usado pelo workflow de release cria
