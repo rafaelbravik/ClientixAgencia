@@ -49,6 +49,15 @@
 >
 > *(¿prefieres leer antes de ejecutar? clona el repo y corre `bash hostgator-setup-kit/comecar.sh` —
 > no instala nada sin que confirmes.)*
+>
+> **¿Solo quieres probarlo antes?** Puedes conocer el CRM sin contratar un servidor:
+>
+> - **Sin instalar nada:** el curso visual muestra el CRM en uso, con historias por tipo de negocio, en
+>   [**Deskcomm en acción**](https://deskcomm.com.br/es/curso#acao).
+> - **En tu computadora:** en Ubuntu (o en una máquina virtual con Ubuntu), sigue la
+>   [instalación local](docs/SETUP.md#instalação-local-em-ubuntuvm-postgresql--serviços-em-docker).
+>   En Windows o Mac, sigue la [guía del contribuidor](docs/apostila-contribuidor.md#dois-caminhos--escolha-o-seu), que es más larga.
+>   *(Ambas páginas están en portugués.)*
 
 ---
 
@@ -360,7 +369,8 @@ Para reportar vulnerabilidades, usa el [reporte privado de vulnerabilidades](htt
 - **Fundación y plataforma** — auth (MFA para admin), multi-tenancy con RLS + test de aislamiento, RBAC de 4 roles, audit log append-only, onboarding de tenant.
 - **Atención WhatsApp** — inbox de 3 paneles en tiempo real, conexiones multinúmero por **QR (WAHA)** o **canal oficial de Meta** (plantillas aprobadas y sincronizadas), medios vía Storage, anti-baneo (throttle + jitter + ventana horaria), detección de STOP.
 - **CRM y pedidos** — kanban con vocabulario configurable por nicho (fractional indexing), gestión de embudos desde la pantalla, customer 360, contactos, etiquetas, integración Nuvemshop.
-- **IA nativa** — agentes con RAG por tenant (pgvector), **skills** que el agente ejecuta solo, **memoria de la organización**, enrutador de intención por número, análisis de sentimiento, handoff IA→humano, tope de gasto por org, servidor MCP interno.
+- **IA nativa** — agentes con RAG por tenant (pgvector), **skills** que el agente ejecuta solo, **memoria de la organización**, enrutador de intención por número, análisis de sentimiento, handoff IA→humano, tope de gasto por org.
+- **Servidor MCP** — conecta al CRM el asistente de IA que ya usas: Claude Code, Codex y Gemini CLI con un token; ChatGPT y Claude por autorización (OAuth 2.1). Tú eliges qué puede leer y modificar, y lo desconectas cuando quieras. Paso a paso en [Conectar una IA al CRM](.agents/skills/deskcomm-operacao/references/conectar-uma-ia.md) (página en portugués).
 - **Elección de proveedor de IA** — OpenRouter, Anthropic u OpenAI, decidido en la instalación y cambiable por parte del sistema desde la pantalla.
 - **Follow-up vivo** — retomar conversaciones enfriadas con tiempo adaptativo, disparadores por etapa y por caso, cola con rotación, y el Radar de lo que corre riesgo de morir sin respuesta.
 - **LGPD** — export y redact vía workers, anonimización en cascada, consentimiento auditado.
@@ -434,10 +444,8 @@ Este es un proyecto **self-host**: cada persona corre el CRM en su **propia infr
   Recados** (todo, o solo uno de los dos tipos). Con todo apagado, el sistema
   no busca nada más. Quien administra el servidor también puede apagarlo en el
   `.env` (`RECADOS_GERAL=desligado`), y entonces la pantalla no puede volver a
-  encenderlo. **En esta versión el canal viene sin clave, y por eso no busca ni
-  muestra nada**: ni franja, ni icono, ni la pantalla de Recados. Despierta en
-  una versión futura que traiga la clave. Para comprobarlo, la lista de claves
-  incluidas está vacía: `grep -n "CHAVES_EMBUTIDAS:" lib/recados/chaves.ts`.
+  encenderlo. Las claves que comprueban la firma vienen dentro del sistema:
+  `grep -n -A3 "CHAVES_EMBUTIDAS:" lib/recados/chaves.ts`.
   Una clave puesta en `RECADOS_CHAVE_PUBLICA` en el `.env` sustituye a las
   incluidas (existe para pruebas y para un fork con canal propio, junto con
   `RECADOS_ORIGEM`).
