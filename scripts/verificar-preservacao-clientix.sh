@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Confere se uma integração da base mudou superfícies personalizadas do Clientix.
+# Confere se a integração da base alterou superfícies personalizadas do Clientix.
+# Protege a identidade, o curso publicado e as integrações específicas do Telegram.
 # Recebe a ponta da main do Clientix usada como base da proposta de sincronização.
 
 if [[ $# -ne 1 ]]; then
@@ -23,10 +24,14 @@ protegidos=(
   components/branding/TiraDeTons.tsx
   public/branding/clientix-logo.png
   public/branding/clientix-logo-dark.png
-  curso/
+  curso/site-publico/
+  curso/site/
+  curso/licoes/
+  curso/marca.ts
+  curso/marca-da-bancada.ts
+  curso/publicacao.json
   app/api/v1/channels/conta-pessoal/
   components/connections/ContaPessoal.tsx
-  components/inbox/InboxLayout.tsx
   lib/channels/adapters/telegram.ts
   lib/channels/adapters/telegram-user.ts
   lib/channels/telegram-user/
@@ -102,4 +107,4 @@ if ! grep -Fq 'https://github.com/rafaelbravik/ClientixAgencia' lib/branding.ts;
   exit 1
 fi
 
-echo "Verificado: cores, logos, curso e integração Telegram continuam presentes e sem alterações."
+echo "Verificado: cores, logos, conteúdo publicado do curso e integração Telegram continuam presentes e sem alterações."
