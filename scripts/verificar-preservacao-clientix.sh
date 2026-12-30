@@ -26,6 +26,7 @@ protegidos=(
   curso/
   app/api/v1/channels/conta-pessoal/
   components/connections/ContaPessoal.tsx
+  components/inbox/InboxLayout.tsx
   lib/channels/adapters/telegram.ts
   lib/channels/adapters/telegram-user.ts
   lib/channels/telegram-user/
