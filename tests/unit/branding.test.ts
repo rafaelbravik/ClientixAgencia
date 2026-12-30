@@ -881,6 +881,11 @@ type CategoriaDeHost =
 type EntradaDeHost = { categoria: CategoriaDeHost; motivo: string };
 
 const HOSTS_DECLARADOS: Record<string, EntradaDeHost> = {
+  "br.gov": {
+    categoria: "PROTOCOLO",
+    motivo:
+      "identificador do arranjo Pix (`br.gov.bcb.pix`) que o Banco Central exige dentro do código copia e cola montado em lib/pagamentos/pix-da-empresa.ts; não é endereço e nada é chamado",
+  },
   // O mesmo host é também informado no User-Agent da integração Nuvemshop para
   // que a equipe identifique o responsável pelo app; o produto não faz chamadas
   // ao GitHub. O link do repositório só aparece via pedido de estrela, protegido
