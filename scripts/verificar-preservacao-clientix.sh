@@ -23,9 +23,10 @@ protegidos=(
   components/branding/TiraDeTons.tsx
   public/branding/clientix-logo.png
   public/branding/clientix-logo-dark.png
-  curso/site-publico/
+  curso/
   app/api/v1/channels/conta-pessoal/
   components/connections/ContaPessoal.tsx
+  components/inbox/InboxLayout.tsx
   lib/channels/adapters/telegram.ts
   lib/channels/adapters/telegram-user.ts
   lib/channels/telegram-user/
@@ -78,6 +79,7 @@ essenciais=(
   public/branding/clientix-logo-dark.png
   'app/(public)/login/page.tsx'
   curso/site-publico/curso/index.html
+  curso/licoes/
   app/api/v1/channels/conta-pessoal/route.ts
   components/connections/ContaPessoal.tsx
   lib/channels/telegram-user/account.ts

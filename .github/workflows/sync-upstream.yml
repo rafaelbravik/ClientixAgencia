@@ -1,8 +1,6 @@
 name: Propor atualização da base DeskcommCRM
 
 on:
-  schedule:
-    - cron: "23 10 * * 1"
   workflow_dispatch:
 
 # O GITHUB_TOKEN só lê. O GitHub App já usado pelo workflow de release cria
@@ -67,7 +65,7 @@ jobs:
           git config user.email "clientix-agencia-sync[bot]@users.noreply.github.com"
           git switch --create "$branch" "$base"
 
-          if ! git merge --no-edit --no-ff upstream/main; then
+          if ! git merge --no-edit --no-ff -X ours upstream/main; then
             conflitos=$(git diff --name-only --diff-filter=U || true)
             echo "::error::A base tem conflitos; nenhum branch ou PR foi publicado."
             if [ -n "$conflitos" ]; then printf '%s\n' "$conflitos"; fi
