@@ -8,6 +8,31 @@ Se você roda o DeskcommCRM numa VPS, **leia a seção da versão para a qual es
 
 ## [Não lançado]
 
+## [1.183.0] — 2026-12-30
+
+### Adicionado
+
+- **Integrações pelo conector MCP podem ver e mudar os motivos de perda de um funil** A lista de funis do conector passa a trazer os motivos de perda de cada um, e a
+  ferramenta nova `crm_update_pipeline_lost_reasons` acrescenta, remove ou troca a
+  categoria de um motivo. Antes a integração não tinha como saber quais motivos o
+  funil aceitava, e cadastrar um só era possível em Configurações › Funis.
+
+  Para mudar, o token precisa ser de administrador, como na tela. O agente de IA
+  que atende os clientes não alcança a ferramenta. Remover um motivo não altera os
+  negócios já perdidos com ele.
+
+### Corrigido
+
+- **Follow-up bloqueado decide igual no cron e no worker** Antes, um envio de texto fixo barrado podia terminar em estados diferentes
+  conforme o caminho que pegava o job: com política `allow`, o worker cancelava a
+  inscrição enquanto o cron adiava; com política `pause` em opt-out de IA ou
+  contato interno, o worker adiava para sempre enquanto o cron encerrava. Agora
+  os dois caminhos usam a mesma decisão. Nada a fazer do seu lado.
+
+  Refs #7434. Contribuição de @lwy785050-blip.
+
+- **Duplicar uma campanha passa a confirmar a cópia com atalho para abri-la** Ao clicar em Duplicar na tela de detalhes da campanha, a interface agora exibe um aviso confirmando que a cópia foi criada com um botão Abrir cópia para ir direto ao rascunho recém-criado, sem descartar alterações não salvas na campanha original. Crédito: @fabiohsouza.
+
 ## [1.182.0] — 2026-12-30
 
 ### Adicionado
@@ -27087,7 +27112,8 @@ Primeira versão marcada do DeskcommCRM. O projeto vinha sendo desenvolvido publ
 
 - **Node 22 é obrigatório para desenvolvimento.** A suíte de invariantes instancia o cliente do Supabase, que exige o `WebSocket` global — nativo apenas a partir do Node 22. Isso não afeta quem apenas hospeda: a VPS roda a imagem pronta.
 
-[Não lançado]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.182.0...HEAD
+[Não lançado]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.183.0...HEAD
+[1.183.0]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.182.0...v1.183.0
 [1.182.0]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.181.0...v1.182.0
 [1.177.0]: https://github.com/melgarafael/DeskcommCRM/compare/v1.176.0...v1.177.0
 [1.176.0]: https://github.com/melgarafael/DeskcommCRM/compare/v1.175.0...v1.176.0
