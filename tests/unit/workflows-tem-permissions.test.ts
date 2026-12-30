@@ -70,6 +70,8 @@ const ESCRITA_JUSTIFICADA: Record<string, string> = {
     "o workflow só abre um PR para revisão",
   "sync-upstream.yml::permission-pull-requests: write":
     "o token do App abre o PR de sincronização para revisão humana; não mescla nem publica releases",
+  "sync-upstream.yml::permission-workflows: write":
+    "o token do App pode enviar branches de integração com atualizações em arquivos de workflow; a sincronização continua abrindo uma PR para revisão e nunca altera a main diretamente",
   "agradecimento.yml::pull-requests: write":
     "comenta o agradecimento no primeiro PR mesclado de cada pessoa; roda por cron o script da main, " +
     "nunca código de PR — ver tests/unit/agradecimento-no-merge.test.ts",
