@@ -330,7 +330,7 @@ export default async function Page({
   };
 
   const servidorEmAba = (
-    <>
+    <div id="bloco-servidor">
       <GrupoDeAjustes
         titulo={traduzir("Ajustados pela tela", idioma)}
         descricao={traduzir("Valem assim que você salva, sem reiniciar nada.", idioma)}
@@ -353,7 +353,7 @@ export default async function Page({
       >
         {noAmbiente.map(linhaDoServidor)}
       </GrupoDeAjustes>
-    </>
+    </div>
   );
 
   return (
