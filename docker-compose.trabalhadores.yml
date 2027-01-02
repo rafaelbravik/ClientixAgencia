@@ -18,7 +18,7 @@ services:
 
   porteiro-claude:
     profiles: ["trabalhadores-claude"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
@@ -61,7 +61,7 @@ services:
 
   porteiro-claude-chave:
     profiles: ["trabalhadores-claude"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
@@ -103,7 +103,7 @@ services:
 
   trabalhador-claude:
     profiles: ["trabalhadores-claude"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
@@ -142,7 +142,7 @@ services:
 
   trabalhador-claude-chave:
     profiles: ["trabalhadores-claude"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
@@ -183,7 +183,7 @@ services:
 
   porteiro-codex:
     profiles: ["trabalhadores-codex"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
@@ -226,7 +226,7 @@ services:
 
   porteiro-codex-chave:
     profiles: ["trabalhadores-codex"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
@@ -268,7 +268,7 @@ services:
 
   trabalhador-codex:
     profiles: ["trabalhadores-codex"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
@@ -307,7 +307,7 @@ services:
 
   trabalhador-codex-chave:
     profiles: ["trabalhadores-codex"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
@@ -349,7 +349,7 @@ services:
   # Traz os programas da origem oficial e sai. É o único que escreve em /programas, e não vê conta nem CRM.
   trabalhadores-baixar:
     profiles: ["trabalhadores-baixar"]
-    image: ${TRABALHADORES_IMAGE:-ghcr.io/melgarafael/deskcomm-trabalhadores:stable}
+    image: ${TRABALHADORES_IMAGE:-ghcr.io/rafaelbravik/deskcomm-trabalhadores:stable}
     pull_policy: ${TRABALHADORES_PULL_POLICY:-always}
     build:
       context: .
