@@ -74,6 +74,15 @@ jobs:
             exit 1
           fi
 
+          # Mantém os roteiros do curso revisados para a marca Clientix.
+          # As capturas e logos seguem cobertos pela verificação de preservação abaixo.
+          if ! git diff --quiet "$base" HEAD -- curso/licoes/; then
+            git restore --source="$base" --staged --worktree -- curso/licoes/
+            if ! git diff --cached --quiet -- curso/licoes/; then
+              git commit -m "Preserva lições revisadas do curso Clientix"
+            fi
+          fi
+
           bash scripts/verificar-preservacao-clientix.sh "$base"
           if git diff --quiet "$base" HEAD; then
             echo "A integração não trouxe alterações novas."
