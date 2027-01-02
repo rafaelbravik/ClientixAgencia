@@ -8,6 +8,20 @@ Se você roda o DeskcommCRM numa VPS, **leia a seção da versão para a qual es
 
 ## [Não lançado]
 
+## [1.185.0] — 2027-01-02
+
+### Adicionado
+
+- **Quem deixou o cartão recebe, 3 dias antes, o dia e o valor da primeira cobrança** No teste grátis com cartão pelo Polar, o único aviso de que a cobrança estava chegando era o do próprio Polar, sempre em inglês. Agora o sistema manda o seu, no idioma da empresa e também na Central: o dia, o valor (com «mais impostos» nos países em que o Polar os soma ao preço) e como cancelar. Quem já cancelou não o recebe. Com ele no ar, dá para desligar o do Polar em Settings › Customer Notifications. Crédito: @jmpo.
+
+- **A cobrança dos seus clientes aceita o Polar, com cartão em dólar** Em Cobrança › Conexão, o campo Provedor ganhou o **Polar**, para quem vende a empresas fora do Brasil e cobra em dólar. Conecta-se com o token de organização do Polar (`polar_oat_`) e um campo **Ambiente** (Sandbox ou Produção), porque os dois tokens começam igual. O sistema cadastra sozinho o aviso de pagamento no Polar, cria um produto privado por plano no primeiro «Assinar», leva o teste grátis do plano como período de teste do Polar e abre o portal do cliente do Polar em «Gerenciar pagamento». Com o Polar conectado, só se cria plano em dólar. A troca de plano vale na renovação seguinte, e com um link de pagamento em aberto a troca espera ele ser pago ou vencer (24 h), porque o Polar não expira link pela API. Não há nada a fazer na VPS além de atualizar; quem não usa o Polar não vê diferença. Crédito: @jmpo
+
+### Corrigido
+
+- **Quem cancela durante o teste grátis não vê mais «1ª cobrança agendada»** Em «Plano e cobrança», cancelar a assinatura no meio do teste grátis deixava a linha da situação dizendo «Teste grátis até {data} · 1ª cobrança agendada», mesmo sem cobrança nenhuma a caminho. Agora ela diz «Cancelada, acesso até {data}», como já acontecia fora do teste. Crédito: @jmpo.
+
+- **A mudança de um trabalhador não passa por cima da sua edição no tipo de agendamento** Se alguém salvasse um tipo de agendamento no mesmo instante em que uma mudança aprovada de um trabalhador de IA era gravada ou desfeita, a edição da pessoa podia ser perdida sem aviso. Agora a edição da pessoa fica, e a proposta avisa que alguém mudou o tipo.
+
 ## [1.184.0] — 2026-12-30
 
 ### Adicionado
@@ -27124,7 +27138,8 @@ Primeira versão marcada do DeskcommCRM. O projeto vinha sendo desenvolvido publ
 
 - **Node 22 é obrigatório para desenvolvimento.** A suíte de invariantes instancia o cliente do Supabase, que exige o `WebSocket` global — nativo apenas a partir do Node 22. Isso não afeta quem apenas hospeda: a VPS roda a imagem pronta.
 
-[Não lançado]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.184.0...HEAD
+[Não lançado]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.185.0...HEAD
+[1.185.0]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.184.0...v1.185.0
 [1.184.0]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.183.0...v1.184.0
 [1.183.0]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.182.0...v1.183.0
 [1.182.0]: https://github.com/rafaelbravik/ClientixAgencia/compare/v1.181.0...v1.182.0
