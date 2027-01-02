@@ -284,6 +284,13 @@ export const ABAS_DO_ADMIN: readonly AdminDestination[] = [
     icon: Lock,
   },
   {
+    href: "/admin/configuracao?aba=telegram",
+    label: "Telegram por telefone",
+    description: "Credenciais: aplicativo do Telegram e contas por telefone",
+    group: "plataforma",
+    icon: Lock,
+  },
+  {
     href: "/admin/configuracao?aba=servidor",
     label: "Valores do servidor",
     description: "Credenciais: banco de dados, fila de tarefas e chaves de segurança",
