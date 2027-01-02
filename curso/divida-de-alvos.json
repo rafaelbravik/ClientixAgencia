@@ -3097,46 +3097,6 @@
       "tipo": "role-nome"
     },
     {
-      "modulo": "admin-lgpd",
-      "licao": "filtrando-os-pedidos",
-      "passo": "p3",
-      "campo": "destaque",
-      "indice": 2,
-      "tipo": "css-texto"
-    },
-    {
-      "modulo": "admin-lgpd",
-      "licao": "filtrando-os-pedidos",
-      "passo": "p3",
-      "campo": "antes",
-      "indice": 1,
-      "tipo": "css-texto"
-    },
-    {
-      "modulo": "admin-lgpd",
-      "licao": "filtrando-os-pedidos",
-      "passo": "p3",
-      "campo": "clicar",
-      "indice": 0,
-      "tipo": "css-texto"
-    },
-    {
-      "modulo": "admin-lgpd",
-      "licao": "filtrando-os-pedidos",
-      "passo": "p4",
-      "campo": "antes",
-      "indice": 0,
-      "tipo": "css-texto"
-    },
-    {
-      "modulo": "admin-lgpd",
-      "licao": "filtrando-os-pedidos",
-      "passo": "p4",
-      "campo": "antes",
-      "indice": 4,
-      "tipo": "css-texto"
-    },
-    {
       "modulo": "admin-usage",
       "licao": "conhecendo-a-tela",
       "passo": "p1",
