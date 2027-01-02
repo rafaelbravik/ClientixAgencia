@@ -64,28 +64,43 @@ const ABAS: readonly { id: string; rotulo: string; grupos: readonly GrupoSemLinh
     ],
   },
   {
-    grupo: "integracao", titulo: "Telegram por telefone", resumo: "Cadastre o aplicativo de my.telegram.org/apps uma vez para todas as empresas. Cada conta exige confirmação pelo titular.",
+    id: "telegram",
+    rotulo: "Telegram",
+    grupos: [
+      {
+        grupo: "integracao",
+        titulo: "Telegram por telefone",
+        resumo:
+          "Cadastre o aplicativo de my.telegram.org/apps uma vez para todas as empresas. Cada conta exige confirmação pelo titular.",
+      },
+    ],
   },
   {
-    grupo: "whatsapp",
-    titulo: "WhatsApp",
-    resumo: "As senhas que ligam o sistema ao programa que conecta o WhatsApp.",
-  },
-  { grupo: "banco", titulo: "Banco de dados", resumo: "Onde ficam todos os seus dados." },
-  { grupo: "fila", titulo: "Fila de tarefas", resumo: "Controla o ritmo dos envios." },
-  {
-    grupo: "ia",
-    titulo: "Inteligência artificial",
-    resumo: "Como o atendimento automático opera.",
-    // A IA com que as empresas NOVAS nascem (migration 9096) é uma coluna de
-    // `platform_settings`, e quem a grava é Recursos opcionais — mas é aqui,
-    // na tela que se chama "Configuração da instalação", que quem procura
-    // "configurar a IA das empresas" chega primeiro. Mesmo motivo do ponteiro
-    // do e-mail, logo acima.
-    ponteiro: {
-      href: "/admin/sistema#molde-de-ia",
-      texto: "A IA com que as empresas novas nascem se escolhe em Recursos opcionais →",
-    },
+    id: "servidor",
+    rotulo: "Servidor",
+    grupos: [
+      { grupo: "banco", titulo: "Banco de dados", resumo: "Onde ficam todos os seus dados." },
+      {
+        grupo: "seguranca",
+        titulo: "Chaves de segurança",
+        resumo: "Protegem as rotinas, as senhas guardadas e os documentos de privacidade.",
+        controle: "diagnostico",
+      },
+      { grupo: "fila", titulo: "Fila de tarefas", resumo: "Controla o ritmo dos envios." },
+      {
+        grupo: "ia",
+        titulo: "Inteligência artificial",
+        resumo: "Como o atendimento automático opera.",
+        // Quem procura "configurar a IA das empresas" chega primeiro aqui, e a
+        // escolha mora em Recursos opcionais (migration 9096).
+        ponteiro: {
+          href: "/admin/sistema?aba=empresas",
+          rotulo: "IA das empresas novas",
+          texto: "Com quais modelos de IA uma empresa nova começa.",
+          botao: "Escolher",
+        },
+      },
+    ],
   },
 ];
 
