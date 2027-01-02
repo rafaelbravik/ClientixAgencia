@@ -1,7 +1,7 @@
 {
   "id": "admin-usage",
-  "titulo": "Usage (Admin)",
-  "tela": "/admin/dashboard?aba=uso",
+  "titulo": "Uso e custo (Admin)",
+  "tela": "/admin/dashboard",
   "resumo": "Quanto cada empresa do servidor conversou e gastou com IA, dia a dia e somado, para você saber quem usa mais e quanto custa.",
   "licoes": [
     {
@@ -22,27 +22,27 @@
         {
           "id": "p1",
           "titulo": "Onde fica o consumo",
-          "texto": "No Admin, o item \"Usage\" do menu (a palavra inglesa para \"uso\") abre a tela \"Uso & Custo\". Ela mostra quanto as empresas da instalação conversaram e quanto gastaram com IA. A tela junta todas as empresas do servidor, e não só a sua. No Admin, cada empresa se chama \"tenant\".",
+          "texto": "No Admin, o item “Dashboard” do menu abre esta tela. A aba “Uso e custo” mostra quanto as empresas da instalação conversaram e gastaram com IA. A tela junta todas as empresas do servidor, e não só a sua. No Admin, cada empresa se chama “tenant”.",
           "dica": "Só quem é administrador da plataforma entra no Admin. Para um atendente ou gerente de uma empresa, esta área não abre. A faixa amarela \"Sem SMTP configurado\", no alto, é um aviso geral do Admin: o envio de e-mails ainda não está configurado. O item \"E-mail\" do menu leva ao ajuste.",
-          "rota": "/admin/usage",
+          "rota": "/admin/dashboard?aba=uso",
           "antes": [],
           "destaques": [
             {
               "alvo": {
                 "role": "link",
-                "nome": "Usage",
+                "nome": "Dashboard",
                 "exato": true
               },
-              "rotulo": "Usage no menu do Admin",
+              "rotulo": "Dashboard no menu do Admin",
               "tipo": "caixa"
             },
             {
               "alvo": {
-                "role": "heading",
-                "nome": "Uso & Custo",
+                "role": "tab",
+                "nome": "Uso e custo",
                 "exato": true
               },
-              "rotulo": "Consumo de todas as empresas",
+              "rotulo": "Aba Uso e custo",
               "tipo": "caixa"
             }
           ]
@@ -60,7 +60,8 @@
               "rotulo": "Período da tela",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         },
         {
           "id": "p3",
@@ -82,7 +83,8 @@
               "rotulo": "Gasto com IA, em dólar",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         },
         {
           "id": "p4",
@@ -97,7 +99,8 @@
               "rotulo": "Tokens usados pela IA",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         },
         {
           "id": "p5",
@@ -121,7 +124,8 @@
               "rotulo": "Data e número do dia",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         }
       ]
     },
@@ -143,7 +147,7 @@
           "id": "p1",
           "titulo": "A tabela por empresa",
           "texto": "Abaixo dos gráficos fica \"Uso por tenant\": uma linha por empresa da instalação, com os números do período escolhido. Embaixo do nome vem o identificador curto da empresa no sistema. A empresa que mais gasta com IA vem primeiro; em caso de empate, a que tem mais mensagens.",
-          "rota": "/admin/usage",
+          "rota": "/admin/dashboard?aba=uso",
           "antes": [
             {
               "acao": "rolar",
@@ -223,7 +227,8 @@
               "rotulo": "Quanto custou, em dólar",
               "tipo": "numero"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         },
         {
           "id": "p3",
@@ -239,7 +244,8 @@
               "rotulo": "Maior gasto com IA",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         },
         {
           "id": "p4",
@@ -255,7 +261,8 @@
               "rotulo": "Sem atendente de IA no ar",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         },
         {
           "id": "p5",
@@ -271,7 +278,8 @@
               "rotulo": "Agente no ar, IA zerada",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         }
       ]
     },
@@ -292,7 +300,7 @@
           "id": "p1",
           "titulo": "Abrindo os períodos",
           "texto": "Clique no período, no canto direito, para ver as opções: \"Últimos 7 dias\", \"Últimos 30 dias\" e \"Últimos 90 dias\".",
-          "rota": "/admin/usage",
+          "rota": "/admin/dashboard?aba=uso",
           "antes": [
             {
               "acao": "click",
@@ -360,7 +368,8 @@
               "rotulo": "Só os últimos 7 dias",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         },
         {
           "id": "p3",
@@ -399,7 +408,8 @@
               "rotulo": "O custo sobe quando a FisioMove começa",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         },
         {
           "id": "p4",
@@ -416,7 +426,8 @@
               "rotulo": "Baixa a tabela numa planilha",
               "tipo": "caixa"
             }
-          ]
+          ],
+          "rota": "/admin/dashboard?aba=uso"
         }
       ]
     }
