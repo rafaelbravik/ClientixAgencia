@@ -70,21 +70,22 @@ function CampoDeDiagnostico({ linha, idioma }: { linha: LinhaDaTela; idioma: Idi
 function Grupo({ g, idioma }: { g: GrupoDaTela; idioma: Idioma }) {
   const t = (s: string) => traduzir(s, idioma);
   return (
-    <div className="space-y-6">
-      {grupos.map((g) => (
-        <Card id={g.grupo} key={g.grupo} className="p-5">
-          <div className="mb-1">
-            <h2 className="text-base font-semibold">{t(g.titulo)}</h2>
-            <p className="text-sm text-text-muted">{t(g.resumo)}</p>
-          </div>
-          {g.ponteiro ? (
-            <p className="mt-2 text-sm text-text-muted">
-              <Link
-                href={g.ponteiro.href}
-                data-testid={`ponteiro-${g.grupo}`}
-                className="font-medium text-text underline underline-offset-4"
-              >
-                {t(g.ponteiro.texto)}
+    <GrupoDeAjustes titulo={t(g.titulo)} descricao={t(g.resumo)}>
+      {g.linhas.map((linha) =>
+        linha.definicao.controle === "edita" ? (
+          <CampoEditavel key={linha.definicao.chave} linha={linha} idioma={idioma} />
+        ) : (
+          <CampoDeDiagnostico key={linha.definicao.chave} linha={linha} idioma={idioma} />
+        ),
+      )}
+      {g.ponteiro ? (
+        <LinhaDeAjuste
+          rotulo={t(g.ponteiro.rotulo)}
+          descricao={t(g.ponteiro.texto)}
+          controle={
+            <Button asChild size="sm" variant="outline">
+              <Link href={g.ponteiro.href} data-testid={`ponteiro-${g.grupo}`}>
+                {t(g.ponteiro.botao)}
               </Link>
             </Button>
           }
