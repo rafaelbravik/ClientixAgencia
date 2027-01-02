@@ -10,38 +10,58 @@ import { estadoParaTela, type EstadoParaTela } from "@/lib/instalacao/config";
 import { normalizarIdioma } from "@/lib/i18n/idiomas";
 import { traduzir } from "@/lib/i18n/dicionario";
 
-import { PainelDeConfiguracao } from "./_form";
+import { CabecalhoDaTela } from "@/components/ui/cabecalho-da-tela";
+
+import { PainelDeConfiguracao, type GrupoDaTela } from "./_form";
 
 export const metadata = { title: "Configuração da instalação" };
 export const dynamic = "force-dynamic";
 
-/**
- * A ordem dos grupos é a ordem em que a instalação DÓI, não a alfabética.
- *
- * E-mail primeiro porque é o que falta em toda instalação nova — sem ele não sai
- * convite para a equipe nem recuperação de senha, e a pessoa descobre isso
- * quando já precisava. Depois o que ela pode querer conferir; por último o que
- * ela não troca aqui, que é referência e não tarefa.
- */
-const ORDEM: readonly {
+type GrupoSemLinhas = Omit<GrupoDaTela, "linhas"> & {
   grupo: GrupoDaInstalacao;
-  titulo: string;
-  resumo: string;
-  ponteiro?: { href: string; texto: string };
-}[] = [
+  /** Só estas linhas do grupo entram aqui. Sem o campo, entram todas. */
+  controle?: LinhaDaTela["definicao"]["controle"];
+};
+
+/**
+ * As abas separam por QUEM troca, que é a pergunta de quem abre a tela: Contatos
+ * e WhatsApp têm o que se edita aqui; Servidor é consulta, e mostra o que só se
+ * troca no ambiente do servidor.
+ */
+const ABAS: readonly { id: string; rotulo: string; grupos: readonly GrupoSemLinhas[] }[] = [
   {
-    grupo: "email",
-    titulo: "E-mail",
-    resumo: "Sem isto o sistema não envia convite para a equipe nem recuperação de senha.",
-    ponteiro: {
-      href: "/admin/email",
-      texto: "O serviço de envio de e-mail — próprio ou externo — fica em E-mail →",
-    },
+    id: "contatos",
+    rotulo: "Contatos",
+    grupos: [
+      {
+        grupo: "email",
+        titulo: "E-mail",
+        resumo: "Para quem escreve quem usa o sistema.",
+        ponteiro: {
+          href: "/admin/email",
+          rotulo: "Envio de e-mail",
+          texto: "O servidor ou o serviço que entrega os convites e a recuperação de senha.",
+          botao: "Configurar",
+        },
+      },
+      {
+        grupo: "seguranca",
+        titulo: "Privacidade",
+        resumo: "O contato que a LGPD obriga a informar.",
+        controle: "edita",
+      },
+    ],
   },
   {
-    grupo: "seguranca",
-    titulo: "Segurança e privacidade",
-    resumo: "Contatos obrigatórios e as chaves que protegem o que está guardado.",
+    id: "whatsapp",
+    rotulo: "WhatsApp",
+    grupos: [
+      {
+        grupo: "whatsapp",
+        titulo: "WhatsApp",
+        resumo: "As credenciais entre o sistema e o serviço que conecta os números.",
+      },
+    ],
   },
   {
     grupo: "integracao", titulo: "Telegram por telefone", resumo: "Cadastre o aplicativo de my.telegram.org/apps uma vez para todas as empresas. Cada conta exige confirmação pelo titular.",
@@ -91,7 +111,9 @@ export default async function Page() {
   // servidor manda e-mail" é um assunto só, e estava dividido em duas telas.
   // O filtro é o catálogo, não uma lista escrita aqui — assim não há como as
   // duas telas mostrarem a mesma chave.
-  const daTela = CATALOGO_DA_INSTALACAO.filter((d) => (d.telaDona ?? "credenciais") === "credenciais");
+  const daTela = CATALOGO_DA_INSTALACAO.filter(
+    (d) => (d.telaDona ?? "credenciais") === "credenciais",
+  );
 
   const linhas: LinhaDaTela[] = await Promise.all(
     daTela.map(async (definicao) => ({
@@ -100,26 +122,29 @@ export default async function Page() {
     })),
   );
 
-  const grupos = ORDEM.map((g) => ({
-    ...g,
-    linhas: linhas.filter((l) => l.definicao.grupo === g.grupo),
-  })).filter((g) => g.linhas.length > 0);
+  const abas = ABAS.map((aba) => ({
+    ...aba,
+    grupos: aba.grupos
+      .map((g) => ({
+        ...g,
+        linhas: linhas.filter(
+          (l) =>
+            l.definicao.grupo === g.grupo && (!g.controle || l.definicao.controle === g.controle),
+        ),
+      }))
+      .filter((g) => g.linhas.length > 0),
+  })).filter((aba) => aba.grupos.length > 0);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">
-          {traduzir("Configuração da instalação", idioma)}
-        </h1>
-        <p className="mt-1 max-w-2xl text-sm text-text-muted">
-          {traduzir(
-            "O que este servidor precisa saber para funcionar. O que dá para trocar aqui, você troca e vale na hora — sem mexer no servidor.",
-            idioma,
-          )}
-        </p>
-      </div>
-
-      <PainelDeConfiguracao grupos={grupos} idioma={idioma} />
+      <CabecalhoDaTela
+        titulo={traduzir("Configuração da instalação", idioma)}
+        descricao={traduzir(
+          "Contatos e credenciais deste servidor. O que você salva vale na hora.",
+          idioma,
+        )}
+      />
+      <PainelDeConfiguracao abas={abas} idioma={idioma} />
     </div>
   );
 }
