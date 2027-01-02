@@ -823,4 +823,5 @@ export const TEXTOS_TELAS_DO_ADMIN = {
     es: "El botón solo aparece con la clave secreta de la aplicación, arriba, registrada.",
     en: "The button only appears once the app secret above is saved.",
   },
+  "Telegram · bot e conta por telefone": { es: "Telegram · bot y cuenta por teléfono" },
 };
