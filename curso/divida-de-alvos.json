@@ -3135,14 +3135,6 @@
       "campo": "antes",
       "indice": 4,
       "tipo": "texto"
-    },
-    {
-      "modulo": "admin-usage",
-      "licao": "conhecendo-a-tela",
-      "passo": "p1",
-      "campo": "destaque",
-      "indice": 0,
-      "tipo": "role-nome"
     }
   ]
 }
