@@ -1,7 +1,7 @@
 {
   "id": "admin-usage",
   "titulo": "Usage (Admin)",
-  "tela": "/admin/usage",
+  "tela": "/admin/dashboard?aba=uso",
   "resumo": "Quanto cada empresa do servidor conversou e gastou com IA, dia a dia e somado, para você saber quem usa mais e quanto custa.",
   "licoes": [
     {
